@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>موهبه — صالح — تدريب بيبراس</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#14213d;color:#fff;font-family:Tahoma,Arial,sans-serif;line-height:1.7;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:12px 12px 40px}
+header{text-align:center;padding:8px 0 2px}
+.title{font-size:42px;font-weight:bold;line-height:1.2}
+.who{font-size:24px;font-weight:bold;color:#ffd166}
+.sub{font-size:14px;color:#cbd5e1}
+.card{background:#fff;color:#14213d;border-radius:16px;padding:14px;margin:10px 0}
+.card h2{margin:0 0 6px;font-size:19px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 10px;font-size:18px;font-weight:bold;margin:8px 0;cursor:pointer;font-family:inherit;background:#ffd166;color:#14213d}
+.btn.alt{background:#e2e8f0}.btn.green{background:#2a9d8f;color:#fff}.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:16px;margin:4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.tile{background:#f1f5f9;border:2px solid #cbd5e1;border-radius:12px;padding:10px 6px;text-align:center;font-weight:bold;font-size:15px;color:#14213d;cursor:pointer;width:calc(50% - 4px)}
+.tile .st{font-size:14px;margin-top:4px}
+.tile button{border:0;background:#ffd166;border-radius:8px;padding:3px 9px;font-size:15px;margin:2px;font-family:inherit;font-weight:bold}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#ffd166;margin:6px 0}
+.q{font-size:18px;margin:6px 0}
+.hint{background:#fff4d6;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:17px}
+.ok{background:#b7f0c4;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:17px}
+.bad{background:#ffd6d6;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:17px}
+.foot{text-align:center;color:#cbd5e1;font-size:13px;margin-top:20px}
+.grid{display:grid;gap:2px;direction:ltr;margin:8px auto;width:max-content}
+.cell{width:38px;height:38px;border-radius:4px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.cell.track{background:#111}
+.cell.end{box-shadow:inset 0 0 0 3px #e63946}
+.cell.on{background:#111}
+.cell.mid{outline:3px solid #2a9d8f}
+.robot{display:inline-block;color:#2dd36f;font-size:26px;line-height:1;transition:transform .25s}
+.slot{min-width:54px;height:44px;border:2px dashed #94a3b8;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;background:#f8fafc;cursor:pointer}
+.emo{font-size:30px;padding:4px 8px;border:2px solid #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;display:inline-block;margin:3px}
+.emo.sel{border-color:#2a9d8f;background:#d1fae5}
+.node{cursor:pointer}
+svg text{font-family:Tahoma,Arial}
+.bars{display:flex;gap:6px;justify-content:center;align-items:flex-end;direction:ltr;height:150px;margin:8px 0}
+.bar1{width:44px;border-radius:8px 8px 0 0;background:#457b9d;color:#fff;display:flex;align-items:flex-start;justify-content:center;font-weight:bold;padding-top:4px;cursor:pointer;border:3px solid transparent}
+.bar1.sel{border-color:#ffd166}
+.opt{display:block;width:100%;border:2px solid #cbd5e1;background:#f8fafc;color:#14213d;border-radius:12px;padding:10px;font-size:24px;margin:6px 0;cursor:pointer;font-family:inherit}
+.opt.good{background:#b7f0c4;border-color:#2a9d8f}.opt.no{background:#ffc9c9;border-color:#d62828}
+.chip{display:inline-block;background:#fff;color:#14213d;border-radius:18px;padding:1px 10px;font-size:14px;margin:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="title">موهبه</div>
+ <div class="who">صالح</div>
+ <div class="sub">تدريب بيبراس موهبة · المستوى الثاني · تدريبي من إعدادنا (مهام جديدة من النوع نفسه)</div>
+</header>
+<div id="app"></div>
+<div class="foot">إعداد: عواطف الجهني (بالاستعانة بـ Claude)<br>لا تنسوني من دعوة بظهر الغيب لي ولوالديّ ولأولادي<br>للتواصل: واتساب 966580908077</div>
+</div>
+<script>
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[ri(0,a.length-1)]}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var KEY='bebras_saleh';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{best:{}}}catch(e){return{best:{}}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var app=document.getElementById('app');
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+
+/* ============ المهمة ١: اتبع المسار (برمجة الروبوت) ============ */
+var DX=[0,1,0,-1],DY=[-1,0,1,0];
+var ARR=['▲','▶','▼','◀'];
+function genRobot(level){
+ var N=7,motifs={1:[['F','F','L'],['F','F','R'],['F','L','F','R'],['F','R','F','L']],2:[['F','F','R','F'],['F','R','F','L'],['F','L','F','F']],3:[['F','F','L','F','R'],['F','R','F','L','F','F'],['F','L','F','R','F','R']]}[level];
+ for(var tries=0;tries<5000;tries++){
+  var m=pick(motifs),cyc=level===1?ri(3,4):ri(3,4);
+  var x=ri(0,N-1),y=ri(0,N-1),d=ri(0,3),x0=x,y0=y,d0=d,cells=[[x,y]],seen={},bad=false;
+  seen[x+','+y]=1;
+  for(var c=0;c<cyc&&!bad;c++)for(var i=0;i<m.length;i++){
+   var k=m[i];
+   if(k==='L')d=(d+3)%4;else if(k==='R')d=(d+1)%4;else{x+=DX[d];y+=DY[d];if(x<0||y<0||x>=N||y>=N||seen[x+','+y]){bad=true;break}seen[x+','+y]=1;cells.push([x,y])}
+  }
+  if(bad||cells.length<7||cells.length>18)continue;
+  // الاتجاه الابتدائي: اتجاه أول خطوة للأمام
+  var dd=d0,j=0;while(m[j]!=='F'){dd=m[j]==='L'?(dd+3)%4:(dd+1)%4;j++}
+  // نبدأ والروبوت متجه أول خطوة للأمام عند أول خلية
+  // نعيد حساب المسار بحيث يبدأ الروبوت متجهًا نحو الخطوة التالية (يتحقق بالمحاكاة)
+  return {N:N,cells:cells,start:cells[0],dir:dd,motif:m,end:cells[cells.length-1],max:level===1?4:(level===2?6:8)};
+ }
+ return null;
+}
+function simRobot(st,prog){
+ var set={};st.cells.forEach(function(c){set[c[0]+','+c[1]]=1});
+ var x=st.start[0],y=st.start[1],d=st.dir,seen={};seen[x+','+y]=1;
+ var path=[[x,y,d]];
+ for(var n=0;n<120;n++){
+  var k=prog[n%prog.length];
+  if(k==='L')d=(d+3)%4;else if(k==='R')d=(d+1)%4;else{
+   x+=DX[d];y+=DY[d];
+   if(!set[x+','+y]||seen[x+','+y]){path.push([x,y,d]);return {ok:false,path:path,why:'خرج الروبوت عن المسار (أو رجع لمربع مرّ به).'}}
+   seen[x+','+y]=1;
+  }
+  path.push([x,y,d]);
+  if(x===st.end[0]&&y===st.end[1])return {ok:true,path:path};
+ }
+ return {ok:false,path:path,why:'لم يصل إلى نهاية المسار.'};
+}
+function renderRobot(box,st,api){
+ var prog=[],cells={};
+ st.cells.forEach(function(c){cells[c[0]+','+c[1]]=1});
+ box.appendChild(el('div','q','برمج الروبوت 🟢 (المثلث) ليتبع المسار الأسود حتى المربع ذي الإطار الأحمر. يكرّر الروبوت تسلسلك من البداية حتى ينتهي المسار أو يخرج منه. عدد الأوامر المسموح: حتى '+st.max+'.'));
+ var g=el('div','grid');g.style.gridTemplateColumns='repeat('+st.N+',38px)';
+ box.appendChild(g);
+ function draw(rx,ry,rd){
+  g.innerHTML='';
+  for(var y=0;y<st.N;y++)for(var x=0;x<st.N;x++){
+   var c=el('div','cell'+(cells[x+','+y]?' track':'')+((x===st.end[0]&&y===st.end[1])?' end':''));
+   if(x===rx&&y===ry)c.innerHTML='<span class="robot" style="color:#2dd36f">'+ARR[rd]+'</span>';
+   g.appendChild(c);
+  }
+ }
+ draw(st.start[0],st.start[1],st.dir);
+ var seq=el('div','row');box.appendChild(seq);
+ var btns=el('div','row');box.appendChild(btns);
+ function showSeq(){seq.innerHTML='<b>تسلسلك:</b> ';prog.forEach(function(k,i){var s=el('span','slot',k==='F'?'⬆️':(k==='L'?'↰':'↱'));s.onclick=function(){prog.splice(i,1);showSeq()};seq.appendChild(s)});if(!prog.length)seq.appendChild(el('span','sub','(فارغ) — المس الأمر لحذفه'))}
+ showSeq();
+ [['F','⬆️ للأمام'],['L','↰ يسار'],['R','↱ يمين']].forEach(function(b){var x=el('button','btn sm alt',b[1]);x.onclick=function(){if(prog.length<st.max){prog.push(b[0]);showSeq()}};btns.appendChild(x)});
+ var go=el('button','btn green','▶ جرّب');
+ var busy=false;
+ go.onclick=function(){
+  if(busy||!prog.length)return;busy=true;
+  var r=simRobot(st,prog),i=0;
+  var t=setInterval(function(){
+   var p=r.path[i];draw(Math.max(0,Math.min(st.N-1,p[0])),Math.max(0,Math.min(st.N-1,p[1])),p[2]);i++;
+   if(i>=r.path.length){clearInterval(t);busy=false;api.result(r.ok,r.why)}
+  },260);
+ };
+ box.appendChild(go);
+}
+function explainRobot(st){return 'الفكرة: ابحث عن «الوحدة التي تتكرر» في المسار. هنا تتكرر الوحدة: '+st.motif.map(function(k){return k==='F'?'للأمام':(k==='L'?'يسار':'يمين')}).join(' ثم ')+'. التسلسل القصير الذي يُكرَّر يكفي، ولا حاجة لكتابة المسار كله.'}
+
+/* ============ المهمة ٢: الرموز التعبيرية ============ */
+var EMS=[['🍎','🍅','🍒','🍓'],['🐱','🐯','🦁','🐶'],['🌙','⭐','☀️','🌟'],['🔴','🟠','🟤','🟣']];
+function genEmoji(level){
+ var set=pick(EMS),n=level+3,msg=[];
+ for(var i=0;i<n;i++)msg.push(pick(set));
+ var pos=ri(0,n-1),tg=msg.slice(),cur=msg[pos];
+ var alt=set.filter(function(e){return e!==cur});
+ tg[pos]=pick(alt);
+ return {set:set,msg:msg,target:tg,pos:pos};
+}
+function renderEmoji(box,st,api){
+ var cur=st.msg.slice(),sel=-1;
+ box.appendChild(el('div','q','كتب القندس رسالة لكنه استخدم رمزًا خاطئًا. غيّر رمزًا واحدًا فقط لتصبح رسالتك مطابقة للرسالة المطلوبة: المس مكان الرمز في رسالتك ثم المس الرمز الجديد.'));
+ var t=el('div','card');t.style.background='#eef2ff';t.innerHTML='<b>الرسالة المطلوبة:</b><div style="font-size:30px;letter-spacing:4px;direction:ltr;text-align:center">'+st.target.join(' ')+'</div>';
+ box.appendChild(t);
+ var m=el('div','card');m.style.background='#fffbea';box.appendChild(m);
+ var pal=el('div','row');box.appendChild(pal);
+ var changes=0;
+ function draw(){
+  m.innerHTML='<b>رسالتك:</b>';var r=el('div','row');r.style.direction='ltr';
+  cur.forEach(function(e,i){var s=el('span','emo'+(i===sel?' sel':''),e);s.onclick=function(){sel=i;draw()};r.appendChild(s)});
+  m.appendChild(r);m.appendChild(el('div','sub','<span style="color:#475569">عدد التغييرات: '+changes+'</span>'));
+ }
+ draw();
+ st.set.forEach(function(e){var s=el('span','emo',e);s.onclick=function(){if(sel<0)return;if(cur[sel]!==e){cur[sel]=e;changes++}draw()};pal.appendChild(s)});
+ var ck=el('button','btn green','✔ تحقق');
+ ck.onclick=function(){
+  var same=cur.join('')===st.target.join('');
+  var diff=0;for(var i=0;i<cur.length;i++)if(cur[i]!==st.msg[i])diff++;
+  api.result(same&&diff===1,same?(diff===1?'':'تطابقت، لكن المطلوب تغيير رمز واحد فقط.'):'ما تطابقت الرسالتان بعد.');
+ };
+ box.appendChild(ck);
+}
+function explainEmoji(){return 'قارنّا الرسالتين رمزًا رمزًا من اليمين لليسار (أو العكس) حتى وجدنا المكان المختلف. هذا اسمه «البحث عن الاختلاف»: لا نغيّر شيئًا قبل أن نحدد بالضبط أين الخطأ.'}
+
+/* ============ المهمة ٣: الشائعات ============ */
+function circleLayout(n,R,cx,cy){var p=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;p.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}return p}
+function genRumor(level){
+ var n=[6,7,8][level-1],k=[1,2,2][level-1];
+ for(var t=0;t<400;t++){
+  var E=[],has={};
+  function add(a,b){if(a===b||has[a+'-'+b])return;has[a+'-'+b]=has[b+'-'+a]=1;E.push([a,b])}
+  for(var i=1;i<n;i++)add(i,ri(0,i-1));
+  for(var e=0;e<ri(1,level+1);e++)add(ri(0,n-1),ri(0,n-1));
+  var s=ri(0,n-1),know={};know[s]=1;
+  for(var d=0;d<k;d++){var nk=Object.assign({},know);E.forEach(function(ed){if(know[ed[0]])nk[ed[1]]=1;if(know[ed[1]])nk[ed[0]]=1});know=nk}
+  var cnt=Object.keys(know).length;
+  if(cnt>=3&&cnt<=n-1)return {n:n,E:E,s:s,k:k,know:know,names:shuf(['أ','ب','ج','د','هـ','و','ز','ح']).slice(0,n)};
+ }
+}
+function renderRumor(box,st,api){
+ box.appendChild(el('div','q','بدأ <b>'+st.names[st.s]+'</b> (الدائرة الحمراء) نشر شائعة. كل يوم، كل من يعرف الشائعة يخبر <b>جميع</b> أصدقائه (الخطوط تصل بين الأصدقاء). <b>من سيعرف الشائعة بعد '+(st.k===1?'يوم واحد':st.k+' أيام')+'؟</b> المس الأسماء ثم تحقق.'));
+ var W=320,H=300,pos=circleLayout(st.n,115,W/2,H/2),sel={};
+ var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.width='100%';svg.style.maxWidth='360px';svg.style.display='block';svg.style.margin='0 auto';
+ box.appendChild(svg);
+ function draw(){
+  var h='';
+  st.E.forEach(function(e){h+='<line x1="'+pos[e[0]][0]+'" y1="'+pos[e[0]][1]+'" x2="'+pos[e[1]][0]+'" y2="'+pos[e[1]][1]+'" stroke="#94a3b8" stroke-width="3"/>'});
+  for(var i=0;i<st.n;i++){
+   var fill=i===st.s?'#e63946':(sel[i]?'#2a9d8f':'#fff');
+   h+='<g class="node" data-i="'+i+'"><circle cx="'+pos[i][0]+'" cy="'+pos[i][1]+'" r="22" fill="'+fill+'" stroke="#14213d" stroke-width="3"/><text x="'+pos[i][0]+'" y="'+(pos[i][1]+7)+'" text-anchor="middle" font-size="20" font-weight="bold" fill="'+((i===st.s||sel[i])?'#fff':'#14213d')+'">'+st.names[i]+'</text></g>';
+  }
+  svg.innerHTML=h;
+  Array.prototype.forEach.call(svg.querySelectorAll('.node'),function(g){g.onclick=function(){var i=+g.getAttribute('data-i');if(i===st.s)return;sel[i]=!sel[i];draw()}});
+ }
+ draw();
+ var ck=el('button','btn green','✔ تحقق');
+ ck.onclick=function(){
+  var ok=true;for(var i=0;i<st.n;i++){if(i===st.s)continue;if(!!sel[i]!==!!st.know[i])ok=false}
+  api.result(ok,'اختيارك لا يطابق من يصلهم الخبر. تذكّر: كل يوم ينتشر الخبر خطوة واحدة فقط.');
+ };
+ box.appendChild(ck);
+}
+function explainRumor(st){return 'نتتبّع يومًا بيوم: في اليوم الأول يعرف أصدقاء صاحب الشائعة فقط. في اليوم الثاني يعرف أصدقاء هؤلاء... نوقّف التتبّع عند اليوم المطلوب. اسم هذه الطريقة «الانتشار خطوة خطوة».'}
+
+/* ============ المهمة ٤: الفرز بأقل حركات ============ */
+function inv(a){var c=0;for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++)if(a[i]>a[j])c++;return c}
+function genSort(level){
+ var n=level+3;
+ for(var t=0;t<200;t++){var a=shuf(Array.apply(null,Array(n)).map(function(_,i){return i+1}));var v=inv(a);if(v>=n-1&&v<=n+2)return {a:a,min:v}}
+ return {a:[2,1,4,3],min:2};
+}
+function renderSort(box,st,api){
+ var a=st.a.slice(),sel=-1,moves=0;
+ box.appendChild(el('div','q','رتّب الأعمدة من الأقصر إلى الأطول (من اليسار لليمين). في كل حركة المس عمودين <b>متجاورين</b> ليتبادلا مكانهما. المطلوب: أن تنتهي بعدد حركات <b>'+st.min+'</b> أو أقل.'));
+ var info=el('div','bar','');box.appendChild(info);
+ var b=el('div','bars');box.appendChild(b);
+ function draw(){
+  b.innerHTML='';
+  a.forEach(function(v,i){var d=el('div','bar1'+(i===sel?' sel':''),v);d.style.height=(v*18+22)+'px';d.onclick=function(){
+   if(sel<0){sel=i}else if(Math.abs(sel-i)===1){var t=a[sel];a[sel]=a[i];a[i]=t;moves++;sel=-1}else sel=i;draw()};b.appendChild(d)});
+  info.innerHTML='<span>الحركات: '+moves+'</span><span>الحد: '+st.min+'</span>';
+ }
+ draw();
+ var ck=el('button','btn green','✔ تحقق');
+ ck.onclick=function(){
+  var sorted=true;for(var i=1;i<a.length;i++)if(a[i-1]>a[i])sorted=false;
+  if(!sorted)return api.result(false,'الأعمدة غير مرتبة بعد.');
+  api.result(moves<=st.min,'رتّبتها، لكن بحركات أكثر من اللازم ('+moves+'). جرّب مرة ثانية بحركات أقل.');
+ };
+ var rs=el('button','btn alt','↺ ابدأ من جديد');rs.onclick=function(){a=st.a.slice();moves=0;sel=-1;draw()};
+ box.appendChild(ck);box.appendChild(rs);
+}
+function explainSort(st){return 'أقل عدد حركات = عدد «الأزواج المقلوبة» (عمود أطول يقف قبل عمود أقصر). كل تبادل بين متجاورين يصلح زوجًا واحدًا فقط. لذلك لا تبدّل إلا عمودين متجاورين الأول منهما أطول من الثاني.'}
+
+/* ============ المهمة ٥: ترميز الصورة (طول التكرار) ============ */
+function runs(row){var out=[],cur=0,c=0;for(var i=0;i<row.length;i++){if(row[i]===cur)c++;else{out.push(c);cur=row[i];c=1}}out.push(c);return out}
+function genPix(level){
+ var n=level+3,pic=[];
+ for(var y=0;y<n;y++){var r=[];for(var x=0;x<Math.ceil(n/2);x++)r.push(Math.random()<.5?1:0);var full=r.concat(r.slice(0,Math.floor(n/2)).reverse());pic.push(full)}
+ return {n:n,pic:pic,codes:pic.map(runs)};
+}
+function renderPix(box,st,api){
+ var u=[];for(var y=0;y<st.n;y++)u.push(new Array(st.n).fill(0));
+ box.appendChild(el('div','q','لوّن المربعات السوداء حسب الشيفرة المكتوبة بجانب كل صف. الشيفرة تعدّ المربعات المتتالية: <b>أبيض ثم أسود ثم أبيض ...</b> بالتناوب، ورقم 0 معناه أنه لا يوجد أبيض في البداية. مثال: ٢ ، ٣ ، ١ تعني: ٢ أبيض، ٣ أسود، ١ أبيض.'));
+ var g=el('div','grid');g.style.gridTemplateColumns='repeat('+st.n+',38px) auto';box.appendChild(g);
+ function draw(){
+  g.innerHTML='';
+  for(var y=0;y<st.n;y++){
+   for(var x=0;x<st.n;x++){(function(x,y){var c=el('div','cell'+(u[y][x]?' on':''));c.onclick=function(){u[y][x]=u[y][x]?0:1;draw()};g.appendChild(c)})(x,y)}
+   var code=el('div','','<b style="margin-right:8px;font-size:18px">'+st.codes[y].join(' ، ')+'</b>');code.style.display='flex';code.style.alignItems='center';code.style.direction='rtl';code.style.paddingInlineStart='8px';g.appendChild(code);
+  }
+ }
+ draw();
+ var ck=el('button','btn green','✔ تحقق');
+ ck.onclick=function(){
+  var ok=true;for(var y=0;y<st.n;y++)if(runs(u[y]).join(',')!==st.codes[y].join(','))ok=false;
+  api.result(ok,'بعض الصفوف لا يطابق شيفرتها. راجع الصف الأول ثم الذي بعده.');
+ };
+ box.appendChild(ck);
+}
+function explainPix(){return 'نحوّل الشيفرة إلى مربعات صفًّا صفًّا: الرقم الأول لعدد الأبيض، والثاني لعدد الأسود... هكذا تُضغط الصور في الحاسوب لتصغر. وطريقتها تسمّى «ترميز الصورة».'}
+
+/* ============ المهمة ٦: أقصر طريق ============ */
+function genPath(level){
+ var n=[5,6,7][level-1];
+ for(var t=0;t<300;t++){
+  var E=[],has={};
+  function add(a,b){if(a===b||has[a+'-'+b])return;has[a+'-'+b]=has[b+'-'+a]=1;E.push([a,b,ri(1,8)])}
+  for(var i=1;i<n;i++)add(i,ri(0,i-1));
+  for(var e=0;e<n-1;e++)add(ri(0,n-1),ri(0,n-1));
+  var D=[];for(var i2=0;i2<n;i2++)D.push(i2===0?0:1e9);
+  for(var r=0;r<n;r++)E.forEach(function(e){if(D[e[0]]+e[2]<D[e[1]])D[e[1]]=D[e[0]]+e[2];if(D[e[1]]+e[2]<D[e[0]])D[e[0]]=D[e[1]]+e[2]});
+  // أبسط مسار: عدد الحافات 2 على الأقل
+  var ans=D[n-1];
+  var direct=E.some(function(e){return (e[0]===0&&e[1]===n-1)||(e[1]===0&&e[0]===n-1)});
+  if(ans<1e9&&ans>=5&&!direct){
+   var opts=[ans];[ans+1,ans-1,ans+2,ans-2,ans+3].forEach(function(v){if(v>0&&opts.indexOf(v)<0&&opts.length<4)opts.push(v)});
+   return {n:n,E:E,ans:ans,opts:shuf(opts)};
+  }
+ }
+}
+function renderPath(box,st,api){
+ box.appendChild(el('div','q','الأرقام على الخطوط هي <b>الزمن بالدقائق</b>. ما أقل زمن للذهاب من <b>أ</b> إلى <b>'+['أ','ب','ج','د','هـ','و','ز'][st.n-1]+'</b>؟'));
+ var names=['أ','ب','ج','د','هـ','و','ز'],W=320,H=300,pos=circleLayout(st.n,115,W/2,H/2);
+ var h='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:360px;display:block;margin:0 auto">';
+ st.E.forEach(function(e){var a=pos[e[0]],b=pos[e[1]];h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#94a3b8" stroke-width="3"/><rect x="'+((a[0]+b[0])/2-11)+'" y="'+((a[1]+b[1])/2-11)+'" width="22" height="22" rx="6" fill="#ffd166"/><text x="'+((a[0]+b[0])/2)+'" y="'+((a[1]+b[1])/2+6)+'" text-anchor="middle" font-size="16" font-weight="bold" fill="#14213d">'+e[2]+'</text>'});
+ for(var i=0;i<st.n;i++)h+='<circle cx="'+pos[i][0]+'" cy="'+pos[i][1]+'" r="20" fill="'+(i===0?'#2a9d8f':(i===st.n-1?'#e63946':'#fff'))+'" stroke="#14213d" stroke-width="3"/><text x="'+pos[i][0]+'" y="'+(pos[i][1]+7)+'" text-anchor="middle" font-size="19" font-weight="bold" fill="'+((i===0||i===st.n-1)?'#fff':'#14213d')+'">'+names[i]+'</text>';
+ h+='</svg>';
+ var d=el('div','',h);box.appendChild(d);
+ st.opts.forEach(function(v){var b=el('button','opt',v+' دقيقة');b.onclick=function(){api.result(v===st.ans,'ليس أقل زمن. هل جرّبت مسارًا آخر؟')};box.appendChild(b)});
+}
+function explainPath(){return 'لا تأخذ أقصر خط واحد فقط. اجمع الأزمنة على كل مسار ممكن ثم قارن. الخط القصير في البداية قد يقودك إلى خط طويل بعده.'}
+
+/* ============ المهمة ٧: آلة القواعد ============ */
+var OPS=[
+ ['اقلب الترتيب كله',function(a){return a.slice().reverse()}],
+ ['انقل الأول إلى النهاية',function(a){return a.slice(1).concat(a[0])}],
+ ['بدّل الأول مع الأخير',function(a){var b=a.slice();var t=b[0];b[0]=b[b.length-1];b[b.length-1]=t;return b}],
+ ['بدّل الثاني مع الثالث',function(a){var b=a.slice();var t=b[1];b[1]=b[2];b[2]=t;return b}]
+];
+function genMachine(level){
+ var n=level===3?5:4,cols=shuf(['🔴','🟢','🔵','🟡','🟣']).slice(0,n);
+ for(var t=0;t<200;t++){
+  var seq=[];for(var i=0;i<level+1;i++)seq.push(ri(0,3));
+  var r=cols;seq.forEach(function(o){r=OPS[o][1](r)});
+  var opts={},list=[r.join(' ')];
+  var perms=[seq.slice().reverse(),seq.slice(0,-1),seq.slice(1),seq.concat([ri(0,3)])];
+  perms.forEach(function(p){var q=cols;p.forEach(function(o){q=OPS[o][1](q)});var s=q.join(' ');if(list.indexOf(s)<0&&list.length<4)list.push(s)});
+  if(list.length===4)return {cols:cols,seq:seq,ans:r.join(' '),opts:shuf(list)};
+ }
+}
+function renderMachine(box,st,api){
+ box.appendChild(el('div','q','تبدأ الآلة بهذا الترتيب (من اليسار لليمين): <div style="font-size:30px;direction:ltr;text-align:center">'+st.cols.join(' ')+'</div>ثم تنفّذ القواعد <b>بالترتيب</b> من الأولى إلى الأخيرة:'));
+ var ol='<ol style="margin:4px 0">';st.seq.forEach(function(o){ol+='<li>'+OPS[o][0]+'</li>'});ol+='</ol>';
+ box.appendChild(el('div','card',ol));
+ box.appendChild(el('div','q','<b>ما الترتيب النهائي؟</b>'));
+ st.opts.forEach(function(v){var b=el('button','opt',v);b.style.direction='ltr';b.onclick=function(){api.result(v===st.ans,'ليس الترتيب النهائي. جرّب أن تكتب الترتيب بعد كل قاعدة.')};box.appendChild(b)});
+}
+function explainMachine(){return 'نفّذ قاعدة واحدة ثم اكتب النتيجة قبل القاعدة التالية. ترتيب القواعد مهم: لو غيّرت الترتيب تتغير النتيجة. هذه فكرة «الخوارزمية»: خطوات بترتيب محدد.'}
+
+/* ============ تعريف المهام ============ */
+var TASKS=[
+ {id:'robot',n:'اتبع المسار',e:'🤖',gen:genRobot,render:renderRobot,explain:explainRobot,hints:['ابدأ بالنظر إلى المسار: هل ترى شيئًا يتكرر؟ (مثلًا: خطوة ثم دوران...).','اكتب على ورقة ما يفعله الروبوت من البداية حتى أول دوران، ثم من الدوران الأول حتى الثاني. هل الجزءان متشابهان؟','التسلسل المطلوب قصير: هو الجزء المتكرر نفسه. جرّبه وراقب الروبوت: أين انحرف؟ أصلح الأمر الذي سبّب الانحراف.']},
+ {id:'emoji',n:'الرموز التعبيرية',e:'😀',gen:genEmoji,render:renderEmoji,explain:explainEmoji,hints:['قارن الرسالة المطلوبة برسالتك، مكانًا مكانًا.','سيختلف مكان واحد فقط. حدّد رقمه من اليسار.','المس ذلك الرمز في رسالتك ثم المس الرمز الصحيح كما هو في الرسالة المطلوبة.']},
+ {id:'rumor',n:'الشائعات',e:'🗣️',gen:genRumor,render:renderRumor,explain:explainRumor,hints:['ابدأ بصاحب الدائرة الحمراء: من أصدقاؤه المباشرون؟','اليوم الأول يعرف فيه أصدقاؤه فقط. ضع علامة عليهم.','لليوم الثاني: انظر لأصدقاء كل من علامتهم، وأضفهم. وقف عند اليوم المطلوب بالضبط.']},
+ {id:'sort',n:'فرز الأعمدة',e:'📊',gen:genSort,render:renderSort,explain:explainSort,hints:['ابحث عن عمودين متجاورين الأول منهما أطول من الثاني: هذا خطأ في الترتيب.','كل تبادل يصلح خطأً واحدًا فقط، فلا تبدّل عمودين مرتبين أصلًا.','عدّ الأزواج التي في غير مكانها (الأطول يسبق الأقصر): هذا هو أقل عدد حركات ممكن.']},
+ {id:'pix',n:'ترميز الصورة',e:'🖼️',gen:genPix,render:renderPix,explain:explainPix,hints:['اقرأ شيفرة الصف الأول فقط، ولا تنظر لباقي الصفوف الآن.','الرقم الأول = عدد المربعات البيضاء، والثاني = عدد السوداء، وهكذا بالتناوب.','إذا بدأت الشيفرة بصفر، فالصف يبدأ مباشرة بمربعات سوداء.']},
+ {id:'path',n:'أقصر طريق',e:'🗺️',gen:genPath,render:renderPath,explain:explainPath,hints:['اكتب كل المسارات الممكنة من أ إلى الهدف، ولا تكتفِ بأول مسار.','اجمع الأرقام على كل مسار.','قارن المجاميع، فالأقل هو الجواب. لا تعتمد على خط واحد قصير في البداية.']},
+ {id:'machine',n:'آلة القواعد',e:'⚙️',gen:genMachine,render:renderMachine,explain:explainMachine,hints:['نفّذ القاعدة الأولى فقط واكتب الناتج على ورقة.','القاعدة الثانية تعمل على الناتج الجديد، وليس على الترتيب الأصلي.','استمر قاعدة بعد قاعدة بنفس الطريقة، ثم قارن الناتج الأخير بالخيارات.']}
+];
+function T(id){return TASKS.filter(function(t){return t.id===id})[0]}
+
+/* ============ الواجهة ============ */
+var cur=null,sim=null,timerH=null;
+function home(){
+ clearInterval(timerH);sim=null;
+ var s=load(),h='<div class="card"><h2>🕐 محاكاة بيبراس</h2><div>١٢ مهمة (كما في المسابقة الرسمية) بوقت ٣٠ دقيقة (الوقت من إعدادنا). بدون تلميحات.</div><button class="btn green" onclick="startSim()">ابدأ المحاكاة</button></div>'+
+  '<div class="card"><h2>🎯 تدرّب على مهمة</h2><div class="sub" style="color:#475569">اختر المهمة والمستوى: ★ سهل، ★★ متوسط، ★★★ أصعب. في كل مهمة يمكنك طلب تلميح يقرّب الفكرة بدون إعطاء الحل.</div><div class="row" style="margin-top:8px">';
+ TASKS.forEach(function(t){
+  var b=s.best[t.id]||{};
+  h+='<div class="tile">'+t.e+' '+t.n+'<div class="st">';
+  for(var l=1;l<=3;l++)h+='<button onclick="startTask(\''+t.id+'\','+l+')">'+(b[l]?'✅':'')+'★'.repeat(l)+'</button>';
+  h+='</div></div>';
+ });
+ h+='</div></div>';
+ app.innerHTML=h;
+}
+function startTask(id,level,fromSim){
+ var t=T(id);cur={t:t,level:level,st:t.gen(level),tries:0,hints:0,done:false,fromSim:fromSim};
+ showTask();
+}
+function showTask(){
+ var c=cur,t=c.t;
+ app.innerHTML='';
+ var bar=el('div','bar','<span>'+t.e+' '+t.n+' · '+'★'.repeat(c.level)+'</span>'+(sim?'<span>مهمة '+(sim.i+1)+' / '+sim.list.length+' · <span id="tm">'+fmt(sim.left)+'</span></span>':'<span></span>'));
+ app.appendChild(bar);
+ var card=el('div','card');app.appendChild(card);
+ var box=el('div');card.appendChild(box);
+ var fb=el('div');card.appendChild(fb);
+ var api={result:function(ok,why){
+  if(c.done)return;
+  if(ok){c.done=true;fb.innerHTML='<div class="ok"><b>أحسنت! ركّزت فوصلت، بتوفيق الله 🌟</b><br>'+t.explain(c.st)+'</div>';finishTask(true,fb)}
+  else{c.tries++;fb.innerHTML='<div class="bad">'+(why||'ليست الإجابة الصحيحة.')+' حاول مرة ثانية'+(sim?'':' أو اطلب تلميحًا')+'.</div>';
+   if(c.tries>=3&&!sim){c.done=true;fb.innerHTML+='<div class="hint"><b>تعلّم الفكرة:</b> '+t.explain(c.st)+'</div>';finishTask(false,fb)}
+   if(sim&&c.tries>=2){c.done=true;finishTask(false,fb)}}
+ }};
+ t.render(box,c.st,api);
+ if(!sim){
+  var hb=el('button','btn alt','💡 تلميح ('+c.hints+' / 3)');hb.onclick=function(){
+   if(c.hints>=3)return;fb.innerHTML='<div class="hint">💡 '+t.hints[c.hints]+'</div>';c.hints++;hb.textContent='💡 تلميح ('+c.hints+' / 3)';
+  };
+  card.appendChild(hb);
+ }
+ var back=el('button','btn alt','← الرئيسية');back.style.fontSize='15px';back.onclick=function(){if(!sim||confirm('إنهاء المحاكاة؟'))home()};app.appendChild(back);
+}
+function finishTask(ok,fb){
+ var s=load();
+ if(ok&&!sim){s.best[cur.t.id]=s.best[cur.t.id]||{};s.best[cur.t.id][cur.level]=1;save(s)}
+ if(sim){sim.ok+=ok?1:0;
+  var n=el('button','btn',sim.i+1>=sim.list.length?'النتيجة':'التالي ◀');n.onclick=function(){sim.i++;nextSim()};fb.appendChild(n);
+ }else{
+  var n2=el('button','btn',ok?'مهمة جديدة من المستوى نفسه ↻':'جرّب مهمة جديدة ↻');n2.onclick=function(){startTask(cur.t.id,cur.level)};fb.appendChild(n2);
+  if(ok&&cur.level<3){var up=el('button','btn green','المستوى الأعلى ◀');up.onclick=function(){startTask(cur.t.id,cur.level+1)};fb.appendChild(up)}
+ }
+}
+function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function startSim(){
+ var list=[];
+ for(var i=0;i<12;i++){var t=TASKS[i%TASKS.length];list.push({id:t.id,level:i<4?1:(i<9?2:3)})}
+ list=shuf(list);
+ sim={list:list,i:0,ok:0,left:30*60};
+ timerH=setInterval(function(){sim.left--;var e=document.getElementById('tm');if(e)e.textContent=fmt(sim.left);if(sim.left<=0){clearInterval(timerH);endSim(true)}},1000);
+ nextSim();
+}
+function nextSim(){
+ if(sim.i>=sim.list.length){endSim(false);return}
+ var x=sim.list[sim.i];startTask(x.id,x.level,true);
+}
+function endSim(timeUp){
+ clearInterval(timerH);var s=sim;sim=null;
+ app.innerHTML='<div class="card"><h2>'+(timeUp?'انتهى الوقت ⏰':'أنهيت المحاكاة 🎉')+'</h2><div class="q" style="text-align:center">أنجزت <b>'+s.ok+'</b> من '+s.list.length+' مهمة</div><div class="ok">امدح الجهد: كل مهمة حللتها كانت بتركيزك. وراجع ما أخطأت فيه في وضع التدرّب مع التلميحات.</div><button class="btn" onclick="home()">الرئيسية</button></div>';
+}
+home();
+</script>
+</body>
+</html>
