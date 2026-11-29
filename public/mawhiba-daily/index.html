@@ -309,7 +309,9 @@ function home(){
   '<button class="btn" onclick="startSession(\''+ts.sec+'\',10)">▶ ابدأ ١٠ دقائق<small>'+sc.n+' · ٨ إلى ١٠ أسئلة مع شرح بعد كل إجابة</small></button></div>'+
   '<div class="card"><h2>اختر'+g('','ي')+' قسمًا آخر</h2>';
  ORDER.forEach(function(k){h+='<button class="btn alt" onclick="startSession(\''+k+'\',10)">'+SECS[k].e+' '+SECS[k].n+'</button>'});
- h+='</div><div class="card"><h2>🕐 محاكاة</h2><div>٢٠ سؤالًا من الأقسام الأربعة في ٣٠ دقيقة.</div><button class="btn green" onclick="startSim()">ابدأ المحاكاة</button></div>'+
+ h+='</div>';
+ if(CFG.key==='saleh')h+='<div class="card"><h2>🦫 تدريب بيبراس موهبة</h2><div>مهام من نوع مسابقة بيبراس (برمجة الروبوت، الشائعات، أقصر طريق...) مع تلميحات تقرّب الفكرة.</div><a class="btn green" style="text-decoration:none" href="bebras/">ابدأ تدريب بيبراس</a></div>';
+ h+='<div class="card"><h2>🕐 محاكاة</h2><div>٢٠ سؤالًا من الأقسام الأربعة في ٣٠ دقيقة.</div><button class="btn green" onclick="startSim()">ابدأ المحاكاة</button></div>'+
   '<div class="card"><h2>🃏 بطاقات سريعة</h2><div>سؤال وجواب مع سبب قصير، بدون وقت.</div>';
  ORDER.forEach(function(k){h+='<button class="btn alt" onclick="startCards(\''+k+'\')">'+SECS[k].e+' '+SECS[k].n+'</button>'});
  h+='</div>';
