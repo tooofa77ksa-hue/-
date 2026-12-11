@@ -103,6 +103,8 @@ html:not(.has3d) .stage{display:none}
 .gcar button{border:0;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;min-height:44px;background:var(--gold);color:#3a1d10;box-shadow:0 4px 0 #c9953f;white-space:nowrap}
 .gcar button[disabled]{background:#e7d9e6;color:#8d7a93;box-shadow:none}
 .gcar.on{outline:3px solid var(--gold)}
+.gcar img.sw{width:76px;height:76px;object-fit:cover;display:block}
+.drv .carph{display:block;width:100%;aspect-ratio:32/17;object-fit:cover;border-radius:14px;margin:0 0 6px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--plum);background:var(--paper-2);border-radius:999px;padding:0 12px}
 .timer.low{color:#fff;background:#c0392b}
 .hstep{display:flex;gap:6px;margin:6px 0 2px}.hstep span{flex:1;height:6px;border-radius:4px;background:var(--line)}.hstep span.done{background:var(--green)}.hstep span.cur{background:var(--gold)}
@@ -1559,7 +1561,40 @@ try {
   resize();
   renderer.compile(scene, camera);
 } catch (e) { fail(e); return; }
-window.__w3d = { setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
+
+/* صور حقيقية للكروت: نرسم السيارة ثلاثية الأبعاد نفسها في استوديو صغير ونأخذ لقطتها */
+var thumbScene = null, thumbCam = null;
+function thumbs(items, w, h){
+  w = w || 320; h = h || 180;
+  if (!thumbScene){
+    thumbScene = new THREE.Scene();
+    var c = mkCanvas(4, 256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#fbf7ff'); g.addColorStop(.62, '#ece3f3'); g.addColorStop(1, '#cbbcd6'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    var bg = new THREE.CanvasTexture(c); bg.colorSpace = THREE.SRGBColorSpace; thumbScene.background = bg;
+    var k = new THREE.DirectionalLight('#ffffff', 2.2); k.position.set(-4, 7, -3); thumbScene.add(k);
+    thumbScene.add(new THREE.HemisphereLight('#ffffff', '#b9a8c4', .6));
+    thumbCam = new THREE.PerspectiveCamera(26, w / h, .1, 100);
+  }
+  thumbScene.environment = scene.environment;
+  thumbCam.aspect = w / h; thumbCam.updateProjectionMatrix();
+  var pr = renderer.getPixelRatio(), vp = new THREE.Vector4(); renderer.getViewport(vp);
+  var out = mkCanvas(w, h), ox = out.getContext('2d'), urls = [];
+  items.forEach(function(it){
+    var car = makeCar(it.color || '#8e4bd6', false, false, it.model === 'concept' ? 'concept' : 'ferrari', it.finish || null);
+    thumbScene.add(car);
+    var cz = it.model === 'concept' ? 1.12 : 1;
+    thumbCam.position.set(3.7 * cz, 1.3 * cz, -5.1 * cz); thumbCam.lookAt(0, .42, -.15);
+    renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
+    renderer.render(thumbScene, thumbCam);
+    var dc = renderer.domElement;
+    ox.clearRect(0, 0, w, h); ox.drawImage(dc, 0, dc.height - h * pr, w * pr, h * pr, 0, 0, w, h);
+    try { urls.push(out.toDataURL('image/jpeg', .88)); } catch (e){ urls.push(null); }
+    thumbScene.remove(car);
+  });
+  renderer.setScissorTest(false); renderer.setViewport(vp);
+  return urls;
+}
+window.__w3d = { thumbs: thumbs, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
   detour: detour, finishLine: finishLine, boost: boost, hold: hold, equip: equipPlayer, view: setView, lane: lane, steer: steer, drift: drift, drifting: drifting, kmh: kmh,
   _st: st, _sky: sky,
   stats: function(){ var i = renderer.info; return { calls: i.render.calls, tris: i.render.triangles, tier: tier, pr: renderer.getPixelRatio(), carLen: CAR_LEN, carW: CAR_W }; } };
@@ -1616,6 +1651,23 @@ function attach(){
   document.documentElement.classList.remove('no3d');
   equip(); paintCoins();
   E.showroom();
+  setTimeout(makePhotos, 400);
+}
+var PH = {};
+function makePhotos(){
+  if (!E.thumbs) return;
+  try {
+    var u = E.thumbs(DRIVERS.map(function(d){ return { color: d.car }; }), 320, 170);
+    DRIVERS.forEach(function(d, i){ if (u[i]) PH[d.car] = u[i]; });
+    garagePhotos(); renderDrivers();
+  } catch (e){}
+}
+function garagePhotos(){
+  if (!E.thumbs) return;
+  try {
+    var col = curDriver().car, u = E.thumbs(GARAGE.map(function(g){ return { color: col, model: g.model, finish: g.finish }; }), 220, 220);
+    GARAGE.forEach(function(g, i){ if (u[i]) PH['g:' + g.id] = u[i]; });
+  } catch (e){}
 }
 addEventListener('w3d-ready', attach);
 addEventListener('w3d-fail', function(){ document.documentElement.classList.add('no3d'); });
@@ -1744,7 +1796,7 @@ function renderDrivers(){
   $('#drivers').innerHTML = DRIVERS.map(function(d){
     var nm = (S.driver === d.id && myName()) ? myName() : d.name;
     return '<button class="drv" data-id="' + d.id + '" aria-pressed="' + (S.driver === d.id) + '" style="--tint:' + d.tint + '">' + TICK +
-      carSvg(d.car) + '<b>' + esc(nm) + '</b><span class="chip" style="background:' + d.car + '"></span></button>';
+      (PH[d.car] ? '<img class="carph" alt="" src="' + PH[d.car] + '">' : carSvg(d.car)) + '<b>' + esc(nm) + '</b><span class="chip" style="background:' + d.car + '"></span></button>';
   }).join('');
   $('#myname').value = myName();
   $('#toChapters').disabled = !S.driver;
@@ -1904,7 +1956,7 @@ function renderGarage(){
   var own = owned(), cur = curCar().id;
   $('#garage').innerHTML = GARAGE.map(function(g){
     var has = own.indexOf(g.id) >= 0;
-    return '<div class="gcar' + (g.id === cur ? ' on' : '') + '"><span class="sw" style="background:' + g.sw + '"></span><div><div class="t1">' + esc(g.name) + '</div>' +
+    return '<div class="gcar' + (g.id === cur ? ' on' : '') + '">' + (PH['g:' + g.id] ? '<img class="sw" alt="" src="' + PH['g:' + g.id] + '">' : '<span class="sw" style="background:' + g.sw + '"></span>') + '<div><div class="t1">' + esc(g.name) + '</div>' +
       '<div class="ab">' + g.ab.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>' +
       (g.id === cur ? '<button disabled>مختارة ✓</button>' : has ? '<button data-pick="' + g.id + '">اختاري</button>' :
         '<button data-buy="' + g.id + '"' + (coins() < g.price ? ' disabled' : '') + '>اشتري 🪙' + AR(g.price) + '</button>') + '</div>';
@@ -1917,7 +1969,7 @@ function renderGarage(){
   // معاينة السيارة المختارة في المعرض خلف الشاشة
   equip();
 }
-$('#toGarage').addEventListener('click', function(){ SFX.tap(); renderGarage(); show('s-garage'); });
+$('#toGarage').addEventListener('click', function(){ SFX.tap(); garagePhotos(); renderGarage(); show('s-garage'); });
 
 /* ===== المنظور: خلف السيارة / من مقعد السائق ===== */
 var VIEWNOW = store.get('sibaq.view', 'chase');
