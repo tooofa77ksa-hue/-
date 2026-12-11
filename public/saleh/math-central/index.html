@@ -1322,13 +1322,13 @@ function driveToGate(n, N, cb){
   paintGate(n, N, null); gate.visible = true; st.vTarget = CRUISE;
   if (tun && st.tunAt == null) st.tunAt = st.dist + 80;
 }
-function nitro(){ launch(); st.boost = 2.8; st.shake = .5; st.vTarget = NITRO; st.gatePh = 'go'; paintGate(st.gateN, st.gateN2, 'ok'); st.driftAuto = 1.6; }
+function nitro(){ launch(); st.v = Math.max(st.v, 24); st.boost = 2.8; st.shake = .5; st.vTarget = NITRO; st.gatePh = 'go'; paintGate(st.gateN, st.gateN2, 'ok'); st.driftAuto = 1.6; }
 /* انطلاقة النيترو: دفعة قوية للأمام (السيارة تقفز أمام الكاميرا ومقدمتها ترتفع)، نيران من العوادم، حلقة صدمة، دخان كفرات وآثار */
 function launch(){ st.surge = 0; ring.visible = true; ring.scale.setScalar(.5); ring.material.opacity = 1;
   var rz = CAR_LEN / 2 - .9; for (var i = 0; i < 14; i++) puff(st.x + (i % 2 ? .8 : -.8), .35, rz + .3, (Math.random() - .5) * 2, 2 + Math.random() * 3, 1.4 + Math.random());
   for (var k = 0; k < 8; k++) skidMark(st.x + (k % 2 ? .78 : -.78), rz - k * .35, st.yaw);
   dispatchEvent(new Event('w3d-nitro')); }
-function boost(){ if (st.mode !== 'race' || st.gateWait || st.boost > 0) return false; launch(); st.hold = false; st.boost = 2.6 * CARCFG.nitro; st.shake = .6; return true; }
+function boost(){ if (st.mode !== 'race' || st.gateWait || st.boost > 0) return false; launch(); st.v = Math.max(st.v, 24); st.hold = false; st.boost = 2.6 * CARCFG.nitro; st.shake = .6; return true; }
 function wobble(){ st.shake = .5; st.wob = 1; }
 function detour(){ st.detour = 2.6; st.shake = .8; st.gatePh = 'go'; paintGate(st.gateN, st.gateN2, 'bad'); }
 function finishLine(cb){ st.finAt = st.dist + 280; st.finCb = cb; finish.visible = true; st.vTarget = NITRO * .9; st.boost = 1.4; }
@@ -1441,7 +1441,7 @@ function frame(){
   turn.visible = st.mode === 'show'; turn.position.x = st.x; turnRing.rotation.z += dt * .8;
   st.surge += dt;
   var sg = st.surge < .35 ? Math.sin(st.surge / .35 * Math.PI / 2) : Math.max(0, 1 - (st.surge - .35) / 2.2);   // قفزة سريعة ثم رجوع هادئ
-  player.position.z = -2.4 * sg * CARCFG.nitro;
+  var surgeOff = -2.4 * sg * CARCFG.nitro; if (st.surgeOff == null) st.surgeOff = 0; if (surgeOff > st.surgeOff && st.mode === 'race') st.dist += surgeOff - st.surgeOff; st.surgeOff = surgeOff; player.position.z = surgeOff;   // لا تتراجع السيارة للخلف أثناء عودة الدفعة
   if (ring.visible){ ring.scale.setScalar(.5 + st.surge * 9); ring.material.opacity = Math.max(0, 1 - st.surge * 2.2); if (st.surge > .5) ring.visible = false; }
   var wob = st.wob ? Math.sin(t * 30) * .03 * st.wob : 0; if (st.wob) st.wob = Math.max(0, st.wob - dt * 1.6);
   player.userData.root.rotation.z = -st.vx * .006 + wob;            // ميلان الهيكل
