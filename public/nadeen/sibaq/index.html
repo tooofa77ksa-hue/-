@@ -103,6 +103,14 @@ html:not(.has3d) .stage{display:none}
 .gcar button{border:0;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;min-height:44px;background:var(--gold);color:#3a1d10;box-shadow:0 4px 0 #c9953f;white-space:nowrap}
 .gcar button[disabled]{background:#e7d9e6;color:#8d7a93;box-shadow:none}
 .gcar.on{outline:3px solid var(--gold)}
+.workshop{background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:10px 12px;margin:0 0 12px}
+.workshop h3{margin:0 0 6px;font-size:17px}
+.wrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(0,0,0,.06)}
+.wic{font-size:26px}.wtx b{display:block;font-size:15px}.wtx small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.wbar{height:8px;border-radius:4px;background:var(--paper-2);overflow:hidden;margin:4px 0 2px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,#ff6f91)}
+.wlv{font-weight:800;font-size:24px;color:var(--plum)}.wlv small{font-size:13px}
+.wnote{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.gcar .lock{grid-column:1/-1;font-size:13px;color:#9a3b2a;background:#fff2ec;border-radius:10px;padding:4px 10px;order:5}
 .lookbox{background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:10px 12px;margin:12px 0}
 .lookbox{overflow:hidden}.lookbox h3{margin:0 0 4px;font-size:17px}
 #lkPic{float:left;width:110px;height:128px;object-fit:cover;border-radius:14px;margin:0 0 4px 10px;box-shadow:0 6px 16px -8px rgba(20,4,30,.6)}
@@ -511,6 +519,7 @@ body.racing .ticker{display:none}
     <div class="stage" aria-hidden="true"></div>
     <p class="howto">اجمعي العملات: كل إجابة صحيحة <b>🪙١٠</b>، وكل <b>تحدّي نيترو</b> (مهارة تفكير عليا) <b>🪙٤٠</b>، والمركز في السباق حتى <b>🪙٣٠</b>. ثم اشتري سيارة فاخرة بقدرات خارقة.</p>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsG">٠</b> عملة</span></div>
+    <div class="workshop" id="workshop"></div>
     <div class="list" id="garage"></div>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span></a></div>
   </div>
@@ -1094,6 +1103,44 @@ function seatDriver(car, look){
   var d = makeDriverModel(look); if (!d) return null; d.name = 'driver';
   d.position.copy(SEAT[car.userData.model] || SEAT.ferrari); car.add(d); return d;
 }
+
+/* ترقيات المواد: قطع حقيقية تُركَّب على السيارة حسب مستوى كل مادة (٠–٥) */
+var PERK = { spd: 1, arm: 1 };
+var PM = {
+  chrome: new THREE.MeshStandardMaterial({ color: '#e8ebf0', metalness: 1, roughness: .12 }),
+  carbon: new THREE.MeshPhysicalMaterial({ color: '#16171b', metalness: .4, roughness: .45, clearcoat: 1, clearcoatRoughness: .2 }),
+  tank: new THREE.MeshPhysicalMaterial({ color: '#1e5bff', metalness: .7, roughness: .25, clearcoat: 1 }),
+  tankGlow: new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 1.6, 2.6), toneMapped: false }),
+  dark: new THREE.MeshStandardMaterial({ color: '#08080a', roughness: .6 })
+};
+var _ray = new THREE.Raycaster(), _down = new THREE.Vector3(0, -1, 0);
+function surfY(root, x, z, def){ _ray.set(new THREE.Vector3(x, 6, z), _down); var h = _ray.intersectObject(root, true).filter(function(i){ return i.object.visible && i.object.material !== MAT.glass; });
+  if (!h.length) return def; var w = h[0].point.clone(); return root.parent ? root.parent.worldToLocal(w).y : w.y; }
+function buildParts(pk){
+  var old = player.getObjectByName('parts'); if (old) player.remove(old);
+  var g = new THREE.Group(); g.name = 'parts'; var root = player.userData.root; if (!root) return;
+  var ry = player.rotation.y, py = player.position.y; player.rotation.y = 0; player.updateMatrixWorld(true);
+  var bx = new THREE.Box3().setFromObject(root); bx.min.sub(player.position); bx.max.sub(player.position);
+  var wd = bx.max.x - bx.min.x, ln = bx.max.z - bx.min.z, rz = bx.max.z, fz = bx.min.z;
+  var Y = function(x, z, d){ var w = new THREE.Vector3(x, 0, z); player.localToWorld(w); return surfY(root, w.x, w.z, d) - py; };
+  function cyl(r, l, m){ var c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 20), m); c.rotation.x = Math.PI / 2; return c; }
+  function box(x, y, z, m){ return new THREE.Mesh(new THREE.BoxGeometry(x, y, z), m); }
+  // الرياضيات = المحرك: عادم كروم مزدوج (١)، وفتحة هواء على الغطاء (٣)، وعادم رباعي (٥)
+  if (pk.math >= 1){ var ex = pk.math >= 5 ? [-.26, -.14, .14, .26] : [-.2, .2]; ex.forEach(function(x){ var c = cyl(.05, .2, PM.chrome); c.position.set(x * wd / 1.95, .42, rz - .04); g.add(c); var e = cyl(.036, .21, PM.dark); e.position.copy(c.position); g.add(e); }); }
+  if (pk.math >= 3){ var hz = fz + ln * .3, hy = Y(0, hz, .8); var sc = box(.46, .07, .42, PM.carbon); sc.position.set(0, hy + .02, hz); sc.rotation.x = -.08; g.add(sc); var mo = box(.36, .05, .04, PM.dark); mo.position.set(0, hy + .045, hz - .2); g.add(mo); }
+  // العلوم = النيترو: خزانا نيترو خلف المقعدين (١)، وثلاثة (٤)
+  if (pk.science >= 1){ var tz = rz - ln * .32, xs = pk.science >= 4 ? [-.28, 0, .28] : [-.2, .2]; xs.forEach(function(x){ var ty = Y(x, tz, .7); var t = cyl(.07, .42, PM.tank); t.position.set(x, ty + .075, tz); g.add(t); var r = new THREE.Mesh(new THREE.TorusGeometry(.072, .008, 8, 24), PM.tankGlow); r.position.set(x, ty + .075, tz - .12); g.add(r); }); }
+  // لغتي = التحكم: جناح خلفي كربون (١)، وكفرات أعرض (٣)، وجناح أكبر (٥)
+  if (pk.arabic >= 1){ var wz = rz - .32, wy = Y(0, wz, .85), big = pk.arabic >= 5 ? 1.15 : 1; var span = Math.min(wd * .6, 1.3) * big; var wing = box(span, .03, .26 * big, PM.carbon); wing.position.set(0, wy + .2 * big, wz); wing.rotation.x = .12; g.add(wing);
+    [-1, 1].forEach(function(sd){ var st2 = box(.03, .2 * big, .1, PM.carbon); st2.position.set(sd * span * .3, wy + .1 * big, wz); g.add(st2); var ep = box(.02, .12, .3 * big, PM.carbon); ep.position.set(sd * span / 2, wy + .2 * big, wz); g.add(ep); }); }
+  (player.userData.wheels || []).forEach(function(w){ if (w.userData.sx == null) w.userData.sx = w.scale.x; w.scale.x = w.userData.sx * (pk.arabic >= 3 ? 1.2 : 1); });
+  // الإنجليزي = الحماية: تنانير جانبية (١)، وشفّة أمامية (٣)، وناشر خلفي (٥)
+  if (pk.english >= 1){ [-1, 1].forEach(function(sd){ var sk = box(.06, .08, ln * .42, PM.carbon); sk.position.set(sd * wd * .41, .2, (fz + rz) / 2 + .1); g.add(sk); }); }
+  if (pk.english >= 3){ var sp = box(wd * .86, .03, .16, PM.carbon); sp.position.set(0, .12, fz + .05); g.add(sp); }
+  if (pk.english >= 5){ for (var i = -2; i <= 2; i++){ var fn2 = box(.02, .1, .26, PM.carbon); fn2.position.set(i * .17, .17, rz - .08); g.add(fn2); } }
+  player.rotation.y = ry; player.updateMatrixWorld(true);
+  player.add(g);
+}
 /* ناقل الحركة: ست درجات حسب السرعة، ودورات المحرك */
 var GEAR_TOP = [0, 38, 72, 108, 148, 196, 400];
 function gearOf(k){ var g = 1; while (g < 6 && k > GEAR_TOP[g]) g++; var lo = GEAR_TOP[g - 1], hi = GEAR_TOP[g] === 400 ? 330 : GEAR_TOP[g];
@@ -1365,6 +1412,9 @@ var CARCFG = { model: 'ferrari', color: '#8e4bd6', finish: null, nitro: 1, drift
 var cockpit = null, VIEW = 'chase';
 function equipPlayer(cfg){
   cfg = Object.assign({}, CARCFG, cfg || {}); var same = cfg.model === CARCFG.model && cfg.finish === CARCFG.finish;
+  var pk = cfg.perks || {}, on = !cfg.cls;   // في سباق الفصل: الترقيات شكلية فقط (العدل بين الطالبات)
+  PERK = { spd: on ? 1 + .03 * (pk.math || 0) : 1, arm: on ? 1 + .08 * (pk.english || 0) : 1 };
+  cfg = Object.assign({}, cfg, { nitro: (cfg.nitro || 1) * (on ? 1 + .05 * (pk.science || 0) : 1), drift: (cfg.drift || 1) * (on ? 1 + .06 * (pk.arabic || 0) : 1) });
   CARCFG = cfg;
   if (!same || !player.userData.model){
     var nc = makeCar(cfg.color, false, true, cfg.model, cfg.finish);
@@ -1384,6 +1434,8 @@ function equipPlayer(cfg){
   [player.userData.root, cockpit].forEach(function(r){ if (r) r.traverse(function(o){ if (o.isMesh && o.userData.isBody) o.material = cfg.finish ? finishMat(cfg.color, cfg.finish) : paint(cfg.color); }); });
   addHands(player.userData.steer, .15, cfg.color);
   player.userData.model = player.userData.model || cfg.model; seatDriver(player, cfg.look);
+  buildParts(cfg.perks || {});
+  sleeveMat.color.set((cfg.look && cfg.look.suit) || '#34303c').multiplyScalar(.85); sleeveMat.sheenColor.set('#ffffff').multiplyScalar(.35);
   addCluster(cockpit || player.userData.root);
   var armRoot = cockpit || player.userData.root;
   if (!player.userData.arms || player.userData.arms[0].parent !== armRoot) player.userData.arms = makeArms(armRoot);
@@ -1405,6 +1457,7 @@ function setView(v){
   MAT.glass.opacity = inside ? .12 : .42; MAT.glass.needsUpdate = true;
   neonUnder.visible = !inside;
   var dv = player.getObjectByName('driver'); if (dv) dv.visible = !inside;
+  var pt = player.getObjectByName('parts'); if (pt) pt.visible = !inside;
   return VIEW;
 }
 /* اسم فوق كل منافسة (مهم في سباق الفصل) */
@@ -1446,7 +1499,7 @@ function launch(){ st.surge = 0; ring.visible = true; ring.scale.setScalar(.5); 
   dispatchEvent(new Event('w3d-nitro')); }
 function boost(){ if (st.mode !== 'race' || st.gateWait || st.boost > 0) return false; launch(); st.hold = false; st.boost = 2.6 * CARCFG.nitro; st.shake = .6; return true; }
 function wobble(){ st.shake = .5; st.wob = 1; }
-function detour(){ st.detour = 2.6; st.shake = .8; st.gatePh = 'go'; paintGate(st.gateN, st.gateN2, 'bad'); }
+function detour(){ st.detour = 2.6 * (2 - PERK.arm); st.shake = .8; st.gatePh = 'go'; paintGate(st.gateN, st.gateN2, 'bad'); }
 function finishLine(cb){ st.finAt = st.dist + 280; st.finCb = cb; finish.visible = true; st.vTarget = NITRO * .9; st.boost = 1.4; }
 function hold(on){ st.hold = !!on; }
 function steer(d){ st.steer = Math.max(-1, Math.min(1, d || 0)); }
@@ -1497,7 +1550,8 @@ function frame(){
   // السرعة
   var vT = st.vTarget;
   if (st.boost > 0){ st.boost -= dt; vT = NIT(); if (st.boost <= 0) st.vTarget = CRUISE; }
-  if (st.detour > 0){ st.detour -= dt; vT = DETOUR_V; }
+  vT *= PERK.spd;
+  if (st.detour > 0){ st.detour -= dt; vT = DETOUR_V * PERK.arm; }
   if (race && st.gateAt != null && st.gatePh !== 'go'){
     var rem = st.gateAt - 18 - st.dist;
     if (st.gatePh === 'app'){
@@ -1571,7 +1625,7 @@ function frame(){
   var braking = st.mode !== 'show' && (dvv < -3 || st.hold || st.gateWait) ? 1 : 0;
   brakeL += (braking - brakeL) * Math.min(1, dt * 10);
   MAT.tail.emissiveIntensity = 2.4 + brakeL * 6;
-  brakeGlow.forEach(function(b){ b.visible = VIEW !== 'cockpit'; b.material.opacity = .45 + brakeL * .55; b.scale.setScalar(.55 + brakeL * .9); b.position.x = b.userData.sd * (player.userData.model === 'concept' ? .78 : .62); });
+  brakeGlow.forEach(function(b){ b.visible = VIEW !== 'cockpit' && st.mode !== 'show' && brakeL > .03; b.material.opacity = brakeL; b.scale.setScalar(.55 + brakeL * .9); b.position.x = b.userData.sd * (player.userData.model === 'concept' ? .78 : .62); });
   var gNow = gearOf(st.v * 3.6).g; if (st.mode === 'race' && gNow > lastGear){ popT = .16; } lastGear = gNow; popT = Math.max(0, popT - dt);
   flames.forEach(function(f){ f.visible = st.boost > 0 || popT > 0; if (f.visible && !(st.boost > 0)){ f.scale.set(.6, 1, .45 + Math.random() * .3); return; } if (f.visible){ var s = .75 + Math.random() * .55, big = st.surge < .6 ? 1.6 : 1; f.scale.set(big * (.9 + Math.random() * .3), 1, s * big * (1 + Math.min(1, st.boost) * .6)); f.rotation.z = (Math.random() - .5) * .3; } });
   nitroLight.intensity = st.boost > 0 ? (st.surge < .6 ? 16 : 7) + Math.random() * 5 : 0;
@@ -2103,11 +2157,25 @@ function botsStep(){
 var GARAGE = [
   { id: 'classic', name: 'الرياضية الكلاسيكية', price: 0, model: 'ferrari', finish: null, nitro: 1, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['بلون سيارتكِ'], sw: 'linear-gradient(135deg,#8e4bd6,#ff6f91)' },
   { id: 'chrome', name: 'الرياضية الكروم', price: 150, model: 'ferrari', finish: 'chrome', nitro: 1.25, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['نيترو أقوى ٢٥٪', 'لمعة مرآة'], sw: 'linear-gradient(135deg,#f4f6fa,#8d95a3)' },
-  { id: 'carbon', name: 'الرياضية الكربون', price: 250, model: 'ferrari', finish: 'carbon', nitro: 1.15, drift: 1.45, flame: 'blue', coin: 1, hots: 1.25, ab: ['تفحيط أطول', 'نقاط التفكير ×١٫٢٥'], sw: 'linear-gradient(135deg,#3a3c44,#0f1013)' },
-  { id: 'gold', name: 'الرياضية الذهبية', price: 350, model: 'ferrari', finish: 'gold', nitro: 1.25, drift: 1.2, flame: 'gold', coin: 1.5, hots: 1.5, ab: ['عملات ×١٫٥', 'لهب ذهبي', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ffe38a,#b07a12)' },
-  { id: 'concept', name: 'سيارة المستقبل الكهربائية', price: 600, model: 'concept', finish: 'pearl', nitro: 1.6, drift: 1.3, flame: 'electric', coin: 1.5, hots: 2, ab: ['نيترو كهربائي خارق ٦٠٪', 'نقاط التفكير ×٢', 'عملات ×١٫٥'], sw: 'linear-gradient(135deg,#7fd6ff,#3a1d6e)' }
+  { id: 'carbon', need: { k: 'h', v: 3, t: 'حلّي ٣ تحديات نيترو صح' }, name: 'الرياضية الكربون', price: 250, model: 'ferrari', finish: 'carbon', nitro: 1.15, drift: 1.45, flame: 'blue', coin: 1, hots: 1.25, ab: ['تفحيط أطول', 'نقاط التفكير ×١٫٢٥'], sw: 'linear-gradient(135deg,#3a3c44,#0f1013)' },
+  { id: 'gold', need: { k: 'best', v: 250, t: 'وصّلي سرعتكِ إلى ٢٥٠ كم/س بالنيترو' }, name: 'الرياضية الذهبية', price: 350, model: 'ferrari', finish: 'gold', nitro: 1.25, drift: 1.2, flame: 'gold', coin: 1.5, hots: 1.5, ab: ['عملات ×١٫٥', 'لهب ذهبي', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ffe38a,#b07a12)' },
+  { id: 'concept', need: { k: 'c', v: 40, t: '٤٠ إجابة صحيحة' }, name: 'سيارة المستقبل الكهربائية', price: 600, model: 'concept', finish: 'pearl', nitro: 1.6, drift: 1.3, flame: 'electric', coin: 1.5, hots: 2, ab: ['نيترو كهربائي خارق ٦٠٪', 'نقاط التفكير ×٢', 'عملات ×١٫٥'], sw: 'linear-gradient(135deg,#7fd6ff,#3a1d6e)' }
 ];
 function coins(){ return +store.get('sibaq.coins', 0) || 0; }
+/* تقدّم المواد (مشترك بين كل ألعاب نادين: رياضيات، علوم، لغتي، إنجليزي). كل مادة تبني جزءًا من السيارة */
+var CHILD = 'nadeen', SUBJ = 'math', PK = 'itqan.' + CHILD + '.v1', LV = [10, 25, 50, 100, 200];
+var SUBJS = [{ k: 'math', n: 'الرياضيات', p: 'المحرك', ic: '⚙️', d: 'سرعة أعلى، وعادم كروم، وفتحة هواء' },
+  { k: 'science', n: 'العلوم', p: 'النيترو', ic: '🔥', d: 'نيترو أقوى، وخزانات نيترو ظاهرة' },
+  { k: 'arabic', n: 'لغتي', p: 'التحكم', ic: '🛞', d: 'تفحيط أثبت، وجناح خلفي، وكفرات أعرض' },
+  { k: 'english', n: 'الإنجليزي', p: 'الحماية', ic: '🛡️', d: 'تخسرين سرعة أقل عند الخطأ، وبدي كت' }];
+function prog(){ var p = store.get(PK, null); p = p && typeof p === 'object' ? p : {}; p.subjects = p.subjects || {}; SUBJS.forEach(function(s){ var x = p.subjects[s.k] || {}; p.subjects[s.k] = { c: +x.c || 0, h: +x.h || 0 }; }); return p; }
+function addProg(kind){ var p = prog(); p.subjects[SUBJ][kind] += 1; store.set(PK, p); }
+function pts(k){ var x = prog().subjects[k]; return x.c + 3 * x.h; }
+function lvl(k){ var v = pts(k), l = 0; while (l < 5 && v >= LV[l]) l++; return l; }
+function perks(){ var o = {}; SUBJS.forEach(function(s){ o[s.k] = lvl(s.k); }); return o; }
+function totals(){ var p = prog(), c = 0, h = 0; SUBJS.forEach(function(s){ c += p.subjects[s.k].c; h += p.subjects[s.k].h; }); return { c: c, h: h, best: +store.get('sibaq.best', 0) || 0 }; }
+function needOk(g){ if (!g.need) return true; var T = totals(); return T[g.need.k] >= g.need.v; }
+function needTxt(g){ var T = totals(), n = g.need; return '🔒 تُفتح: ' + n.t + ' (' + AR(Math.min(T[n.k], n.v)) + '/' + AR(n.v) + ')'; }
 function addCoins(n){ var c = coins() + Math.round(n); store.set('sibaq.coins', c); paintCoins(); return c; }
 function owned(){ var o = store.get('sibaq.owned', ['classic']) || ['classic']; if (o.indexOf('classic') < 0) o.push('classic'); return o; }
 function curCar(){ var id = store.get('sibaq.car', 'classic'); return GARAGE.filter(function(g){ return g.id === id && owned().indexOf(id) >= 0; })[0] || GARAGE[0]; }
@@ -2128,16 +2196,24 @@ function renderLook(){
 }
 function lookPic(){ if (!E.portrait) return; try { var u = E.portrait(myLook(), 240, 280); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
 function myLook(){ var l = store.get('sibaq.look', null) || {}; return { hair: l.hair || 0, hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff' }; }
-function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook() }; }
+function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook(), perks: perks(), cls: !!(R && R.cls) }; }
 function equip(color){ if (E.equip) E.equip(carCfg(color)); else E.setDriver(color || curDriver().car); }
 function renderGarage(){
   paintCoins();
+  var pr = prog();
+  $('#workshop').innerHTML = '<h3>🔧 ورشة سيارتكِ: كل مادة تبني جزءًا منها</h3>' + SUBJS.map(function(s){
+    var l = lvl(s.k), v = pts(s.k), nx = LV[l], prev = l ? LV[l - 1] : 0, f = l >= 5 ? 1 : (v - prev) / (nx - prev);
+    return '<div class="wrow"><span class="wic">' + s.ic + '</span><div class="wtx"><b>' + s.p + ' · ' + s.n + '</b><small>' + s.d + '</small>' +
+      '<div class="wbar"><i style="width:' + Math.round(f * 100) + '%"></i></div><small>' + (l >= 5 ? 'وصلتِ أعلى مستوى، ما شاء الله!' : 'باقي ' + AR(nx - v) + ' نقطة للمستوى ' + AR(l + 1) + (s.k === SUBJ ? '' : ' (من لعبة ' + s.n + ')')) + '</small></div>' +
+      '<span class="wlv">' + AR(l) + '<small>/٥</small></span></div>';
+  }).join('') + '<p class="wnote">كل إجابة صحيحة = نقطة، وكل تحدّي نيترو صح = ٣ نقاط. في سباق الفصل تبقى القطع للشكل فقط حتى يكون السباق عادلًا.</p>';
   var own = owned(), cur = curCar().id;
   $('#garage').innerHTML = GARAGE.map(function(g){
     var has = own.indexOf(g.id) >= 0;
     return '<div class="gcar' + (g.id === cur ? ' on' : '') + '">' + (PH['g:' + g.id] ? '<img class="sw" alt="" src="' + PH['g:' + g.id] + '">' : '<span class="sw" style="background:' + g.sw + '"></span>') + '<div><div class="t1">' + esc(g.name) + '</div>' +
       '<div class="ab">' + g.ab.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>' +
-      (g.id === cur ? '<button disabled>مختارة ✓</button>' : has ? '<button data-pick="' + g.id + '">اختاري</button>' :
+      (!has && !needOk(g) ? '<div class="lock">' + needTxt(g) + '</div>' : '') +
+      (g.id === cur ? '<button disabled>مختارة ✓</button>' : has ? '<button data-pick="' + g.id + '">اختاري</button>' : !needOk(g) ? '<button disabled>🔒 مقفلة</button>' :
         '<button data-buy="' + g.id + '"' + (coins() < g.price ? ' disabled' : '') + '>اشتري 🪙' + AR(g.price) + '</button>') + '</div>';
   }).join('');
   $('#garage').querySelectorAll('[data-pick]').forEach(function(b){ b.addEventListener('click', function(){ store.set('sibaq.car', b.getAttribute('data-pick')); SFX.tap(); renderGarage(); equip(); }); });
@@ -2234,7 +2310,7 @@ function hotsEnd(ok, timeout){
   $('#opts').querySelectorAll('.opt').forEach(function(b){ b.disabled = true; });
   var g = curCar();
   if (ok){
-    var bonus = 40 * g.hots; R.coins = (R.coins || 0) + bonus * g.coin; R.hotsOk = (R.hotsOk || 0) + 1;
+    var bonus = 40 * g.hots; R.coins = (R.coins || 0) + bonus * g.coin; R.hotsOk = (R.hotsOk || 0) + 1; addProg('h');
     R.gain += 300; R.score += 1500 * R.mult * g.hots;
     SFX.ok();
     $('#fb').innerHTML = '<div class="head"><span class="ic">' + IC_OK + '</span>ممتاز! فكّرتِ بخطوات صحيحة</div>' +
@@ -2270,7 +2346,7 @@ function answer(i, btn){
     R.res.push({ q: q, st: R.att === 0 ? 1 : 2, picks: R.picks.slice() });
     R.gain += STEP; botsStep(); R.done++;
     R.mult = Math.min(10, R.mult + (R.att === 0 ? 3 : 1)); R.score += 500 * R.mult; paintMult(true);
-    R.coins = (R.coins || 0) + (R.att === 0 ? 10 : 5) * curCar().coin;
+    R.coins = (R.coins || 0) + (R.att === 0 ? 10 : 5) * curCar().coin; addProg('c');
     SFX.ok(); toast('نيترو <span class="sgn" dir="ltr">−' + meters(STEP) + '</span> م', true); E.nitro(); vign(2.4);
     fb.className = 'fb good';
     fb.innerHTML = '<div class="head"><span class="ic">' + IC_OK + '</span>' + (R.att === 0 ? 'صح! طريق مختصر' : 'صح! راجعتِ فوصلتِ') + '</div>' +
@@ -2422,6 +2498,7 @@ function uiFrame(ts){
   var dl = $('#driftlbl'); dl.classList.toggle('on', !!dr); if (dr) $('#driftPts').textContent = '+' + grp(Math.floor(R.drift / 10) * 10);
   screech(dr && !$('#s-race').hidden);
   var v = Math.round(kmh);
+  if (v > (R.best || 0)){ R.best = v; if (v > (+store.get('sibaq.best', 0) || 0)) store.set('sibaq.best', v); }
   if (v !== spShown){
     spShown = v; $('#spV').textContent = AR(v);
     if (E.gear){ var gg = E.gear(); $('#spGear').textContent = gg ? 'الدرجة ' + AR(gg) : 'N'; }
