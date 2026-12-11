@@ -185,6 +185,8 @@ html:not(.has3d) .stage{display:none}
 .lanes .horn{position:fixed;right:calc(14px + var(--safe-r));bottom:calc(150px + var(--safe-b));width:auto!important;height:46px!important;padding:0 16px;border-radius:23px!important;font-weight:700;font-size:15px}
 @media (min-width:900px) and (min-height:700px){.lanes .horn{bottom:calc(180px + var(--safe-b))}}
 .lanes .nitrob{position:fixed;right:calc(14px + var(--safe-r));bottom:calc(204px + var(--safe-b));width:auto!important;height:50px!important;padding:0 16px;border-radius:25px!important;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#2a6bff,#29e6ff)!important;border-color:#bff4ff!important;box-shadow:0 0 18px rgba(41,230,255,.55)}
+.speedo .gear{display:block;font-style:normal;font-size:11px;font-weight:700;color:#ffd27a;line-height:1.2}
+@media (max-aspect-ratio:4/5){body.incar .lanes .nitrob{bottom:auto;top:calc(118px + var(--safe-t))}body.incar .lanes .horn{bottom:auto;top:calc(176px + var(--safe-t))}body.incar .speedo{transform:scale(.78);transform-origin:100% 100%}}
 .lanes .nitrob[disabled]{opacity:.45;box-shadow:none}
 .lanes .nitrob span{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#1b4fd0;margin-inline-start:4px;font-size:14px}
 @media (min-width:900px) and (min-height:700px){.lanes .nitrob{bottom:calc(240px + var(--safe-b))}}
@@ -472,7 +474,7 @@ body.racing .ticker{display:none}
         <circle id="spArc" cx="60" cy="60" r="45" fill="none" stroke="url(#spG)" stroke-width="7" stroke-dasharray="0 282.7" transform="rotate(135 60 60)" stroke-linecap="round"/>
         <g id="spNeedle" transform="rotate(-135 60 60)"><path d="M60 60 L58.4 60 L60 21 L61.6 60Z" fill="#fff"/><circle cx="60" cy="60" r="4.5" fill="#ffd27a"/></g>
       </svg>
-      <div class="v"><div><b id="spV">٠</b><small>كم/س</small></div></div>
+      <div class="v"><div><b id="spV">٠</b><small>كم/س</small><i class="gear" id="spGear">١</i></div></div>
     </div>
   </div>
   <div class="panel" id="panel">
@@ -970,12 +972,12 @@ function finishMat(col, f){
 }
 /* يدا السائق بقفّازات سباق (أشكال من الكود) تمسكان المقود وتدوران معه */
 var gloveMat = new THREE.MeshStandardMaterial({ color: '#1c1b20', roughness: .55 });
-var sleeveMat = new THREE.MeshStandardMaterial({ color: '#2c2f38', roughness: .8 });
+var sleeveMat = new THREE.MeshPhysicalMaterial({ color: '#34303c', roughness: .88, sheen: 1, sheenRoughness: .8, sheenColor: new THREE.Color('#9b90a6') });
 var stripeMats = {};
 /* يدان حقيقيتان (نموذج يد WebXR، رخصة MIT) بقفّاز قيادة، أصابعها مثنية تقبض على طوق المقود عند ٩ و٣ */
-var gloveSkin = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: .62, metalness: .05 });
+var gloveSkin = new THREE.MeshPhysicalMaterial({ color: '#211e25', roughness: .46, metalness: .02, clearcoat: .35, clearcoatRoughness: .45, sheen: .7, sheenRoughness: .5, sheenColor: new THREE.Color('#8f8398') });
 /* قبضة اليد: عظام اليد في النموذج إخوة (غير متسلسلة)، فنلفّ كل إصبع يدويًا: كل مفصل يدير ما بعده حول محور عرض الكف */
-var GRIP = [1.3, 1.4, 1.0], THUMB = [.3, .4];
+var GRIP = [1.42, 1.5, 1.1], THUMB = [.3, .4];
 function curlHand(h, side){
   var q = new THREE.Quaternion(), P = new THREE.Vector3(), V = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
   function rot(bones, j, ax, ang){ q.setFromAxisAngle(ax, ang); P.copy(bones[j].position);
@@ -1003,6 +1005,7 @@ function hand(side, R, col){
   var K = new THREE.Vector3(), kb = h.getObjectByName('middle-finger-phalanx-proximal');
   if (kb){ kb.getWorldPosition(K); }   // المفصل نسبةً لأصل اليد (اليد ليست في المشهد بعد)
   h.position.set(side * (R + .005), 0, .03).sub(K);
+  h.scale.setScalar(1.1); h.position.multiplyScalar(1.1); h.position.x += side * -.012;
   var g = new THREE.Group(); g.add(h);
   g.userData.wrist = h.getObjectByName('wrist') || h;
   return g;
@@ -1017,8 +1020,65 @@ function addHands(steerInner, R, col){
   var hl = hand(-1, R, col), hr = hand(1, R, col); hs.add(hl, hr); steerInner.add(hs);
   hs.userData.hands = [hl, hr];
 }
+
+/* ناقل الحركة: ست درجات حسب السرعة، ودورات المحرك */
+var GEAR_TOP = [0, 38, 72, 108, 148, 196, 400];
+function gearOf(k){ var g = 1; while (g < 6 && k > GEAR_TOP[g]) g++; var lo = GEAR_TOP[g - 1], hi = GEAR_TOP[g] === 400 ? 330 : GEAR_TOP[g];
+  return { g: k < 1 ? 0 : g, rpm: k < 1 ? 900 : Math.min(8000, 1500 + (k - lo) / Math.max(1, hi - lo) * 6000) }; }
+/* لوحة العدادات داخل المقصورة: عدّادان بإبر حقيقية (السرعة والدورات) ورقم الدرجة، خلف زجاج لامع */
+var clusterTex = null, clusterCtx = null, clusterN = 0, AD = '٠١٢٣٤٥٦٧٨٩';
+function arD(n){ return String(n).replace(/\d/g, function(d){ return AD[d]; }); }
+function addCluster(cr){
+  if (!cr) return; var old = cr.getObjectByName('cluster'); if (old) return;
+  cr.updateMatrixWorld(true); var inv = cr.matrixWorld.clone().invert(), box = new THREE.Box3(), tmp = new THREE.Box3(), dash = [];
+  cr.traverse(function(o){ if (o.isMesh && o.material && o.material.name === 'Dashboard'){ dash.push(o); o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(inv.clone().multiply(o.matrixWorld)); box.union(tmp); } });
+  if (!dash.length) return;
+  if (!clusterTex){ var c = mkCanvas(640, 200); clusterCtx = c.getContext('2d'); clusterTex = new THREE.CanvasTexture(c); clusterTex.colorSpace = THREE.SRGBColorSpace; clusterTex.anisotropy = 4; }
+  var ctr = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  var eye = EYE.concept, w = Math.max(sz.x, .2) * 1.08, h = w * 200 / 640;
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: clusterTex, toneMapped: false }));
+  m.name = 'cluster';
+  var toEye = eye.clone().sub(ctr).normalize(); m.position.copy(ctr).addScaledVector(toEye, .015);
+  var M = new THREE.Matrix4().lookAt(eye, m.position, new THREE.Vector3(0, 1, 0)); m.quaternion.setFromRotationMatrix(M);
+  cr.add(m); dash.forEach(function(o){ o.visible = false; });
+  drawCluster(0);
+}
+function gauge(x, cx, cy, r, f, max, step, label, red){
+  x.save();
+  var g = x.createRadialGradient(cx, cy - r * .3, r * .1, cx, cy, r); g.addColorStop(0, '#2a2530'); g.addColorStop(1, '#0b0a0f');
+  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+  x.lineWidth = 5; x.strokeStyle = '#8d8a94'; x.stroke(); x.lineWidth = 2; x.strokeStyle = '#3c3843'; x.beginPath(); x.arc(cx, cy, r - 5, 0, 7); x.stroke();
+  var a0 = Math.PI * .75, span = Math.PI * 1.5;
+  if (red){ x.strokeStyle = '#e03a3a'; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, r - 12, a0 + span * red, a0 + span); x.stroke(); }
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (var v = 0; v <= max; v += step / 2){
+    var a = a0 + span * v / max, major = (v % step) === 0, r1 = r - 10, r2 = r - (major ? 22 : 16);
+    x.strokeStyle = major ? '#f3efe6' : '#9d98a3'; x.lineWidth = major ? 3 : 1.5;
+    x.beginPath(); x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); x.stroke();
+    if (major){ x.fillStyle = '#f3efe6'; x.font = '700 15px Tahoma,Arial'; x.fillText(arD(label ? v / 1000 : v), cx + Math.cos(a) * (r - 34), cy + Math.sin(a) * (r - 34)); }
+  }
+  var na = a0 + span * Math.max(0, Math.min(1, f));
+  x.shadowColor = 'rgba(255,80,40,.8)'; x.shadowBlur = 8; x.strokeStyle = '#ff5a2a'; x.lineWidth = 4; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(cx - Math.cos(na) * 10, cy - Math.sin(na) * 10); x.lineTo(cx + Math.cos(na) * (r - 16), cy + Math.sin(na) * (r - 16)); x.stroke();
+  x.shadowBlur = 0; x.fillStyle = '#1d1b22'; x.beginPath(); x.arc(cx, cy, 9, 0, 7); x.fill(); x.strokeStyle = '#77727e'; x.lineWidth = 2; x.stroke();
+  x.restore();
+}
+function drawCluster(k){
+  if (!clusterCtx) return; var x = clusterCtx, W2 = 640, H2 = 200, gr = gearOf(k);
+  x.clearRect(0, 0, W2, H2);
+  var bg = x.createLinearGradient(0, 0, 0, H2); bg.addColorStop(0, '#15131a'); bg.addColorStop(1, '#050407'); x.fillStyle = bg; x.fillRect(0, 0, W2, H2);
+  gauge(x, 150, 104, 92, k / 320, 320, 40, false, 0);
+  gauge(x, 490, 104, 92, gr.rpm / 8000, 8000, 1000, true, .8);
+  x.fillStyle = '#0a090d'; x.fillRect(262, 46, 116, 112); x.strokeStyle = '#4a4552'; x.lineWidth = 2; x.strokeRect(262, 46, 116, 112);
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#ffb347'; x.shadowColor = 'rgba(255,170,60,.9)'; x.shadowBlur = 10; x.font = '800 64px Tahoma,Arial'; x.fillText(gr.g ? arD(gr.g) : 'N', 320, 92); x.shadowBlur = 0;
+  x.fillStyle = '#d9d3c7'; x.font = '700 16px Tahoma,Arial'; x.fillText(arD(Math.round(k)) + ' كم/س', 320, 140);
+  var gl = x.createLinearGradient(0, 0, W2 * .6, H2); gl.addColorStop(0, 'rgba(255,255,255,.16)'); gl.addColorStop(.35, 'rgba(255,255,255,.03)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gl; x.fillRect(0, 0, W2, H2);
+  clusterTex.needsUpdate = true;
+}
 /* الساعدان: من الكتفين إلى اليدين، يُحسبان كل إطار فيبقيان متصلين مهما دار المقود */
-var armGeo = new THREE.CapsuleGeometry(.038, 1, 4, 12);
+var armGeo = new THREE.CapsuleGeometry(.052, 1, 6, 16);
 function makeArms(root){
   var arms = [-1, 1].map(function(sd){ var m = new THREE.Mesh(armGeo, sleeveMat); m.userData.side = sd; root.add(m); return m; });
   return arms;
@@ -1245,6 +1305,7 @@ function equipPlayer(cfg){
   }
   [player.userData.root, cockpit].forEach(function(r){ if (r) r.traverse(function(o){ if (o.isMesh && o.userData.isBody) o.material = cfg.finish ? finishMat(cfg.color, cfg.finish) : paint(cfg.color); }); });
   addHands(player.userData.steer, .15, cfg.color);
+  addCluster(cockpit || player.userData.root);
   var armRoot = cockpit || player.userData.root;
   if (!player.userData.arms || player.userData.arms[0].parent !== armRoot) player.userData.arms = makeArms(armRoot);
   neonUnder.material.color.set(cfg.color).multiplyScalar(1.8);
@@ -1515,6 +1576,7 @@ function frame(){
   camera.fov = st.fov; camera.aspect = aspect;
   st.shake = Math.max(0, st.shake - dt); var sh = st.shake * .22;
   var inCar = VIEW === 'cockpit' && st.mode !== 'show';
+  if (inCar){ if ((clusterN++ & 3) === 0) drawCluster(st.mode === 'show' ? 0 : st.v * 3.6); }
   if (inCar) updateArms(); else if (player.userData.arms) player.userData.arms.forEach(function(m){ m.visible = false; });
   if (inCar){
     camera.fov = aspect < .8 ? 82 : aspect < 1.2 ? 74 : 66; camera.fov += st.boost > 0 ? 8 : 0;
@@ -1524,7 +1586,8 @@ function frame(){
     camPos.x += (Math.random() - .5) * sh * .25; camPos.y += (Math.random() - .5) * sh * .25 + Math.sin(t * 19) * .004 * sp;
     camera.position.copy(camPos);
     var fw = FWD[player.userData.model] || -1;
-    lookAt.set(eye.x, eye.y - 1.0, eye.z + fw * 12).applyMatrix4(croot.matrixWorld);
+    var tilt = aspect > 1.5 ? .62 : aspect > 1 ? .8 : 1.0;
+    lookAt.set(eye.x, eye.y - tilt, eye.z + fw * 12).applyMatrix4(croot.matrixWorld);
   } else if (st.mode === 'show'){
     // معرض السيارات: السيارة تدور على منصة مضيئة مثل الألعاب
     st.orbit += dt * .55; player.rotation.y = st.orbit;
@@ -1594,7 +1657,7 @@ function thumbs(items, w, h){
   renderer.setScissorTest(false); renderer.setViewport(vp);
   return urls;
 }
-window.__w3d = { thumbs: thumbs, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
+window.__w3d = { thumbs: thumbs, gear: function(){ return gearOf(kmh()).g; }, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
   detour: detour, finishLine: finishLine, boost: boost, hold: hold, equip: equipPlayer, view: setView, lane: lane, steer: steer, drift: drift, drifting: drifting, kmh: kmh,
   _st: st, _sky: sky,
   stats: function(){ var i = renderer.info; return { calls: i.render.calls, tris: i.render.triangles, tier: tier, pr: renderer.getPixelRatio(), carLen: CAR_LEN, carW: CAR_W }; } };
@@ -1973,7 +2036,7 @@ $('#toGarage').addEventListener('click', function(){ SFX.tap(); garagePhotos(); 
 
 /* ===== المنظور: خلف السيارة / من مقعد السائق ===== */
 var VIEWNOW = store.get('sibaq.view', 'chase');
-function applyView(){ if (E.view) VIEWNOW = E.view(VIEWNOW); $('#viewBtn').textContent = VIEWNOW === 'cockpit' ? '🚘' : '🎥'; $('#viewBtn').setAttribute('aria-label', VIEWNOW === 'cockpit' ? 'المنظور من الخلف' : 'منظور السائق'); }
+function applyView(){ if (E.view) VIEWNOW = E.view(VIEWNOW); $('#viewBtn').textContent = VIEWNOW === 'cockpit' ? '🚘' : '🎥'; document.body.classList.toggle('incar', VIEWNOW === 'cockpit'); $('#viewBtn').setAttribute('aria-label', VIEWNOW === 'cockpit' ? 'المنظور من الخلف' : 'منظور السائق'); }
 $('#viewBtn').addEventListener('click', function(){ VIEWNOW = VIEWNOW === 'cockpit' ? 'chase' : 'cockpit'; store.set('sibaq.view', VIEWNOW); SFX.tap(); applyView(); });
 document.addEventListener('keydown', function(e){ if ((e.key === 'c' || e.key === 'C' || e.key === 'ؤ') && !$('#s-race').hidden){ VIEWNOW = VIEWNOW === 'cockpit' ? 'chase' : 'cockpit'; store.set('sibaq.view', VIEWNOW); applyView(); } });
 
@@ -2245,6 +2308,7 @@ function uiFrame(ts){
   var v = Math.round(kmh);
   if (v !== spShown){
     spShown = v; $('#spV').textContent = AR(v);
+    if (E.gear){ var gg = E.gear(); $('#spGear').textContent = gg ? 'الدرجة ' + AR(gg) : 'N'; }
     var f = Math.min(1, v / 320);
     $('#spArc').setAttribute('stroke-dasharray', (188.5 * f).toFixed(1) + ' 282.7');
     $('#spNeedle').setAttribute('transform', 'rotate(' + (-135 + 270 * f).toFixed(1) + ' 60 60)');
