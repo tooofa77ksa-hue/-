@@ -39,6 +39,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   background:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 38%,var(--sky-2) 66%,var(--sky-3) 88%,var(--sky-4) 100%);overflow:hidden}
 .has3d .menu{background:linear-gradient(180deg,rgba(30,10,48,.92) 0%,rgba(42,20,64,.72) 34%,rgba(42,20,64,.30) 70%,rgba(42,20,64,.55) 100%)}
 .has3d #s-result.menu{background:linear-gradient(180deg,rgba(30,10,48,.88) 0%,rgba(42,20,64,.78) 40%,rgba(42,20,64,.86) 100%)}
+.stage{height:34vh;min-height:200px;max-height:380px;margin:0 -16px;pointer-events:none}
+.has3d #s-home.menu,.has3d #s-garage.menu{background:linear-gradient(180deg,rgba(30,10,48,.55) 0%,rgba(30,10,48,0) 16%,rgba(30,10,48,0) 40%,rgba(42,20,64,.80) 52%,rgba(42,20,64,.86) 100%)}
+html:not(.has3d) .stage{display:none}
+@media (min-aspect-ratio:6/5){.stage{height:30vh;min-height:170px}}
 .menu .land{position:absolute;inset:auto 0 0 0;height:46vh;pointer-events:none;z-index:0}
 .has3d .menu .land{display:none}
 .menu .land svg{position:absolute;bottom:0;width:100%;height:100%}
@@ -393,6 +397,7 @@ body.racing .ticker{display:none}
       <h1>سباق المركزي</h1>
       <p>أسئلة المركزي من دروسكِ، على طريق المدينة وقت الغروب</p>
     </header>
+    <div class="stage" aria-hidden="true"></div>
     <h2 class="step"><span class="num">١</span>اختاري لون سيارتكِ واكتبي اسمكِ</h2>
     <div class="drivers" id="drivers"></div>
     <label class="namebox" id="namebox"><span>اسمكِ (يظهر في السباق والنتيجة):</span>
@@ -487,6 +492,7 @@ body.racing .ticker{display:none}
   <div class="wrap">
     <button class="back" data-go="s-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button>
     <h2 class="step"><span class="num">🏎️</span>الكراج</h2>
+    <div class="stage" aria-hidden="true"></div>
     <p class="howto">اجمعي العملات: كل إجابة صحيحة <b>🪙١٠</b>، وكل <b>تحدّي نيترو</b> (مهارة تفكير عليا) <b>🪙٤٠</b>، والمركز في السباق حتى <b>🪙٣٠</b>. ثم اشتري سيارة فاخرة بقدرات خارقة.</p>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsG">٠</b> عملة</span></div>
     <div class="list" id="garage"></div>
@@ -1036,6 +1042,14 @@ function updateArms(){
 /* سيارة اللاعبة + النيترو + النيون تحت السيارة */
 var player = new THREE.Group(); player.userData = {};
 scene.add(player);
+/* منصة المعرض الدوّارة (تظهر في شاشة اختيار السيارة والكراج فقط) */
+var turn = new THREE.Group(); scene.add(turn);
+var turnDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.25, .07, 64), new THREE.MeshPhysicalMaterial({ color: '#1a1622', metalness: .6, roughness: .45, clearcoat: .4, clearcoatRoughness: .4 }));
+turnDisc.position.y = -.02; turnDisc.receiveShadow = true; turn.add(turnDisc);
+var turnGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color('#c08bff').multiplyScalar(2.2), toneMapped: false });
+var turnEdge = new THREE.Mesh(new THREE.TorusGeometry(3.18, .035, 8, 96), turnGlow); turnEdge.rotation.x = -Math.PI / 2; turnEdge.position.y = .02; turn.add(turnEdge);
+var turnRing = new THREE.Mesh(new THREE.RingGeometry(2.55, 2.62, 64, 1, 0, Math.PI * 1.6), turnGlow); turnRing.rotation.x = -Math.PI / 2; turnRing.position.y = .021; turn.add(turnRing);
+var turnLight = new THREE.PointLight('#fff4e8', 7, 10, 2); turnLight.position.set(1.5, 5.5, 3.2); turn.add(turnLight);
 function radial(stops){ var c = mkCanvas(128, 128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 1, 64, 64, 63);
   stops.forEach(function(s){ g.addColorStop(s[0], s[1]); }); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
 var underTex = radial([[0, 'rgba(255,255,255,1)'], [.45, 'rgba(255,255,255,.45)'], [1, 'rgba(255,255,255,0)']]);
@@ -1232,6 +1246,7 @@ function equipPlayer(cfg){
   var armRoot = cockpit || player.userData.root;
   if (!player.userData.arms || player.userData.arms[0].parent !== armRoot) player.userData.arms = makeArms(armRoot);
   neonUnder.material.color.set(cfg.color).multiplyScalar(1.8);
+  if (turnGlow) turnGlow.color.set(cfg.color).multiplyScalar(2.2);
   var fc = cfg.flame === 'electric' ? [1.2, 2.2, 3.2] : cfg.flame === 'gold' ? [3, 2.2, 1] : [2.4, 2.4, 2.6];
   flameMat.color.setRGB(fc[0], fc[1], fc[2]);
   flames.forEach(function(f, i){ f.position.set(cfg.model === 'concept' ? [-.55, 0, .55][i] : [-.2, 0, .2][i], cfg.model === 'concept' ? .45 : .5, CAR_LEN / 2 - .02); f.children.forEach(function(m){ m.visible = cfg.model !== 'concept' || i !== 1; }); });
@@ -1395,7 +1410,8 @@ function frame(){
 
   // سيارة اللاعبة
   player.position.x = st.x;
-  player.rotation.y = st.yaw;
+  if (st.mode !== 'show') player.rotation.y = st.yaw;
+  turn.visible = st.mode === 'show'; turn.position.x = st.x; turnRing.rotation.z += dt * .8;
   st.surge += dt;
   var sg = st.surge < .35 ? Math.sin(st.surge / .35 * Math.PI / 2) : Math.max(0, 1 - (st.surge - .35) / 2.2);   // قفزة سريعة ثم رجوع هادئ
   player.position.z = -2.4 * sg * CARCFG.nitro;
@@ -1489,7 +1505,8 @@ function frame(){
   }
 
   // الكاميرا
-  var r = viewEl && !viewEl.closest('[hidden]') ? viewEl.getBoundingClientRect() : { left: 0, top: 0, width: W, height: H };
+  var stEl = st.mode === 'show' ? document.querySelector('.screen:not([hidden]) .stage') : null;
+  var r = stEl ? stEl.getBoundingClientRect() : viewEl && !viewEl.closest('[hidden]') ? viewEl.getBoundingClientRect() : { left: 0, top: 0, width: W, height: H };
   var vw = Math.max(1, r.width), vh = Math.max(1, r.height), aspect = vw / vh;
   var baseFov = aspect < .8 ? 68 : aspect < 1.2 ? 60 : 52;
   st.fov += ((baseFov + (st.boost > 0 ? 14 : 0) + Math.min(6, st.v / 12)) - st.fov) * Math.min(1, dt * 3);
@@ -1507,10 +1524,10 @@ function frame(){
     var fw = FWD[player.userData.model] || -1;
     lookAt.set(eye.x, eye.y - 1.0, eye.z + fw * 12).applyMatrix4(croot.matrixWorld);
   } else if (st.mode === 'show'){
-    st.orbit += dt * .2;
-    var a = .35 + Math.sin(st.orbit) * .75;
-    camPos.set(st.x + Math.sin(a) * 6.6, 1.3 + Math.sin(st.orbit * .7) * .3, Math.cos(a) * 6.6);
-    camera.position.copy(camPos); lookAt.set(st.x, .55, 0);
+    // معرض السيارات: السيارة تدور على منصة مضيئة مثل الألعاب
+    st.orbit += dt * .55; player.rotation.y = st.orbit;
+    var dd = aspect < .8 ? 6.9 : aspect < 1.2 ? 5.6 : aspect < 2.2 ? 4.7 : 3.6;
+    camPos.set(st.x, 1.55, dd); camera.position.copy(camPos); lookAt.set(st.x, .5, 0);
   } else {
     var back = aspect < .8 ? 7.4 : 6.4, up = aspect < .8 ? 2.6 : 2.1;
     st.camX += (st.x * .8 + st.yaw * -2.2 - st.camX) * Math.min(1, dt * 4);   // الكاميرا تتأخر قليلًا فتُظهر زاوية التفحيط
@@ -1869,10 +1886,10 @@ function botsStep(){
 }
 /* ===== العملات والكراج ===== */
 var GARAGE = [
-  { id: 'classic', name: 'الفيراري الكلاسيكية', price: 0, model: 'ferrari', finish: null, nitro: 1, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['بلون سيارتكِ'], sw: 'linear-gradient(135deg,#8e4bd6,#ff6f91)' },
-  { id: 'chrome', name: 'فيراري الكروم', price: 150, model: 'ferrari', finish: 'chrome', nitro: 1.25, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['نيترو أقوى ٢٥٪', 'لمعة مرآة'], sw: 'linear-gradient(135deg,#f4f6fa,#8d95a3)' },
-  { id: 'carbon', name: 'فيراري الكربون', price: 250, model: 'ferrari', finish: 'carbon', nitro: 1.15, drift: 1.45, flame: 'blue', coin: 1, hots: 1.25, ab: ['تفحيط أطول', 'نقاط التفكير ×١٫٢٥'], sw: 'linear-gradient(135deg,#3a3c44,#0f1013)' },
-  { id: 'gold', name: 'فيراري الذهب', price: 350, model: 'ferrari', finish: 'gold', nitro: 1.25, drift: 1.2, flame: 'gold', coin: 1.5, hots: 1.5, ab: ['عملات ×١٫٥', 'لهب ذهبي', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ffe38a,#b07a12)' },
+  { id: 'classic', name: 'الرياضية الكلاسيكية', price: 0, model: 'ferrari', finish: null, nitro: 1, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['بلون سيارتكِ'], sw: 'linear-gradient(135deg,#8e4bd6,#ff6f91)' },
+  { id: 'chrome', name: 'الرياضية الكروم', price: 150, model: 'ferrari', finish: 'chrome', nitro: 1.25, drift: 1, flame: 'blue', coin: 1, hots: 1, ab: ['نيترو أقوى ٢٥٪', 'لمعة مرآة'], sw: 'linear-gradient(135deg,#f4f6fa,#8d95a3)' },
+  { id: 'carbon', name: 'الرياضية الكربون', price: 250, model: 'ferrari', finish: 'carbon', nitro: 1.15, drift: 1.45, flame: 'blue', coin: 1, hots: 1.25, ab: ['تفحيط أطول', 'نقاط التفكير ×١٫٢٥'], sw: 'linear-gradient(135deg,#3a3c44,#0f1013)' },
+  { id: 'gold', name: 'الرياضية الذهبية', price: 350, model: 'ferrari', finish: 'gold', nitro: 1.25, drift: 1.2, flame: 'gold', coin: 1.5, hots: 1.5, ab: ['عملات ×١٫٥', 'لهب ذهبي', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ffe38a,#b07a12)' },
   { id: 'concept', name: 'سيارة المستقبل الكهربائية', price: 600, model: 'concept', finish: 'pearl', nitro: 1.6, drift: 1.3, flame: 'electric', coin: 1.5, hots: 2, ab: ['نيترو كهربائي خارق ٦٠٪', 'نقاط التفكير ×٢', 'عملات ×١٫٥'], sw: 'linear-gradient(135deg,#7fd6ff,#3a1d6e)' }
 ];
 function coins(){ return +store.get('sibaq.coins', 0) || 0; }
