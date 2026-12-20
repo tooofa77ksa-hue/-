@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خطة التحسين المدرسي ١٤٤٨هـ</title>
+    <meta name="description" content="منصة خطة التحسين المدرسي للعام ١٤٤٨هـ — الابتدائية الخامسة والستون بعد المائة" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#15445a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CR96B8uP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CmUYlR3i.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      مسار نظيف ← hash، قبل أن يُحمَّل التطبيق.
+
+      وقع هذا فعلًا: كُتب khutta-165.web.app/operational-plan فظهرت خطة
+      التحسين. السبب أن Firebase Hosting يخدّم index.html لكل مسار (قاعدة
+      ** ← /index.html)، ثم يجد HashRouter العنوان بلا hash فيذهب إلى
+      المسار الافتراضي. فالرابط النظيف كان يفتح المشروع الخطأ دائمًا.
+
+      هذه ثماني أسطر تحوّل المسار إلى hash قبل أن يقرأ الموجّه العنوان.
+      الموجّه يبقى HashRouter كما هو، ولا يتغير شيء في التطبيق.
+
+      لا تمسّ الملفات الحقيقية: /assets/… و/audio/… و/favicon.svg تُخدَّم
+      من القرص ولا تصل إلى index.html أصلًا.
+    -->
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, "");
+        if (path && path !== "/index.html" && !location.hash) {
+          location.replace("/#" + path + location.search);
+        }
+      })();
+    </script>
+  </body>
+</html>

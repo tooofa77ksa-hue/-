@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="خطة التحسين المدرسي">
+  <rect width="64" height="64" rx="14" fill="#15445a"/>
+  <path d="M32 14 52 24 32 34 12 24 32 14Z" fill="#0d9b98"/>
+  <path d="M20 29v9c0 3.6 5.4 6.5 12 6.5s12-2.9 12-6.5v-9" fill="none" stroke="#07a869" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M52 24v11" fill="none" stroke="#c1b489" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
