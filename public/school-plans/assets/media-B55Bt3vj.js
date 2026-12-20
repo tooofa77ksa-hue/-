@@ -1,1 +1,1 @@
-var e=`/audio/anthem.mp3`;function t(e){return e?.schoolPhotoUrl??`/assets/school-1200.jpg`}function n(e){return e?.anthemUrl??`/audio/anthem.mp3`}export{n,t as r,e as t};
+var e=`/-/school-plans/audio/anthem.mp3`;function t(e){return e?.schoolPhotoUrl??`/-/school-plans/assets/school-1200.jpg`}function n(e){return e?.anthemUrl??`/-/school-plans/audio/anthem.mp3`}export{n,t as r,e as t};
