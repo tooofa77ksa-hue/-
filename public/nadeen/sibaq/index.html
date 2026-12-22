@@ -2969,7 +2969,8 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
 </script>
 <style>#nashHome{position:fixed;bottom:72px;left:10px;z-index:58;width:auto;padding:0 14px;height:46px;font:700 15px inherit;gap:6px;background:#f6c453;color:#3a2200;border-color:#fff}#nashHome.off{display:none}</style>
 <button class="iconbtn" id="nashHome" type="button">🎵 أنشودة</button>
-<div id="nashBox" hidden><div class="nh"><span>📻 راديو السيارة</span><button id="nashX" aria-label="إغلاق">✕</button></div><div id="nashList"></div><div id="nashFrame"></div></div>
+<style>#nashBox.mini{width:136px !important;top:118px}#nashBox.mini #nashList{display:none}#nashBox.mini .nh span{font-size:11px}#nashBox .nh .nx{display:flex;gap:4px}#nashExp{border:0;background:none;color:#fff;font-size:14px;cursor:pointer}</style>
+<div id="nashBox" hidden><div class="nh"><span>📻 أنشودة</span><span class="nx"><button id="nashExp" aria-label="تكبير أو تصغير">⤢</button><button id="nashX" aria-label="إغلاق">✕</button></span></div><div id="nashList"></div><div id="nashFrame"></div></div>
 <script>
 (function(){
   /* راديو السيارة: أضيفي أي أنشودة جديدة هنا (معرّف يوتيوب + العنوان). الافتراضي: للأولاد ١، وللبنات ٠ */
@@ -2983,7 +2984,7 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   function play(i){ cur=i; try{ localStorage.setItem('sibaq.radio',String(i)); }catch(e){}
     fr.innerHTML=''; var f=document.createElement('iframe'), id=SONGS[i].id;
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&playsinline=1&rel=0';
-    f.allow='autoplay; encrypted-media'; f.title=SONGS[i].t; fr.appendChild(f); paint(); }
+    f.allow='autoplay; encrypted-media'; f.title=SONGS[i].t; fr.appendChild(f); paint(); box.classList.add('mini'); }
   function open_(){ box.hidden=false; var l=last(); play(l!=null?l:(0)); }
   function close_(){ fr.innerHTML=''; cur=-1; box.hidden=true; }
   ls.addEventListener('click',function(e){ e.stopPropagation(); var t=e.target.closest('.nt'); if(t) play(+t.dataset.i); });
@@ -2991,6 +2992,7 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   var h=document.getElementById('nashHome'); h.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
   setInterval(function(){ var r=document.getElementById('hPos'); h.classList.toggle('off', !!(r && r.offsetParent)); },700);
   x.addEventListener('click',function(e){ e.stopPropagation(); close_(); });
+  var ex=document.getElementById('nashExp'); if(ex) ex.addEventListener('click',function(e){ e.stopPropagation(); box.classList.toggle('mini'); });
   window.__radio={ songs:SONGS, play:play };
 })();
 </script>
