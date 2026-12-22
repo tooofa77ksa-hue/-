@@ -1591,10 +1591,10 @@ function makeBuilding(id, w, fogOn){
   body.position.set(0, h * .41, -7.2); g.add(body);
   g.userData = { w: w, h: h }; return g;
 }
-var SCHOOLS = { awf: makeBuilding('awf', 46), maw: makeBuilding('maw', 40), s165: makeBuilding('s165', 36) };
+var SCHOOLS = { awf: makeBuilding('awf', 46), maw: makeBuilding('maw', 40), s165: makeBuilding('s165', 40) };
 var SCHOOL_ON = 'awf';
 Object.keys(SCHOOLS).forEach(function(k){
-  var b = SCHOOLS[k]; b.position.set(-(ROAD_W / 2 + 7), 0, -30); b.rotation.y = Math.PI / 2 - .32; b.visible = (k === SCHOOL_ON); startLine.add(b);
+  var b = SCHOOLS[k]; if (k === 's165'){ b.position.set(-(ROAD_W / 2 + 24), 0, -95); b.rotation.y = Math.PI / 2 - .75; } else { b.position.set(-(ROAD_W / 2 + 7), 0, -30); b.rotation.y = Math.PI / 2 - .32; } b.visible = (k === SCHOOL_ON); startLine.add(b);
 });
 function setSchool(id){ if (!SCHOOLS[id]) return; SCHOOL_ON = id; Object.keys(SCHOOLS).forEach(function(k){ SCHOOLS[k].visible = k === id; }); }
 /* جدة التاريخية (البلد): واجهات روشان على جانبي الطريق عند كل بوابة */
@@ -2163,7 +2163,7 @@ function attach(){
   setTimeout(makePhotos, 400);
 }
 var SCHOOLS = [{ id: 's165', n: 'المدرسة الابتدائية ١٦٥', img: 'bld_s165.jpg' }, { id: 'awf', n: 'مدرسة عبد الرحمن بن عوف', img: 'bld_awf.jpg' }, { id: 'maw', n: 'مجمع الأمير محمد بن سعود (الموهوبين)', img: 'bld_maw.jpg' }];
-function mySchool(){ var v = store.get('sibaq.saleh.school', 'awf'); return SCHOOLS.some(function(x){ return x.id === v; }) ? v : 'awf'; }
+function mySchool(){ var def = (window.GN && GN.sex() === 'm') ? 'awf' : 's165', v = store.get('sibaq.saleh.school', def); return SCHOOLS.some(function(x){ return x.id === v; }) ? v : def; }
 function renderSchools(){
   var el = $('#schools'); if (!el) return; var cur = mySchool();
   if (E.setSchool) E.setSchool(cur);
@@ -3090,6 +3090,7 @@ var CL = (function(){
   function startHome(){ GN.sweep(); renderDrivers(); try { renderSchools(); renderLook(); } catch (e){} }
   function pick(sx){
     GN.set(sx);
+    try { localStorage.removeItem('sibaq.saleh.school'); } catch (e){}
     try { var lk = store.get('sibaq.saleh.look', null); if (lk && lk.sx !== sx) store.set('sibaq.saleh.look', null); } catch (e){}
     location.reload();
   }
