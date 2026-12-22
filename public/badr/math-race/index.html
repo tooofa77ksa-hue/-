@@ -311,6 +311,24 @@ table.tally td{padding:1px 8px;vertical-align:middle}
 .standings i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
 .standings .me{font-weight:700}
 .standings em{font-style:normal;margin-inline-start:auto;color:#f3d6e6;font-size:14.5px}
+.award{display:grid;gap:8px;margin:10px 0}
+.award .a{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:16px;padding:8px 14px;font-weight:700;color:var(--plum)}
+.award .a .ic{font-size:2.2em;line-height:1}
+.award .a small{display:block;font-weight:600;opacity:.8}
+.award .a.win{background:#fff3c8;outline:3px solid #f4c04e;animation:cupPop .8s ease-out both}
+.award .a.me{box-shadow:0 0 0 3px #7b3fd0 inset}
+.award .a.win .ic{font-size:3.2em;filter:drop-shadow(0 3px 6px rgba(120,80,0,.4))}
+.cupbig{font-size:64px;line-height:1;text-align:center;animation:cupPop .9s ease-out both}
+@keyframes cupPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#nashBox{position:fixed;top:64px;left:8px;width:min(46vw,230px);z-index:60;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.35);background:#120820;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#nashBox[hidden]{display:none}
+#nashBox .nh{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 8px;font-size:12px;color:#fff;background:rgba(32,12,48,.9)}
+#nashBox .nh button{border:0;background:none;color:#fff;font-size:15px;cursor:pointer}
+#nashBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#nashBox{width:min(62vw,280px)}
+#nashList{display:grid;gap:3px;padding:4px;background:rgba(32,12,48,.9)}
+#nashList .nt{border:0;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);text-align:right;cursor:pointer}
+#nashList .nt[aria-pressed=true]{background:#f4c04e;color:#3a1d10}
 .res-enc{background:var(--paper);border-radius:var(--r-md);padding:10px 14px;color:var(--plum);font-weight:700;text-align:center;font-size:18px;margin:10px 0}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btnrow .go{margin-top:6px}
@@ -472,6 +490,7 @@ table.t th,table.t td{direction:ltr;min-width:30px}
       <div class="pill"><small>المركز</small><b id="hPos">١</b></div>
       <button class="iconbtn" id="viewBtn" aria-label="منظور السائق" title="منظور السائق">🎥</button>
       <button class="iconbtn" id="mute" aria-label="كتم الصوت"></button>
+      <button class="iconbtn" id="nashBtn" aria-label="أنشودة السيارة" title="أنشودة السيارة">🎵</button>
     </div>
     <div class="row2">
       <div class="pill score"><small>النقاط</small><b id="hScore">٠</b></div>
@@ -2364,7 +2383,8 @@ function finish(){
   var h = '<div class="res-top">' +
     '<svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 6h16l10 30H48zM82 6H66L56 36h16z" fill="#b8475c"/><circle cx="60" cy="72" r="40" fill="' + medalCol + '"/><circle cx="60" cy="72" r="31" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>' +
     '<text x="60" y="88" text-anchor="middle" font-size="44" font-weight="700" fill="#3a1d10" font-family="Baloo Bhaijaan 2">' + AR(pos) + '</text></svg>' +
-    '<h2>المركز ' + ORD[pos - 1] + '</h2><p>' + (R.mist ? 'جولة «أخطائي»' : L ? 'الدرس ' + esc(L.idAr) + ': ' + esc(L.name) : 'الفصل ' + S.ch.nAr + ': ' + esc(S.ch.name)) + '</p>' +
+        (pos === 1 ? '<div class="cupbig" aria-hidden="true">🏆</div>' : '') +
+    '<h2>' + (pos === 1 ? 'كأس المركز الأول!' : 'المركز ' + ORD[pos - 1]) + '</h2><p>' + (R.mist ? 'جولة «أخطائي»' : L ? 'الدرس ' + esc(L.idAr) + ': ' + esc(L.name) : 'الفصل ' + S.ch.nAr + ': ' + esc(S.ch.name)) + '</p>' +
     '<p>نقاطك ' + grp(Math.floor(R.score / 10) * 10) + '</p>' +
     '<p class="coins" style="display:inline-block;margin-top:8px">🪙 +' + AR(earned) + ' · رصيدك ' + AR(bal) + '</p>' +
     (R.hotsN ? '<p>⚡ تحدّيات التفكير العليا: ' + AR(R.hotsOk || 0) + ' من ' + AR(R.hotsN) + '</p>' : '') + '</div>' +
@@ -2416,6 +2436,30 @@ var CL = (function(){
   function rosterHtml(list){ return list.length ? list.map(function(k){ return '<span class="kid"><i style="background:' + esc(k.car) + '"></i>' + esc(k.name) + '</span>'; }).join('') : '<p class="clmsg">لا أحد بعد… اطلب من الطلاب كتابة الرمز.</p>'; }
   function kidList(){ return Object.keys(kids).map(function(id){ return kids[id]; }); }
   function sendAll(o){ Object.keys(conns).forEach(function(id){ try { conns[id].send(o); } catch(e){} }); }
+  function awardHtml(list, me){
+    var n = list.length;
+    if (!n) return '<div class="res-enc">انتهى السباق. أحسنتَ، والتوفيق من الله! 🌟</div>';
+    function prize(i){
+      if (n === 1) return ['🏆', 'كأس المثابرة'];
+      if (i === 0) return ['🏆', 'كأس الفائز'];
+      if (n === 2) return ['🥈', 'ميدالية الاجتهاد'];
+      if (i === 1) return ['🥈', 'ميدالية الإتقان'];
+      if (i === 2) return ['🥉', 'ميدالية المثابرة'];
+      return ['⭐', 'نجمة الاجتهاد'];
+    }
+    var h = '<div class="award">' + list.map(function(k, i){
+      var pz = prize(i), mine = me != null && String(k.id) === String(me);
+      return '<div class="a' + (i === 0 ? ' win' : '') + (mine ? ' me' : '') + '"><span class="ic">' + pz[0] + '</span><span>' + esc(k.name) + (mine ? ' (أنتَ)' : '') + '<small>' + pz[1] + ' · ' + AR(k.c || 0) + ' إجابة صحيحة</small></span></div>';
+    }).join('') + '</div>';
+    var msg;
+    if (n === 1) msg = 'أتممتَ السباق وحدك، وهذا كأس المثابرة لك: ركّزتَ فوصلتَ، والتوفيق من الله. 🌟';
+    else if (n === 2) msg = 'سباق جميل بين صديقين: الكأس لمن سبق اليوم، وكلاكما كسبتما علمًا وأجرًا، ولكلٍّ جولته القادمة بإذن الله. 🌟';
+    else msg = 'اجتمعتم معًا وراجعتم معًا، فربحتم كلكم: الكأس لمن سبق اليوم، ولكل واحد ميدالية أو نجمة على اجتهادها، وغدًا جولة جديدة بإذن الله. 🌟';
+    var mi = -1; list.forEach(function(k, i){ if (me != null && String(k.id) === String(me)) mi = i; });
+    if (mi === 0 && n > 1) msg = 'مبارك! الكأس بجهدك، والتوفيق من الله. ' + msg;
+    else if (mi > 0) msg = 'اجتهدتَ وحاولتَ، وهذا ما يُحسب لكِ. قارن نفسك بنفسك بالأمس لا بغيركِ، وكأس الجولة القادمة قريب منك بإذن الله. ' + msg;
+    return h + '<div class="res-enc">' + msg + '</div>';
+  }
   function rank(list){ return list.slice().sort(function(a, b){ return (b.c - a.c) || (b.gain - a.gain) || (b.done - a.done) || (a.name < b.name ? -1 : 1); }); }
   function rankLive(list){ return list.slice().sort(function(a, b){ return (b.done * 1000 + b.gain) - (a.done * 1000 + a.gain) || (b.c - a.c); }); }
   function boardHtml(list, N, me){
@@ -2489,7 +2533,7 @@ var CL = (function(){
     var list = rank(kidList()), top = list.slice(0, 3), order = [1, 0, 2];
     var h = '<div class="podium">' + order.filter(function(i){ return top[i]; }).map(function(i){ var k = top[i];
       return '<div class="p' + (i + 1) + '"><b>' + AR(i + 1) + '</b><i style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:' + esc(k.car) + '"></i> ' + esc(k.name) + '<br><small>' + AR(k.c) + ' صحيحة</small></div>'; }).join('') + '</div>' +
-      '<div class="res-enc">أحسنتم جميعًا! كل واحد اجتهد وحاول، والتوفيق من الله. 🌟</div>' +
+      awardHtml(list, null) +
       '<div class="allstars">' + list.map(function(k){ return '<span>' + esc(k.name) + ' · ' + '⭐'.repeat(Math.max(1, Math.min(5, Math.round((k.c || 0) / Math.max(1, hostN) * 5)))) + '</span>'; }).join('') + '</div>' +
       '<div class="btnrow" style="margin-top:16px"><button class="go" id="clAgain">سباق جديد بنفس الطلاب</button><button class="ghost" id="clClose">إغلاق</button></div>';
     $('#board').innerHTML = h; $('#clEnd').hidden = true; $('#hostTitle').textContent = 'نتيجة سباق الفصل';
@@ -2557,7 +2601,7 @@ var CL = (function(){
         var tr = $('#track'); if (tr._dots && tr._dots.length !== R.bots.length + 1){ tr._dots.forEach(function(x){ x.remove(); }); tr._dots = null; }
         hud();
       }
-      var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(d.ended ? rank(boardList) : rankLive(boardList), d.N || 8, me) + (d.ended ? '<div class="res-enc">انتهى السباق. أحسنت، والتوفيق من الله! 🌟</div>' : '');
+      var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(d.ended ? rank(boardList) : rankLive(boardList), d.N || 8, me) + (d.ended ? awardHtml(rank(boardList), me) : '');
       if (d.ended) ended = true;
     }
   }
@@ -2586,6 +2630,29 @@ var CL = (function(){
 /* البداية */
 renderDrivers();
 window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(){ return E; } };
+})();
+</script>
+<div id="nashBox" hidden><div class="nh"><span>📻 راديو السيارة</span><button id="nashX" aria-label="إغلاق">✕</button></div><div id="nashList"></div><div id="nashFrame"></div></div>
+<script>
+(function(){
+  /* راديو السيارة: أضيفي أي أنشودة جديدة هنا (معرّف يوتيوب + العنوان). الافتراضي: للأولاد ١، وللبنات ٠ */
+  var SONGS=[ {id:'yRcr95QS0NY', t:'صرخة واحلى تصفيق — فرقة أمسيات'}, {id:'qTuNLFQeaJ8', t:'يا ذاكر الأصحاب كن متأدبًا — مؤسسة إنشاد'} ];
+  var b=document.getElementById('nashBtn'), box=document.getElementById('nashBox'), fr=document.getElementById('nashFrame'), x=document.getElementById('nashX'), ls=document.getElementById('nashList');
+  if(!b) return;
+  function sex(){ try{ return JSON.parse(localStorage.getItem('sibaq.saleh.sex'))==='m'?'m':'f'; }catch(e){ return 'f'; } }
+  function last(){ try{ var v=+localStorage.getItem('sibaq.radio'); return v>=0&&v<SONGS.length&&localStorage.getItem('sibaq.radio')!==null?v:null; }catch(e){ return null; } }
+  var cur=-1;
+  function paint(){ ls.innerHTML=SONGS.map(function(s,i){ return '<button type="button" class="nt" data-i="'+i+'" aria-pressed="'+(i===cur)+'">🎵 '+s.t+'</button>'; }).join(''); }
+  function play(i){ cur=i; try{ localStorage.setItem('sibaq.radio',String(i)); }catch(e){}
+    fr.innerHTML=''; var f=document.createElement('iframe'), id=SONGS[i].id;
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&playsinline=1&rel=0';
+    f.allow='autoplay; encrypted-media'; f.title=SONGS[i].t; fr.appendChild(f); paint(); }
+  function open_(){ box.hidden=false; var l=last(); play(l!=null?l:(1)); }
+  function close_(){ fr.innerHTML=''; cur=-1; box.hidden=true; }
+  ls.addEventListener('click',function(e){ e.stopPropagation(); var t=e.target.closest('.nt'); if(t) play(+t.dataset.i); });
+  b.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
+  x.addEventListener('click',function(e){ e.stopPropagation(); close_(); });
+  window.__radio={ songs:SONGS, play:play };
 })();
 </script>
 </body>
