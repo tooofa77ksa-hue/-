@@ -563,7 +563,7 @@ body.racing .ticker{display:none}
       <input id="myname" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اسمكِ هنا"></label>
     <div class="schoolbox"><h3>🏫 اختاري المدرسة التي تنطلقين منها</h3>
       <div class="schools" id="schools"></div><small>ثم تتسابقين إلى <b>إدارة تعليم جدة</b> وتفوزين عند خط النهاية.</small></div>
-    <div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3>
+    <div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تجهيز المجسّمات… لحظات وتظهر الصورة.</p>
       <div class="lrow" id="lrChara"><span>الشخصية</span><div id="lkChara"></div></div>
       <div class="lrow" id="lrHair"><span>التسريحة</span><div id="lkHair"></div></div>
       <div class="lrow" id="lrHc"><span>لون الشعر</span><div id="lkHc"></div></div>
@@ -2155,6 +2155,7 @@ function attach(){
   E = window.__w3d;
   document.documentElement.classList.remove('no3d');
   equip(); paintCoins(); renderSchools();
+  var ln = $('#ldNote'); if (ln) ln.hidden = true;
   E.showroom();
   setTimeout(makePhotos, 400);
 }
@@ -2163,7 +2164,7 @@ function mySchool(){ var v = store.get('sibaq.saleh.school', 'awf'); return SCHO
 function renderSchools(){
   var el = $('#schools'); if (!el) return; var cur = mySchool();
   if (E.setSchool) E.setSchool(cur);
-  el.innerHTML = SCHOOLS.map(function(x){ return '<button class="sch" type="button" data-sc="' + x.id + '" aria-pressed="' + (cur === x.id) + '"><img alt="' + x.n + '" src="' + (E.asset ? E.asset(x.img) : '') + '">' + x.n + '</button>'; }).join('');
+  el.innerHTML = SCHOOLS.map(function(x){ return '<button class="sch" type="button" data-sc="' + x.id + '" aria-pressed="' + (cur === x.id) + '"><img alt="' + x.n + '" src="' + (E.asset ? E.asset(x.img) : (window.__A && __A[x.img] ? 'data:image/jpeg;base64,' + __A[x.img] : '')) + '">' + x.n + '</button>'; }).join('');
   el.querySelectorAll('.sch').forEach(function(b){ b.addEventListener('click', function(){ store.set('sibaq.saleh.school', b.getAttribute('data-sc')); SFX.tap(); renderSchools(); }); });
 }
 var PH = {};
@@ -2183,7 +2184,7 @@ function garagePhotos(){
   } catch (e){}
 }
 addEventListener('w3d-ready', attach);
-addEventListener('w3d-fail', function(){ document.documentElement.classList.add('no3d'); });
+addEventListener('w3d-fail', function(){ document.documentElement.classList.add('no3d'); var ln = document.getElementById('ldNote'); if (ln) ln.textContent = 'تعذّر تشغيل المجسّمات على هذا الجهاز. اللعبة تعمل بدونها.'; });
 if (window.__w3d) attach();
 
 /* ---------------- الصوت (اختياري) ---------------- */
@@ -3083,7 +3084,7 @@ var CL = (function(){
 
 /* البداية: ولد أو بنت أولًا */
 (function(){
-  function startHome(){ GN.sweep(); renderDrivers(); }
+  function startHome(){ GN.sweep(); renderDrivers(); try { renderSchools(); renderLook(); } catch (e){} }
   function pick(sx){
     GN.set(sx);
     try { var lk = store.get('sibaq.saleh.look', null); if (lk && lk.sx !== sx) store.set('sibaq.saleh.look', null); } catch (e){}
