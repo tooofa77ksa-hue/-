@@ -3035,21 +3035,23 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
 })();
 </script>
 
-<div id="nashBox" hidden><div class="nh"><span>🎵 صرخة واحلى تصفيق — فرقة أمسيات</span><button id="nashX" aria-label="إغلاق">✕</button></div><div id="nashFrame"></div></div>
+<div id="nashBox" hidden><div class="nh"><span id="nashTitle">🎵</span><button id="nashX" aria-label="إغلاق">✕</button></div><div id="nashFrame"></div></div>
 <script>
 (function(){
-  var b=document.getElementById('nashBtn'), box=document.getElementById('nashBox'), fr=document.getElementById('nashFrame'), x=document.getElementById('nashX');
+  var b=document.getElementById('nashBtn'), box=document.getElementById('nashBox'), fr=document.getElementById('nashFrame'), x=document.getElementById('nashX'), tt=document.getElementById('nashTitle');
   if(!b) return;
-  function sex(){ try{ return JSON.parse(localStorage.getItem('sibaq.saleh.sex')); }catch(e){ return null; } }
-  function sync(){ b.hidden = (sex()==='m'); }
-  sync(); setInterval(sync,1500);
+  var SONGS={ f:{id:'yRcr95QS0NY', t:'🎵 صرخة واحلى تصفيق — فرقة أمسيات'}, m:{id:'qTuNLFQeaJ8', t:'🎵 يا ذاكر الأصحاب كن متأدبًا — مؤسسة إنشاد'} };
+  function sex(){ try{ var v=JSON.parse(localStorage.getItem('sibaq.saleh.sex')); return v==='m'?'m':'f'; }catch(e){ return 'f'; } }
+  var cur='';
   function open_(){
+    var k=sex(), sg=SONGS[k];
+    if(cur!==k){ fr.innerHTML=''; cur=k; }
     if(!fr.firstChild){ var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/yRcr95QS0NY?autoplay=1&loop=1&playlist=yRcr95QS0NY&playsinline=1&rel=0';
+      f.src='https://www.youtube-nocookie.com/embed/'+sg.id+'?autoplay=1&loop=1&playlist='+sg.id+'&playsinline=1&rel=0';
       f.allow='autoplay; encrypted-media'; f.title='أنشودة'; fr.appendChild(f); }
-    box.hidden=false;
+    tt.textContent=sg.t; box.hidden=false;
   }
-  function close_(){ fr.innerHTML=''; box.hidden=true; }
+  function close_(){ fr.innerHTML=''; cur=''; box.hidden=true; }
   b.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
   x.addEventListener('click',function(e){ e.stopPropagation(); close_(); });
 })();
