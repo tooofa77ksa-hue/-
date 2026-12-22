@@ -3108,7 +3108,7 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
 <script>
 (function(){
   /* راديو السيارة: أضيفي أي أنشودة جديدة هنا (معرّف يوتيوب + العنوان). الافتراضي: للأولاد ١، وللبنات ٠ */
-  var SONGS=[ {id:'yRcr95QS0NY', t:'صرخة واحلى تصفيق — فرقة أمسيات'}, {id:'qTuNLFQeaJ8', t:'يا ذاكر الأصحاب كن متأدبًا — مؤسسة إنشاد'} ];
+  var SONGS=[ {f:'nasheed-banat.m4a', id:'yRcr95QS0NY', t:'صرخة واحلى تصفيق — فرقة أمسيات'}, {f:'nasheed-awlad.m4a', id:'qTuNLFQeaJ8', t:'يا ذاكر الأصحاب كن متأدبًا — مؤسسة إنشاد'} ];
   var b=document.getElementById('nashBtn'), box=document.getElementById('nashBox'), fr=document.getElementById('nashFrame'), x=document.getElementById('nashX'), ls=document.getElementById('nashList');
   if(!b) return;
   function sex(){ try{ return JSON.parse(localStorage.getItem('sibaq.saleh.sex'))==='m'?'m':'f'; }catch(e){ return 'f'; } }
@@ -3116,7 +3116,10 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   var cur=-1;
   function paint(){ ls.innerHTML=SONGS.map(function(s,i){ return '<button type="button" class="nt" data-i="'+i+'" aria-pressed="'+(i===cur)+'">🎵 '+s.t+'</button>'; }).join(''); }
   function play(i){ cur=i; try{ localStorage.setItem('sibaq.radio',String(i)); }catch(e){}
-    fr.innerHTML=''; var f=document.createElement('iframe'), id=SONGS[i].id;
+    fr.innerHTML=''; var id=SONGS[i].id;
+    if(SONGS[i].f && !SONGS[i].bad){ var au=document.createElement('audio'); au.controls=true; au.loop=true; au.autoplay=true; au.setAttribute('playsinline',''); au.style.cssText='width:100%;display:block';
+      au.onerror=function(){ SONGS[i].bad=1; play(i); }; au.src=SONGS[i].f; fr.appendChild(au); var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){}); paint(); return; }
+    var f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&playsinline=1&rel=0';
     f.allow='autoplay; encrypted-media'; f.title=SONGS[i].t; fr.appendChild(f); paint(); }
   function open_(){ box.hidden=false; var l=last(); play(l!=null?l:(sex()==='m'?1:0)); }
