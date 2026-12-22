@@ -2026,7 +2026,7 @@ function portrait(look, w, h){
   if (!DRV) return null; w = w || 240; h = h || 280;
   thumbs([], 1, 1);   // يجهّز الاستوديو
   var d = makeDriverModel(Object.assign({}, look, { pose: 'p' })); thumbScene.add(d);
-  var cam = new THREE.PerspectiveCamera(24, w / h, .05, 50); if (look && look.chara){ cam.position.set(.3, 1.8, -1.8); cam.lookAt(0, 1.68, 0); } else { cam.position.set(.32, 1.42, -1.25); cam.lookAt(0, 1.3, 0); }
+  var cam = new THREE.PerspectiveCamera(24, w / h, .05, 50); if (look && look.spin) d.rotation.y += look.spin; if (look && look.chara){ d.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(d), cc = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3()); var fh = Math.max(sz.y, sz.x * h / w) * 1.12, dist = (fh / 2) / Math.tan(THREE.MathUtils.degToRad(12)); cam.position.set(cc.x + dist * .12, cc.y + sz.y * .04, cc.z - dist); cam.lookAt(cc.x, cc.y, cc.z); } else { cam.position.set(.32, 1.42, -1.25); cam.lookAt(0, 1.3, 0); }
   var pr = renderer.getPixelRatio(), vp = new THREE.Vector4(); renderer.getViewport(vp);
   renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
   renderer.render(thumbScene, cam);
@@ -2077,7 +2077,7 @@ function carSvg(col){
     '<circle cx="56" cy="72" r="15" fill="#1c1822"/><circle cx="56" cy="72" r="8" fill="#c9c5d3"/><circle cx="168" cy="72" r="15" fill="#1c1822"/><circle cx="168" cy="72" r="8" fill="#c9c5d3"/></svg>';
 }
 var S = { driver: store.get('sibaq3d.driver', null), ch: null, lesson: null };
-if (!DRIVERS.some(function(d){ return d.id === S.driver; })) S.driver = null;
+if (!DRIVERS.some(function(d){ return d.id === S.driver; })) S.driver = DRIVERS[0].id;
 var R = null;
 function curDriver(){ return DRIVERS.filter(function(d){ return d.id === S.driver; })[0] || DRIVERS[0]; }
 
@@ -2428,7 +2428,9 @@ function renderLook(){
     if (b.dataset.h != null){ cur.chara = ''; var hs = HAIRS[+b.dataset.h]; cur.body = hs.b; if (hs.b === 0) cur.hair = hs.h; } if (b.dataset.hc){ cur.hc = b.dataset.hc; cur.hcOn = true; } if (b.dataset.skin) cur.skin = b.dataset.skin; if (b.dataset.suit) cur.suit = b.dataset.suit;
     store.set('sibaq.look', cur); SFX.tap(); renderLook(); equip(); lookPic(); }); });
 }
-function lookPic(){ if (!E.portrait) return; try { var u = E.portrait(myLook(), 240, 280); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
+var SPIN = 0, spinT = null;
+function lookPic(){ if (!E.portrait) return; try { var lk = myLook(); lk.spin = SPIN; var u = E.portrait(lk, 240, 280); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){}
+  if (!spinT) spinT = setInterval(function(){ var im = $('#lkPic'); if (!im || !im.offsetParent || document.hidden) return; SPIN += .14; try { var lk = myLook(); lk.spin = SPIN; var u = E.portrait(lk, 240, 280); if (u) im.src = u; } catch (e){} }, 140); }
 function myLook(){ var l = store.get('sibaq.look', null) || {}; return { chara: l.chara || '', hcOn: !!l.hcOn, body: l.body || 0, skin: l.skin || '#f1c9a5', hair: l.hair || 0, hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff' }; }
 function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook(), perks: perks(), cls: !!(R && R.cls) }; }
 function equip(color){ if (E.equip) E.equip(carCfg(color)); else E.setDriver(color || curDriver().car); }
