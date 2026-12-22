@@ -179,6 +179,7 @@ html:not(.has3d) .stage{display:none}
 .track .flag{position:absolute;left:-4px;top:3px;width:18px;height:22px}
 .track .dot{position:absolute;top:9px;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.85);margin-right:4px}
 .track .dot.me{top:5px;width:20px;height:20px;margin-right:0;border:3px solid #fff;z-index:2;box-shadow:0 0 0 2px rgba(42,20,64,.4)}
+.mus{position:relative;font-size:20px}.mus i{position:absolute;bottom:2px;left:4px;font-style:normal;font-size:12px;font-weight:800;color:#ffd36a}.musrow{display:flex;justify-content:center;margin:10px 0 2px}.musrow .mus{width:auto;padding:0 14px;gap:6px;display:inline-flex;align-items:center;font-size:15px;color:#fff;font-family:inherit}.musrow .mus i{position:static;font-size:15px}
 .iconbtn{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(32,12,48,.55);
   color:#fff;display:grid;place-items:center;flex:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .iconbtn svg{width:20px;height:20px}
@@ -447,6 +448,7 @@ body.racing .ticker{display:none}
       <div class="lrow" id="lrHc"><span>لون الشعر</span><div id="lkHc"></div></div>
       <div class="lrow" id="lrSuit"><span>بدلة السباق</span><div id="lkSuit"></div></div></div>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsH">٠</b> عملة</span><button class="ghost garagebtn" id="toGarage">🏎️ الكراج: سيارات فاخرة</button></div>
+    <div class="musrow"><button class="iconbtn mus" type="button" aria-label="الأناشيد">🎵 <span>الأناشيد</span> <i></i></button></div>
     <button class="go" id="toChapters" disabled>التالي: اختيار الفصل</button>
     <button class="ghost classbtn" id="toClass">سباق الفصل: العبي مع زميلاتكِ</button>
     <p class="howto"><b>⚡ نيترو التحدي:</b> مرة بعد كل بوابة، اضغطي «نيترو» فيظهر لكِ سؤال مهارة تفكير عليا: حدّدي المعطيات، ثم المطلوب، ثم العملية، ثم الجواب، ولكِ دقيقتان. الصح يطلق النيترو ويختصر طريقكِ.<br>كل بوابة في الطريق سؤال. <b>الصح</b> يعطيكِ نيترو وطريقًا أقصر بـ ٤٥٠&nbsp;م. وإن أخطأتِ مرة نراجع الخطوات معًا، و<b>المرة الثانية</b> تحويلة أطول بـ ٤٥٠&nbsp;م. وجّهي السيارة بالأسهم، واضغطي «تفحيط» مع السهم لتنزلق، و«بوري» للبوري.</p>
@@ -487,6 +489,7 @@ body.racing .ticker{display:none}
       </div>
       <div class="pill"><small>المركز</small><b id="hPos">١</b></div>
       <button class="iconbtn" id="viewBtn" aria-label="منظور السائق" title="منظور السائق">🎥</button>
+      <button class="iconbtn mus" type="button" aria-label="الأناشيد">🎵<i></i></button>
       <button class="iconbtn" id="mute" aria-label="كتم الصوت"></button>
       <button class="iconbtn" id="nashBtn" aria-label="أنشودة السيارة" title="أنشودة السيارة">🎵</button>
     </div>
@@ -2167,7 +2170,18 @@ var SFX = {
 var ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 var ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function paintMute(){ var b = $('#mute'); b.innerHTML = muted ? ICON_MUTE : ICON_SOUND; b.setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت'); }
-$('#mute').addEventListener('click', function(){ muted = !muted; store.set('sibaq.muted', muted); paintMute(); if (!muted){ SFX.tap(); if (R) engineOn(true); } else engineOn(false); });
+$('#mute').addEventListener('click', function(){ muted = !muted; store.set('sibaq.muted', muted); paintMute(); musPlay(); if (!muted){ SFX.tap(); if (R) engineOn(true); } else engineOn(false); });
+
+/* الأناشيد (طلب أم بدر ٢٢ ديسمبر): زر 🎵 يقلّب: إيقاف ← أنشودة ١ ← أنشودة ٢ ← إيقاف. الملفات بجانب الصفحة. */
+var MUS = { n: 0, a: null, files: ['nasheed1.m4a', 'nasheed2.m4a'] };
+function paintMus(){ document.querySelectorAll('.mus').forEach(function(b){ var i = b.querySelector('i'); if (i) i.textContent = MUS.n ? ['١', '٢'][MUS.n - 1] : 'إيقاف'; b.setAttribute('aria-pressed', MUS.n ? 'true' : 'false'); b.style.background = MUS.n ? 'rgba(123,92,196,.85)' : ''; });
+  document.querySelectorAll('.mus > i').forEach(function(i){ if (!i.parentNode.querySelector('span')) i.textContent = MUS.n ? ['١', '٢'][MUS.n - 1] : ''; }); }
+function musPlay(){ if (!MUS.a){ MUS.a = new Audio(); MUS.a.loop = true; MUS.a.volume = .6; }
+  if (!MUS.n || muted){ MUS.a.pause(); return; }
+  var src = MUS.files[MUS.n - 1]; if (MUS.a.dataset.src !== src){ MUS.a.src = src; MUS.a.dataset.src = src; }
+  var p = MUS.a.play(); if (p && p.catch) p.catch(function(){}); }
+document.querySelectorAll('.mus').forEach(function(b){ b.addEventListener('click', function(){ MUS.n = (MUS.n + 1) % 3; if (MUS.n && muted){ muted = false; store.set('sibaq.muted', false); paintMute(); } musPlay(); paintMus(); }); });
+paintMus(); window.__mus = MUS;
 paintMute();
 
 /* ---------------- الشاشات ---------------- */
