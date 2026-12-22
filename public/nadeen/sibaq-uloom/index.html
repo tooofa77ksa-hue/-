@@ -441,7 +441,7 @@ body.racing .ticker{display:none}
     <div class="drivers" id="drivers"></div>
     <label class="namebox" id="namebox"><span>اسمكِ (يظهر في السباق والنتيجة):</span>
       <input id="myname" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اسمكِ هنا"></label>
-    <div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3>
+    <div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تحميل اللعبة والشخصيات… انتظري لحظات حتى تظهر الخيارات (أسرع على الواي فاي).</p>
       <div class="lrow" id="lrChara"><span>شخصية أنمي</span><div id="lkChara"></div></div>
       <div class="lrow"><span>الشخصية</span><div id="lkHair"></div></div>
       <div class="lrow"><span>لون البشرة</span><div id="lkSkin"></div></div>
@@ -2090,6 +2090,7 @@ function attach(){
   if (E !== STUB || !window.__w3d || R) return;
   E = window.__w3d;
   document.documentElement.classList.remove('no3d');
+  var ln0 = document.getElementById('ldNote'); if (ln0) ln0.hidden = true;
   equip(); paintCoins();
   E.showroom();
   setTimeout(makePhotos, 400);
@@ -2111,7 +2112,7 @@ function garagePhotos(){
   } catch (e){}
 }
 addEventListener('w3d-ready', attach);
-addEventListener('w3d-fail', function(){ document.documentElement.classList.add('no3d'); });
+addEventListener('w3d-fail', function(){ document.documentElement.classList.add('no3d'); var ln = document.getElementById('ldNote'); if (ln) ln.textContent = 'تعذّر تشغيل المجسّمات على هذا الجهاز. اللعبة تعمل بدونها.'; });
 if (window.__w3d) attach();
 
 /* ---------------- الصوت (اختياري) ---------------- */
