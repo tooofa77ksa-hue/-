@@ -3021,6 +3021,8 @@ renderDrivers();
 window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(){ return E; } };
 })();
 </script>
+<style>#nashHome{position:fixed;bottom:72px;left:10px;z-index:58;width:auto;padding:0 14px;height:46px;font:700 15px inherit;gap:6px;background:#f6c453;color:#3a2200;border-color:#fff}#nashHome.off{display:none}</style>
+<button class="iconbtn" id="nashHome" type="button">🎵 أنشودة</button>
 <div id="nashBox" hidden><div class="nh"><span>📻 راديو السيارة</span><button id="nashX" aria-label="إغلاق">✕</button></div><div id="nashList"></div><div id="nashFrame"></div></div>
 <script>
 (function(){
@@ -3040,6 +3042,8 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   function close_(){ fr.innerHTML=''; cur=-1; box.hidden=true; }
   ls.addEventListener('click',function(e){ e.stopPropagation(); var t=e.target.closest('.nt'); if(t) play(+t.dataset.i); });
   b.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
+  var h=document.getElementById('nashHome'); h.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
+  setInterval(function(){ var r=document.getElementById('hPos'); h.classList.toggle('off', !!(r && r.offsetParent)); },700);
   x.addEventListener('click',function(e){ e.stopPropagation(); close_(); });
   window.__radio={ songs:SONGS, play:play };
 })();
