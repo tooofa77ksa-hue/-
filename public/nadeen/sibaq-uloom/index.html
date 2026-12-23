@@ -179,7 +179,10 @@ html:not(.has3d) .stage{display:none}
 .track .flag{position:absolute;left:-4px;top:3px;width:18px;height:22px}
 .track .dot{position:absolute;top:9px;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.85);margin-right:4px}
 .track .dot.me{top:5px;width:20px;height:20px;margin-right:0;border:3px solid #fff;z-index:2;box-shadow:0 0 0 2px rgba(42,20,64,.4)}
-.mus{position:relative;font-size:20px}.mus i{position:absolute;bottom:2px;left:4px;font-style:normal;font-size:12px;font-weight:800;color:#ffd36a}.musrow{display:flex;justify-content:center;margin:10px 0 2px}.musrow .mus{width:auto;padding:0 14px;gap:6px;display:inline-flex;align-items:center;font-size:15px;color:#fff;font-family:inherit}.musrow .mus i{position:static;font-size:15px}
+.mus{position:relative;font-size:20px}.mus i{position:absolute;bottom:2px;left:4px;font-style:normal;font-size:12px;font-weight:800;color:#ffd36a}.chibibox{margin:12px 0 4px;text-align:center}.chibibox h3{color:#fff;font-size:18px;margin:0 0 8px}.chibis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chb{border:3px solid transparent;border-radius:12px;background:#fff;padding:0;overflow:hidden}.chb img{display:block;width:100%;height:64px;object-fit:contain;background:#e9e2f5}.chb[aria-pressed="true"]{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a}
+.chcol{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}.chcol small{color:#f3d6e6;font-size:13px;margin-inline-end:4px}.chcol button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;padding:0}.chcol button[aria-pressed="true"]{box-shadow:0 0 0 3px #ffd36a}
+.musrow{display:flex;justify-content:center;margin:10px 0 2px}.musrow .mus{width:auto;padding:0 14px;gap:6px;display:inline-flex;align-items:center;font-size:15px;color:#fff;font-family:inherit}.musrow .mus i{position:static;font-size:15px}
 .iconbtn{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(32,12,48,.55);
   color:#fff;display:grid;place-items:center;flex:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .iconbtn svg{width:20px;height:20px}
@@ -449,6 +452,7 @@ body.racing .ticker{display:none}
       <div class="lrow"><span>لون الشعر</span><div id="lkHc"></div></div>
       <div class="lrow"><span>بدلة السباق</span><div id="lkSuit"></div></div></div>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsH">٠</b> عملة</span><button class="ghost garagebtn" id="toGarage">🏎️ الكراج: سيارات فاخرة</button></div>
+    <div class="chibibox"><h3>💃 شخصيتكِ ترقص</h3><div class="chibis" id="chibis"></div><div class="chcol" id="chHair"><small>لون الشعر</small><span></span></div><div class="chcol" id="chDress"><small>لون الفستان واللبس</small><span></span></div></div>
     <div class="musrow"><button class="iconbtn mus" type="button" aria-label="الأناشيد">🎵 <span>الأناشيد</span> <i></i></button></div>
     <button class="go" id="toChapters" disabled>التالي: اختيار الفصل</button>
     <button class="ghost classbtn" id="toClass">سباق الفصل: العبي مع زميلاتكِ</button>
@@ -1759,6 +1763,7 @@ function frame(){
   requestAnimationFrame(frame);
   var dt = Math.min(clock.getDelta(), 1 / 20), t = clock.elapsedTime;
   updFountain(t);
+  updChibi(dt, t);
   adapt(dt);
   animeTick();
   var race = st.mode === 'race';
@@ -2048,6 +2053,77 @@ window.__w3d = { thumbs: thumbs, portrait: portrait, _drv: function(){ var d = p
   detour: detour, finishLine: finishLine, boost: boost, hold: hold, equip: equipPlayer, view: setView, lane: lane, steer: steer, drift: drift, throttle: throttle, drifting: drifting, kmh: kmh,
   _st: st, _sky: sky,
   stats: function(){ var i = renderer.info; return { calls: i.render.calls, tris: i.render.triangles, tier: tier, pr: renderer.getPixelRatio(), carLen: CAR_LEN, carW: CAR_W }; } };
+var CHIBI_BASE = '../sibaq/chibi/';
+/* شخصيات تشيبي ترقص (طلب أم بدر ٢٣ ديسمبر) — Sketchfab CC BY، تُحمَّل عند الاختيار فقط من مجلد chibi/ */
+var CHIBI = {
+  g_hoodie: { f: 'g_hoodie.glb', h: .82 },
+  g_dress:  { f: 'g_dress.glb',  h: .9 },
+  g_purple: { f: 'g_purple.glb', h: .86, hair: ['JanisOC_Hair'], dress: ['JanisOC_CLOTH'] },
+  g_cat:    { f: 'g_cat.glb',    h: .9, yaw: Math.PI / 2, hair: ['Hair_Tail'], dress: ['Body', 'Skirt', 'Skirt.001'] },
+  b_kid:    { f: 'b_kid.glb',    h: .8 },
+  b_sword:  { f: 'b_sword.glb',  h: .95 }
+};
+var CH = { id: null, hair: null, dress: null, obj: null, mix: null, arms: [], cache: {}, load: null, fin: null, finMix: null };
+function chibiLoad(id){
+  if (CH.cache[id]) return CH.cache[id];
+  CH.cache[id] = new Promise(function(res){ gltfLoader.load(CHIBI_BASE + CHIBI[id].f, function(g){ res(g); }, undefined, function(){ res(null); }); });
+  return CH.cache[id];
+}
+function chibiBuild(g, id){
+  var c = CHIBI[id], root = new THREE.Group(), m = SkeletonUtils.clone(g.scene);
+  root.add(m); m.updateMatrixWorld(true);
+  var box = new THREE.Box3().setFromObject(m, true), sz = box.getSize(new THREE.Vector3());
+  var k = c.h / Math.max(.01, sz.y); m.scale.multiplyScalar(k); m.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(m, true);
+  m.position.x -= (box.min.x + box.max.x) / 2; m.position.z -= (box.min.z + box.max.z) / 2; m.position.y -= box.min.y;
+  if (c.yaw) m.rotation.y += c.yaw;
+  var arms = [];
+  m.traverse(function(o){
+    if (o.isMesh){ o.castShadow = false; o.frustumCulled = false; if (o.material){ o.material = o.material.clone(); o.material.userData.base = o.material.color ? o.material.color.clone() : null; } }
+    if (o.isBone && /(LeftArm_|RightArm_|^LeftArm$|^RightArm$|upper_arm|arm1_)/i.test(o.name) && !/Fore/i.test(o.name)) arms.push({ b: o, q: o.quaternion.clone(), s: /Left|\.L|L\./.test(o.name) ? 1 : -1 });
+  });
+  var mix = null, clip = (g.animations || []).filter(function(a){ return a.duration > .3 && !/t-?pose/i.test(a.name); })
+    .sort(function(a, b){ return (/danc|victory|Layer0|Take/i.test(b.name) ? 1 : 0) - (/danc|victory|Layer0|Take/i.test(a.name) ? 1 : 0); })[0];
+  if (clip){ mix = new THREE.AnimationMixer(m); mix.clipAction(clip).play(); }
+  root.userData = { m: m, mix: mix, arms: clip ? [] : arms };
+  return root;
+}
+function chibiPaint(o){
+  if (!o) return; var c = CHIBI[CH.id] || {};
+  o.traverse(function(x){ if (!x.isMesh || !x.material || !x.material.color) return;
+    var n = x.material.name || '', base = x.material.userData.base;
+    if (c.hair && c.hair.indexOf(n) >= 0) x.material.color.set(CH.hair || '#ffffff').multiply(base || new THREE.Color(1, 1, 1));
+    else if (c.dress && c.dress.indexOf(n) >= 0) x.material.color.set(CH.dress || '#ffffff').multiply(base || new THREE.Color(1, 1, 1));
+  });
+}
+function setChibi(id, hair, dress){
+  if (!CHIBI[id]) id = 'g_hoodie';
+  CH.hair = hair && hair !== '#ffffff' ? hair : null; CH.dress = dress && dress !== '#ffffff' ? dress : null;
+  if (CH.id === id && CH.obj){ chibiPaint(CH.obj); chibiPaint(CH.fin); return; }
+  CH.id = id; var my = id;
+  chibiLoad(id).then(function(g){
+    if (!g || CH.id !== my) return;
+    if (CH.obj) scene.remove(CH.obj); if (CH.fin) finish.remove(CH.fin);
+    CH.obj = chibiBuild(g, id); scene.add(CH.obj); chibiPaint(CH.obj);
+    CH.fin = chibiBuild(g, id); CH.fin.scale.setScalar(1.9); CH.fin.position.set(-(ROAD_W / 2 + 2.6), 0, -4); CH.fin.rotation.y = Math.PI / 2 - .5; finish.add(CH.fin); chibiPaint(CH.fin);
+  });
+}
+function chibiDance(o, dt, t, ph){
+  if (!o) return; var u = o.userData;
+  if (u.mix) u.mix.update(dt);
+  u.m.position.y = Math.abs(Math.sin(t * 4 + ph)) * .05 * (u.mix ? .4 : 1);
+  u.m.rotation.z = Math.sin(t * 4 + ph) * .07;
+  u.arms.forEach(function(a, i){ a.b.quaternion.copy(a.q); a.b.rotateZ(a.s * (-.9 + Math.sin(t * 4 + ph + i) * .55)); a.b.rotateX(Math.sin(t * 2 + i) * .25); });
+}
+function updChibi(dt, t){
+  if (CH.obj){
+    var show = st.mode === 'show'; CH.obj.visible = show;
+    if (show){ var narrow = camera.aspect < .8; CH.obj.position.set(st.x + (narrow ? -.55 : -1.15), 0, narrow ? 3.1 : 2.5); CH.obj.scale.setScalar(narrow ? 1.25 : 1); CH.obj.rotation.y = .35 + Math.sin(t * 1.6) * .3; chibiDance(CH.obj, dt, t, 0); }
+  }
+  if (CH.fin && finish.visible) chibiDance(CH.fin, dt, t, 1.3);
+}
+window.__w3d.setChibi = setChibi;
+
 requestAnimationFrame(frame);
 document.documentElement.classList.add('has3d');
 dispatchEvent(new Event('w3d-ready'));
@@ -2098,6 +2174,7 @@ var E = STUB;
 function attach(){
   if (E !== STUB || !window.__w3d || R) return;
   E = window.__w3d;
+  setTimeout(renderChibi, 0);
   document.documentElement.classList.remove('no3d');
   var ln0 = document.getElementById('ldNote'); if (ln0) ln0.hidden = true;
   equip(); paintCoins();
@@ -2240,6 +2317,22 @@ function musPlay(){ if (!MUS.a){ MUS.a = new Audio(); MUS.a.loop = true; MUS.a.v
   var p = MUS.a.play(); if (p && p.catch) p.catch(function(){}); }
 document.querySelectorAll('.mus').forEach(function(b){ b.addEventListener('click', function(){ MUS.n = (MUS.n + 1) % 3; if (MUS.n && muted){ muted = false; store.set('sibaq.muted', false); paintMute(); } musPlay(); paintMus(); }); });
 paintMus(); window.__mus = MUS;
+var CHIBI_BASE = '../sibaq/chibi/';
+
+/* شخصيات تشيبي: الاختيار والألوان (sibaq.chibi) */
+var CHIBIS = ['g_hoodie', 'g_dress', 'g_purple', 'g_cat', 'b_sword', 'b_kid'], CHCOL = { g_purple: 1, g_cat: 1 };
+var CHHAIR = ['#ffffff', '#2b1a12', '#c98a3c', '#f2d27a', '#e86aa8', '#8a5cf0', '#3fb8ff'], CHDRS = ['#ffffff', '#ff7ab0', '#b98cff', '#5fd0c8', '#ffd36a', '#ff6b6b', '#5b8cff'];
+function chGet(){ var v = store.get('sibaq.chibi', null) || {}; if (CHIBIS.indexOf(v.id) < 0) v.id = 'g_hoodie'; return v; }
+function renderChibi(){
+  var el = $('#chibis'); if (!el) return; var v = chGet();
+  el.innerHTML = CHIBIS.map(function(id){ return '<button class="chb" type="button" data-ch="' + id + '" aria-pressed="' + (v.id === id) + '"><img alt="" src="' + CHIBI_BASE + 'thumb_' + id + '.jpg"></button>'; }).join('');
+  [['#chHair', CHHAIR, 'hair'], ['#chDress', CHDRS, 'dress']].forEach(function(r){ var box = $(r[0]); box.hidden = !CHCOL[v.id];
+    box.querySelector('span').innerHTML = r[1].map(function(c){ return '<button type="button" data-c="' + c + '" aria-pressed="' + ((v[r[2]] || '#ffffff') === c) + '" style="background:' + (c === '#ffffff' ? 'conic-gradient(#ff7ab0,#ffd36a,#5fd0c8,#b98cff,#ff7ab0)' : c) + '"></button>'; }).join('');
+    box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ var w = chGet(); w[r[2]] = b.dataset.c; store.set('sibaq.chibi', w); SFX.tap(); renderChibi(); }); }); });
+  el.querySelectorAll('.chb').forEach(function(b){ b.addEventListener('click', function(){ var w = chGet(); w.id = b.dataset.ch; store.set('sibaq.chibi', w); SFX.tap(); renderChibi(); }); });
+  if (E && E.setChibi) E.setChibi(v.id, v.hair, v.dress);
+}
+renderChibi();
 paintMute();
 
 /* ---------------- الشاشات ---------------- */
