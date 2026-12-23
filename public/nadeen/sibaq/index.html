@@ -3084,6 +3084,7 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
 })();
 </script>
 <style>#nashHome{position:fixed;bottom:72px;left:10px;z-index:58;width:auto;padding:0 14px;height:46px;font:700 15px inherit;gap:6px;background:#f6c453;color:#3a2200;border-color:#fff}#nashHome.off{display:none}</style>
+<style>#nashBtn.playing,#nashHome.playing{box-shadow:0 0 0 3px #f6c453,0 0 14px #f6c453}#nashBox .nh span:first-child::after{content:" · اضغطي الأنشودة، ثم يختفي المربع وتبقى الأنشودة شغّالة";font-weight:400;font-size:10px;opacity:.8}</style>
 <button class="iconbtn" id="nashHome" type="button">🎵 أنشودة</button>
 <style>#nashBox.mini{width:136px !important;top:118px}#nashBox.mini #nashList{display:none}#nashBox.mini .nh span{font-size:11px}#nashBox .nh .nx{display:flex;gap:4px}#nashExp{border:0;background:none;color:#fff;font-size:14px;cursor:pointer}</style>
 <div id="nashBox" hidden><div class="nh"><span>📻 أنشودة</span><span class="nx"><button id="nashExp" aria-label="تكبير أو تصغير">⤢</button><button id="nashX" aria-label="إغلاق">✕</button></span></div><div id="nashList"></div><div id="nashFrame"></div></div>
@@ -3099,15 +3100,16 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   function paint(){ ls.innerHTML=SONGS.map(function(s,i){ return '<button type="button" class="nt" data-i="'+i+'" aria-pressed="'+(i===cur)+'">🎵 '+s.t+'</button>'; }).join(''); }
   function play(i){ cur=i; try{ localStorage.setItem('sibaq.radio',String(i)); }catch(e){}
     fr.innerHTML='';
-    if(SONGS[i].a){ var au=document.createElement('audio'); au.src=SONGS[i].a; au.loop=true; au.controls=true; au.setAttribute('playsinline',''); au.style.cssText='display:block;width:100%;height:36px'; fr.appendChild(au); try{ var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} paint(); box.classList.add('mini'); return; }
+    if(SONGS[i].a){ var au=document.createElement('audio'); au.src=SONGS[i].a; au.loop=true; au.controls=true; au.setAttribute('playsinline',''); au.style.cssText='display:block;width:100%;height:36px'; fr.appendChild(au); try{ var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} paint(); box.hidden=true; mark(true); return; }
     var f=document.createElement('iframe'), id=SONGS[i].id;
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&playsinline=1&rel=0';
     f.allow='autoplay; encrypted-media'; f.title=SONGS[i].t; fr.appendChild(f); paint(); box.classList.add('mini'); }
-  function open_(){ box.hidden=false; var l=last(); play(l!=null?l:(0)); }
-  function close_(){ fr.innerHTML=''; cur=-1; box.hidden=true; }
+  function mark(on){ [b, document.getElementById('nashHome')].forEach(function(e){ if(e) e.classList.toggle('playing', !!on); }); }
+  function open_(){ if (fr.querySelector('audio')){ box.classList.remove('mini'); box.hidden=false; return; } box.classList.remove('mini'); box.hidden=false; paint(); }
+  function close_(){ fr.innerHTML=''; cur=-1; box.hidden=true; mark(false); }
   ls.addEventListener('click',function(e){ e.stopPropagation(); var t=e.target.closest('.nt'); if(t) play(+t.dataset.i); });
-  b.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
-  var h=document.getElementById('nashHome'); h.addEventListener('click',function(e){ e.stopPropagation(); box.hidden ? open_() : close_(); });
+  b.addEventListener('click',function(e){ e.stopPropagation(); if (box.hidden) open_(); else box.hidden=true; });
+  var h=document.getElementById('nashHome'); h.addEventListener('click',function(e){ e.stopPropagation(); if (box.hidden) open_(); else box.hidden=true; });
   setInterval(function(){ var r=document.getElementById('hPos'); h.classList.toggle('off', !!(r && r.offsetParent)); },700);
   x.addEventListener('click',function(e){ e.stopPropagation(); close_(); });
   var ex=document.getElementById('nashExp'); if(ex) ex.addEventListener('click',function(e){ e.stopPropagation(); box.classList.toggle('mini'); });
