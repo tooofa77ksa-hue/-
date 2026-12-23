@@ -2320,7 +2320,7 @@ paintMus(); window.__mus = MUS;
 var CHIBI_BASE = '../sibaq/chibi/';
 
 /* شخصيات تشيبي: الاختيار والألوان (sibaq.chibi) */
-var CHIBIS = ['g_hoodie', 'g_dress', 'g_purple', 'g_cat', 'b_sword', 'b_kid'], CHCOL = { g_purple: 1, g_cat: 1 };
+var CHIBIS = ['g_hoodie', 'g_dress', 'g_cat', 'b_sword', 'b_kid'], CHCOL = { g_purple: 1, g_cat: 1 };
 var CHHAIR = ['#ffffff', '#2b1a12', '#c98a3c', '#f2d27a', '#e86aa8', '#8a5cf0', '#3fb8ff'], CHDRS = ['#ffffff', '#ff7ab0', '#b98cff', '#5fd0c8', '#ffd36a', '#ff6b6b', '#5b8cff'];
 function chGet(){ var v = store.get('sibaq.chibi', null) || {}; if (CHIBIS.indexOf(v.id) < 0) v.id = 'g_hoodie'; return v; }
 function renderChibi(){
