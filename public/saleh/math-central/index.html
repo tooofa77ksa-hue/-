@@ -2487,6 +2487,15 @@ function uiFrame(ts){
 function startUi(){ if (!ui){ uiLast = 0; ui = requestAnimationFrame(uiFrame); } }
 function stopUi(){ if (ui){ cancelAnimationFrame(ui); ui = 0; } screech(false); }
 
+/* رأس النتيجة في سباق المجموعة: ينتظر الترتيب النهائي من المنشئ */
+function clsTop(p){
+  var t = document.querySelector('#result .res-top'); if (!t) return; var h = t.querySelector('h2'), m = t.querySelector('.medal'), c = t.querySelector('.cupbig'), s = document.querySelector('#result .standings');
+  if (s) s.hidden = true; if (c) c.remove();
+  if (!p){ if (m) m.style.display = 'none'; h.textContent = 'وصلت! النتيجة النهائية بعد وصول الجميع'; return; }
+  if (m){ m.style.display = ''; m.querySelector('text').textContent = AR(p); m.querySelector('circle').setAttribute('fill', ['#f4c04e','#cfd3dc','#d99a62'][p - 1] || '#b9a6c8'); }
+  if (p === 1){ var d = document.createElement('div'); d.className = 'cupbig'; d.style.cssText = 'font-size:64px;line-height:1;text-align:center'; d.textContent = '🏆'; t.insertBefore(d, h); }
+  h.textContent = p === 1 ? 'كأس المركز الأول!' : 'المركز ' + (['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'][p - 1] || AR(p));
+}
 function finish(){
   var pos = standing(false);
   var c1 = R.res.filter(function(r){ return r.st === 1; }).length, c3 = R.N - c1;
@@ -2530,6 +2539,7 @@ function finish(){
       '<div class="rv-h">ترتيب الفصل</div><div class="board" id="myBoard"><p class="clmsg">بانتظار زملائك…</p></div><div class="btnrow"><button class="go" id="again">العودة للبداية</button><button class="ghost" id="other">خروج</button></div>');
     CL.finished({ c: c, c1: c1, c3: c3, gain: R.gain, score: Math.floor(R.score) }); }
   $('#result').innerHTML = h;
+  if (R.cls) clsTop(0);
   var wasCls = R.cls, wasMist = R.mist;
   $('#again').addEventListener('click', function(){ SFX.tap(); if (wasCls){ CL.leave(); R = null; show('s-home'); } else if (wasMist){ $('#toMistakes').click(); } else startRound(); });
   $('#other').addEventListener('click', function(){ SFX.tap(); R = null; if (wasCls){ CL.leave(); show('s-home'); } else if (wasMist){ show('s-home'); } else { renderLessons(); show('s-lesson'); } });
@@ -2558,7 +2568,7 @@ var CL = (function(){
   function rosterHtml(list){ return list.length ? list.map(function(k){ return '<span class="kid"><i style="background:' + esc(k.car) + '"></i>' + esc(k.name) + '</span>'; }).join('') : '<p class="clmsg">لا أحد بعد… اطلب من الطلاب كتابة الرمز.</p>'; }
   function kidList(){ return Object.keys(kids).map(function(id){ return kids[id]; }); }
   function sendAll(o){ Object.keys(conns).forEach(function(id){ try { conns[id].send(o); } catch(e){} }); }
-  function rank(list){ return list.slice().sort(function(a, b){ return (b.c - a.c) || (b.gain - a.gain) || (b.done - a.done) || (a.name < b.name ? -1 : 1); }); }
+  function rank(list){ return list.slice().sort(function(a, b){ return (b.c - a.c) || (b.gain - a.gain) || ((a.ft || 9e15) - (b.ft || 9e15)) || (a.name < b.name ? -1 : 1); }); }
   function rankLive(list){ return list.slice().sort(function(a, b){ return (b.done * 1000 + b.gain) - (a.done * 1000 + a.gain) || (b.c - a.c); }); }
   function boardHtml(list, N, me){
     var h = '<div class="row h"><span>المركز</span><span></span><span>الاسم</span><span>البوابات</span><span class="c5">صح</span><span class="c6">الطريق</span></div>';
@@ -2607,7 +2617,7 @@ var CL = (function(){
       kids[c.peer] = { id: c.peer, name: String(d.name || 'طالب').slice(0, 14), car: /^#[0-9a-f]{6}$/i.test(d.car) ? d.car : '#8e4bd6', gain: 0, done: 0, c: 0, fin: false };
       renderRoster(); SFX.tap();
     } else if (d.t === 'prog' && kids[c.peer]){
-      var k = kids[c.peer]; k.gain = +d.gain || 0; k.done = +d.done || 0; k.c = +d.c || 0; k.fin = !!d.fin; k.score = +d.score || 0;
+      var k = kids[c.peer]; k.gain = +d.gain || 0; k.done = +d.done || 0; k.c = +d.c || 0; if (d.fin && !k.fin) k.ft = Date.now(); k.fin = !!d.fin; k.score = +d.score || 0;
     }
   }
   var hostN = 0, hostTimer = 0;
@@ -2621,7 +2631,7 @@ var CL = (function(){
   }
   function hostBoard(){
     var list = kidList();
-    sendAll({ t: 'board', N: hostN, list: list.map(function(k){ return { id: k.id, name: k.name, car: k.car, gain: k.gain, done: k.done, c: k.c, fin: k.fin }; }), ended: ended });
+    sendAll({ t: 'board', N: hostN, list: (ended ? rank(list) : list).map(function(k){ return { id: k.id, name: k.name, car: k.car, gain: k.gain, done: k.done, c: k.c, fin: k.fin }; }), ended: ended });
     if (ended) return;
     $('#board').innerHTML = boardHtml(rankLive(list), hostN, null);
     if (list.length && list.every(function(k){ return k.fin; })) hostEnd();
@@ -2636,7 +2646,7 @@ var CL = (function(){
       '<div class="btnrow" style="margin-top:16px"><button class="go" id="clAgain">سباق جديد بنفس الطلاب</button><button class="ghost" id="clClose">إغلاق</button></div>';
     $('#board').innerHTML = h; $('#clEnd').hidden = true; $('#hostTitle').textContent = 'نتيجة سباق الفصل';
     hostBoard();
-    $('#clAgain').addEventListener('click', function(){ started = false; ended = false; clearInterval(hostTimer); Object.keys(kids).forEach(function(id){ var k = kids[id]; k.gain = 0; k.done = 0; k.c = 0; k.fin = false; });
+    $('#clAgain').addEventListener('click', function(){ started = false; ended = false; clearInterval(hostTimer); Object.keys(kids).forEach(function(id){ var k = kids[id]; k.gain = 0; k.done = 0; k.c = 0; k.fin = false; k.ft = 0; });
       sendAll({ t: 'again' }); show('s-lobby'); renderRoster(); });
     $('#clClose').addEventListener('click', function(){ leave(); show('s-home'); });
   }
@@ -2699,8 +2709,8 @@ var CL = (function(){
         var tr = $('#track'); if (tr._dots && tr._dots.length !== R.bots.length + 1){ tr._dots.forEach(function(x){ x.remove(); }); tr._dots = null; }
         hud();
       }
-      var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(d.ended ? rank(boardList) : rankLive(boardList), d.N || 8, me) + (d.ended ? '<div class="res-enc">انتهى السباق. أحسنت، والتوفيق من الله! 🌟</div>' : '');
-      if (d.ended) ended = true;
+      var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(d.ended ? boardList : rankLive(boardList), d.N || 8, me) + (d.ended ? '<div class="res-enc">انتهى السباق. أحسنت، والتوفيق من الله! 🌟</div>' : '');
+      if (d.ended){ ended = true; var myP = boardList.map(function(k){ return k.id; }).indexOf(String(me)); if (myP >= 0) clsTop(myP + 1); }
     }
   }
   function matesFrom(list){ var out = []; list.forEach(function(k){ if (String(k.id) === me) return; var m = { id: String(k.id), name: String(k.name || '').slice(0, 14), color: k.car, gain: 0, noise: 0, shown: 0 }; mates[m.id] = m; out.push(m); }); return out; }
