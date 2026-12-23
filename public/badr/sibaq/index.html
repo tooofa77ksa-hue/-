@@ -473,7 +473,7 @@ body.racing .ticker{display:none}
     <label class="namebox" id="namebox"><span>اسمك (يظهر في السباق والنتيجة):</span>
       <input id="myname" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اسمك هنا"></label>
     <style>#lrChara{display:block}#lrChara>span{display:block;margin-bottom:6px}#lkChara{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}#lkChara .hb.chc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px;border-radius:16px;min-height:0;height:auto;font-size:14px}#lkChara .hb.chc img{width:100%;aspect-ratio:6/7;object-fit:contain;border-radius:12px;background:linear-gradient(#fbf6ff,#e9dcf5)}#lkChara .hb.chc i{font-style:normal;font-size:34px;display:grid;place-items:center;width:100%;aspect-ratio:6/7;border-radius:12px;background:#f3ecfa}#lkChara .hb.chc[aria-pressed=true]{outline:3px solid #f4b73e;background:#fff3cf}</style>
-<div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقك" hidden><h3>👩‍🦰 سائقك: اختر شكلها</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تحميل اللعبة والشخصيات… انتظر لحظات حتى تظهر الخيارات (أسرع على الواي فاي).</p>
+<div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقك" hidden><h3>👦 سائقك: اختر شكله</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تحميل اللعبة والشخصيات… انتظر لحظات حتى تظهر الخيارات (أسرع على الواي فاي).</p>
       <div class="lrow" id="lrChara"><span>الشخصية</span><div id="lkChara"></div></div>
       <div class="lrow" id="lrHair"><span>التسريحة</span><div id="lkHair"></div></div>
       <div class="lrow" id="lrHc"><span>لون الشعر</span><div id="lkHc"></div></div>
@@ -1234,7 +1234,7 @@ function makeDriverModel(look){
   if (look && look.chara) needChara(look.chara);
   if (!DRV) return null; look = Object.assign({}, LOOK_DEF, look || {});
   var c = SkeletonUtils.clone(DRV.body); var hold = new THREE.Group(); hold.add(c); hold.updateMatrixWorld(true);
-  c.traverse(function(o){ if (o.isMesh){ o.frustumCulled = false; o.castShadow = false; if (o.material && o.material.name === 'MI_Superhero_Female') o.material = suitMat(o.material, look); } });
+  c.traverse(function(o){ if (o.isMesh){ o.frustumCulled = false; o.castShadow = false; if (o.material && /^MI_Superhero_(Female|Male)$/.test(o.material.name)) o.material = suitMat(o.material, look); } });
   var bone = function(n){ return c.getObjectByName(n); }, head = bone('Head');
   var hsrc = DRV.hair[look.hair] || DRV.hair[0], hair = hsrc.clone(true);
   hair.traverse(function(o){ if (o.isMesh){ o.material = hairMat(o.material, look.hc); o.castShadow = false; } });
@@ -2566,7 +2566,7 @@ var CHARAS = [{ k: '', n: '🏎️ السائق' }, { k: 'bunny', n: '🐰 ال�
 var HAIRX = [{ n: 'وردي', c: '#f06fa6' }, { n: 'أزرق', c: '#4f8ff0' }, { n: 'بنفسجي', c: '#8a5cf0' }, { n: 'فيروزي', c: '#2fc9b4' }];
 var HAIRC = [{ n: 'أسود', c: '#141010' }, { n: 'بني', c: '#4a2a18' }, { n: 'كستنائي', c: '#7a3a1c' }, { n: 'أشقر', c: '#e2b85c' }, { n: 'أحمر', c: '#a8381e' }];
 var SUITC = [{ n: 'بنفسجي', c: '#7b3fd0' }, { n: 'وردي', c: '#e0457b' }, { n: 'فيروزي', c: '#1fae9f' }, { n: 'أصفر', c: '#f0b429' }, { n: 'أبيض', c: '#eeeef2' }, { n: 'كحلي', c: '#1f2a5c' }, { n: 'أحمر', c: '#c8202e' }];
-var HAIRS = [{ n: 'شعر طويل' }, { n: 'كعكتان' }];
+var HAIRS = [{ n: 'شعر قصير' }, { n: 'شعر مفروق' }];
 function cleanLook(l){ l = l && typeof l === 'object' ? l : {}; var hx = /^#[0-9a-f]{6}$/i; return { chara: /^(bunny|teal|pink|hijab|lama|jood|rahaf|tala|nouf|hala)$/.test(l.chara) ? l.chara : '', hcOn: !!l.hcOn, hair: l.hair === 1 ? 1 : 0, hc: hx.test(l.hc) ? l.hc : '#3a2418', suit: hx.test(l.suit) ? l.suit : '#7b3fd0', acc: '#ffffff' }; }
 function renderLook(){
   var l = myLook(), tint = l.chara === 'teal' || l.chara === 'pink', ch = !!l.chara;
