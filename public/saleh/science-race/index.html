@@ -355,7 +355,7 @@ html:not(.has3d) .stage{display:none}
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .lanes button:active{background:rgba(255,210,122,.45)}
 .lanes svg{width:28px;height:28px}
-.hint{position:absolute;bottom:calc(150px + var(--safe-b));padding:0 16px;left:0;right:0;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(20,4,30,.8);
+.hint{position:absolute;bottom:calc(150px + var(--safe-b));padding:0 16px;left:0;right:112px;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(20,4,30,.8);
   opacity:0;transition:opacity .4s;pointer-events:none}
 .hint.on{opacity:.95}
 .count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
@@ -3034,7 +3034,7 @@ var CL = (function(){
     if (!n) return '<div class="res-enc">انتهى السباق. أحسنتِ، والتوفيق من الله! 🌟</div>';
     function prize(i){
       if (n === 1) return ['🏆', 'كأس المثابرة'];
-      if (i === 0) return ['🏆', 'كأس الفائزة'];
+      if (i === 0) return ['🏆', 'كأس المركز الأول'];
       if (n === 2) return ['🥈', 'ميدالية الاجتهاد'];
       if (i === 1) return ['🥈', 'ميدالية الإتقان'];
       if (i === 2) return ['🥉', 'ميدالية المثابرة'];
@@ -3046,7 +3046,7 @@ var CL = (function(){
     }).join('') + '</div>';
     var msg;
     if (n === 1) msg = 'أتممتِ السباق وحدكِ، وهذا كأس المثابرة لكِ: ركّزتِ فوصلتِ، والتوفيق من الله. 🌟';
-    else if (n === 2) msg = 'سباق جميل بين صديقتين: الكأس لمن سبقت اليوم، وكلتاكما كسبتا علمًا وأجرًا، ولكلٍّ جولتها القادمة بإذن الله. 🌟';
+    else if (n === 2) msg = 'سباق جميل! الكأس لمن وصل أولًا اليوم، والكل كسب علمًا وأجرًا، والجولة القادمة فرصة جديدة بإذن الله. 🌟';
     else msg = 'اجتمعتنّ معًا وراجعتنّ معًا، فربحتنّ كلكنّ: الكأس لمن سبقت اليوم، ولكل واحدة ميدالية أو نجمة على اجتهادها، وغدًا جولة جديدة بإذن الله. 🌟';
     var mi = -1; list.forEach(function(k, i){ if (me != null && String(k.id) === String(me)) mi = i; });
     if (mi === 0 && n > 1) msg = 'مبارك! الكأس بجهدكِ، والتوفيق من الله. ' + msg;
