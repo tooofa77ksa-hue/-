@@ -445,7 +445,8 @@ body.racing .ticker{display:none}
     <div class="drivers" id="drivers"></div>
     <label class="namebox" id="namebox"><span>اسمكِ (يظهر في السباق والنتيجة):</span>
       <input id="myname" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اسمكِ هنا"></label>
-    <div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تحميل اللعبة والشخصيات… انتظري لحظات حتى تظهر الخيارات (أسرع على الواي فاي).</p>
+    <style>#lrChara{display:block}#lrChara>span{display:block;margin-bottom:6px}#lkChara{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}#lkChara .hb.chc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px;border-radius:16px;min-height:0;height:auto;font-size:14px}#lkChara .hb.chc img{width:100%;aspect-ratio:6/7;object-fit:contain;border-radius:12px;background:linear-gradient(#fbf6ff,#e9dcf5)}#lkChara .hb.chc i{font-style:normal;font-size:34px;display:grid;place-items:center;width:100%;aspect-ratio:6/7;border-radius:12px;background:#f3ecfa}#lkChara .hb.chc[aria-pressed=true]{outline:3px solid #f4b73e;background:#fff3cf}</style>
+<div class="lookbox" id="lookbox"><img id="lkPic" alt="سائقتكِ" hidden><h3>👩‍🦰 سائقتكِ: اختاري شكلها</h3><p id="ldNote" style="margin:4px 0 8px;font-size:13px;color:#7a4a00;background:#fff3cf;border-radius:10px;padding:6px 10px">⏳ جارٍ تحميل اللعبة والشخصيات… انتظري لحظات حتى تظهر الخيارات (أسرع على الواي فاي).</p>
       <div class="lrow" id="lrChara"><span>الشخصية</span><div id="lkChara"></div></div>
       <div class="lrow" id="lrHair"><span>التسريحة</span><div id="lkHair"></div></div>
       <div class="lrow" id="lrHc"><span>لون الشعر</span><div id="lkHc"></div></div>
@@ -2124,6 +2125,7 @@ function attach(){
   setTimeout(renderChibi, 0);
   document.documentElement.classList.remove('no3d');
   var ln0 = document.getElementById('ldNote'); if (ln0) ln0.hidden = true;
+  setTimeout(function(){ try { CHARAS.forEach(function(x){ if (x.k && !CHP[x.k]) CHP[x.k] = E.portrait({ chara: x.k, spin: 0 }, 150, 175); }); renderLook(); } catch (e){} }, 250);
   equip(); paintCoins();
   E.showroom();
   setTimeout(makePhotos, 400);
@@ -2468,6 +2470,7 @@ function addCoins(n){ var c = coins() + Math.round(n); store.set('sibaq.coins', 
 function owned(){ var o = store.get('sibaq.owned', ['classic']) || ['classic']; if (o.indexOf('classic') < 0) o.push('classic'); return o; }
 function curCar(){ var id = store.get('sibaq.car', 'classic'); return GARAGE.filter(function(g){ return g.id === id && owned().indexOf(id) >= 0 && (!g.ext || (E.has && E.has(g.model))); })[0] || GARAGE[0]; }
 function paintCoins(){ ['#coinsH', '#coinsG'].forEach(function(id){ var el = $(id); if (el) el.textContent = AR(coins()); }); }
+var CHP = {};
 var CHARAS = [{ k: '', n: '🏎️ السائقة' }, { k: 'bunny', n: '🐰 الأرنبة' }, { k: 'teal', n: '🌿 ميمي' }, { k: 'pink', n: '🌸 سكورا' }, { k: 'hijab', n: '🧕 هدى' }, { k: 'lama', n: '💜 لمى' }, { k: 'jood', n: '🎀 جود' }, { k: 'rahaf', n: '🧢 رهف' }, { k: 'tala', n: '🦊 تالا' }, { k: 'nouf', n: '🌙 نوف' }, { k: 'hala', n: '🍬 حلا' }];
 var HAIRX = [{ n: 'وردي', c: '#f06fa6' }, { n: 'أزرق', c: '#4f8ff0' }, { n: 'بنفسجي', c: '#8a5cf0' }, { n: 'فيروزي', c: '#2fc9b4' }];
 var HAIRC = [{ n: 'أسود', c: '#141010' }, { n: 'بني', c: '#4a2a18' }, { n: 'كستنائي', c: '#7a3a1c' }, { n: 'أشقر', c: '#e2b85c' }, { n: 'أحمر', c: '#a8381e' }];
@@ -2477,7 +2480,7 @@ function cleanLook(l){ l = l && typeof l === 'object' ? l : {}; var hx = /^#[0-9
 function renderLook(){
   var l = myLook(), tint = l.chara === 'teal' || l.chara === 'pink', ch = !!l.chara;
   $('#lrChara').hidden = false;
-  $('#lkChara').innerHTML = CHARAS.map(function(h){ return '<button class="hb" data-ch="' + h.k + '" aria-pressed="' + (l.chara === h.k) + '">' + h.n + '</button>'; }).join('');
+  $('#lkChara').innerHTML = CHARAS.map(function(h){ var pc = CHP[h.k]; return '<button class="hb chc" data-ch="' + h.k + '" aria-pressed="' + (l.chara === h.k) + '">' + (pc ? '<img alt="" src="' + pc + '">' : '<i>' + (h.k ? '⏳' : '🏎️') + '</i>') + '<span>' + h.n + '</span></button>'; }).join('');
   $('#lrHair').hidden = ch; $('#lrSuit').hidden = ch; $('#lrHc').hidden = ch && !tint;
   $('#lkHair').innerHTML = HAIRS.map(function(h, i){ return '<button class="hb" data-h="' + i + '" aria-pressed="' + (l.hair === i) + '">' + h.n + '</button>'; }).join('');
   var cols = tint ? HAIRC.concat(HAIRX) : HAIRC;
