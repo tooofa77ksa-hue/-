@@ -212,11 +212,11 @@ html:not(.has3d) .stage{display:none}
 .gcar .lock{grid-column:1/-1;font-size:13px;color:#9a3b2a;background:#fff2ec;border-radius:10px;padding:4px 10px;order:5}
 .lookbox{background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:10px 12px;margin:12px 0}
 .lookbox{overflow:hidden}
-.lkhero{position:relative;border-radius:16px;overflow:hidden;height:210px;background:radial-gradient(circle at 50% 35%,#fff 0,#e9dbf6 55%,#c9b1e6 100%);margin-bottom:10px;display:grid;place-items:center}
+.lkhero{position:relative;border-radius:16px;overflow:hidden;height:300px;background:radial-gradient(circle at 50% 35%,#fff 0,#e9dbf6 55%,#c9b1e6 100%);margin-bottom:10px;display:grid;place-items:center}
 .lkhero b{position:absolute;right:12px;bottom:10px;background:var(--gold);color:#3a1d10;border-radius:999px;padding:2px 16px;font-size:17px;box-shadow:0 4px 12px -4px rgba(20,4,30,.5)}
 .lkhero p{position:absolute;top:8px;left:0;right:0;text-align:center;margin:0;font-size:13.5px;color:#6a4a80}
 .chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
-@media (min-width:600px){.chgrid{grid-template-columns:repeat(7,1fr)}.lkhero{height:280px}}
+@media (min-width:600px){.chgrid{grid-template-columns:repeat(7,1fr)}.lkhero{height:380px}}
 .chc{border:3px solid transparent;border-radius:14px;background:var(--paper-2);padding:0 0 4px;overflow:hidden;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
 .chc img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .chc span{display:block;font-weight:700;font-size:13.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -229,7 +229,7 @@ html:not(.has3d) .stage{display:none}
 .fold ul{list-style:none;margin:0;padding:0 16px 12px;font-size:15px;line-height:1.7}.fold li{padding:7px 0;border-top:1px solid rgba(255,255,255,.12)}.fold li b{color:#fff}
 .fold p{margin:0;padding:0 16px 12px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 .fold.small{background:none;border:0;margin-top:4px}.fold.small summary{font-size:13px;font-weight:400;min-height:44px;color:#e8d3e4;justify-content:center}
-#lkPic{width:100%;height:100%;object-fit:cover;display:block}#lkPic[hidden]{display:none}
+#lkPic{width:100%;height:100%;object-fit:cover;display:block}#lkPic[hidden],#lkShow[hidden]{display:none}#lkShow{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;grid-area:1/1}
 @keyframes lkdance{0%,100%{transform:rotate(-2.2deg) translateY(0)}25%{transform:translateY(-5px)}50%{transform:rotate(2.2deg) translateY(0)}75%{transform:translateY(-5px)}}
 #lkPic{animation:lkdance 1.8s ease-in-out infinite;transform-origin:50% 100%;scale:1.08}
 @media (prefers-reduced-motion:reduce){#lkPic{animation:none}}
@@ -590,7 +590,7 @@ body.racing .ticker{display:none}
     <h2 class="sexq" data-nog>مين يلعب؟</h2><div class="sexbar" id="sexBar" data-nog><button type="button" id="sexPickF" class="sxb"><img alt="" id="sxF"><span>أنا بنت</span></button><button type="button" id="sexPickM" class="sxb"><img alt="" id="sxM"><span>أنا ولد</span></button></div>
     <h2 class="step"><span class="num">١</span>اختاري شخصيتكِ</h2>
     <div class="lookbox" id="lookbox">
-      <div class="lkhero"><img id="lkPic" alt="سائقتكِ" hidden><b id="lkName"></b><p id="ldNote">⏳ جارٍ تجهيز المجسّمات…</p></div>
+      <div class="lkhero"><img id="lkPic" alt="سائقتكِ" hidden><canvas id="lkShow" hidden aria-label="شخصيتكِ"></canvas><b id="lkName"></b><p id="ldNote">⏳ جارٍ تجهيز المجسّمات…</p></div>
       <div class="chgrid" id="lkChara"></div>
       <div class="lrow" id="lrHair"><span>التسريحة</span><div id="lkHair"></div></div>
       <div class="lrow" id="lrHc"><span id="hcLb">لون الشعر</span><div id="lkHc"></div></div>
@@ -2134,6 +2134,7 @@ function frame(){
   sun.target.position.set(st.x, 0, -4); sun.position.set(st.x - 18, 22, -44);
 
   if (window.__DBGCAM){ var dc = window.__DBGCAM; camera.position.set(dc.p[0], dc.p[1], dc.p[2]); camera.lookAt(dc.l[0], dc.l[1], dc.l[2]); camera.fov = dc.f || 60; camera.updateProjectionMatrix(); }   // كاميرا فحص (لقطات الاختبار فقط)
+  showTick();
   if (TIERS[tier].bloom) composer.render(); else renderer.render(scene, camera);
 }
 function spark(x, z){ for (var i = 0; i < 20; i++) sparks.userData.p.push({ x: x, y: .5, z: z, vx: (Math.random() - .5) * 8, vy: 2 + Math.random() * 4, vz: Math.random() * 6, l: .5 + Math.random() * .4 }); }
@@ -2202,7 +2203,33 @@ function portrait(look, w, h){
   renderer.setScissorTest(false); renderer.setViewport(vp); thumbScene.remove(d);
   try { return out.toDataURL('image/jpeg', .9); } catch (e){ return null; }
 }
-window.__w3d = { setSchool: setSchool, needChara: needChara, _seat: function(k){ return seatDriver(player, { chara: k }); }, _ani: ANIDEF, asset: function(n){ return AS[n] ? 'data:image/' + (/png$/.test(n) ? 'png' : 'jpeg') + ';base64,' + AS[n] : ''; }, thumbs: thumbs, portrait: portrait, _mats: function(){ var d = player.getObjectByName('driver'), o = []; d.traverse(function(x){ if (x.isMesh) o.push([x.name, x.material.name, !!x.material.onBeforeCompile && x.material.customProgramCacheKey ? x.material.customProgramCacheKey() : 'none', x.material.map ? 1 : 0]); }); return o; }, _drv: function(){ var d = player.getObjectByName('driver'); if (!d) return { DRV: !!DRV }; d.updateMatrixWorld(true); var b = new THREE.Box3().setFromObject(d); return { DRV: !!DRV, vis: d.visible, min: b.min.toArray(), max: b.max.toArray(), car: new THREE.Box3().setFromObject(player.userData.root).max.toArray() }; }, gear: function(){ return gearOf(kmh()).g; }, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
+/* المستعرض: الشخصية تلف وتدور حيّة داخل بطاقة الاختيار، والسحب بالإصبع يديرها */
+var SHOW = null;
+function showcase(cv, look){
+  if (!cv || !DRV) return false; thumbs([], 1, 1);
+  var d = makeDriverModel(look), piv = new THREE.Group(); if (!d) return false; d.updateMatrixWorld(true);
+  var bx = new THREE.Box3().setFromObject(d), sz = bx.getSize(new THREE.Vector3()), ct = bx.getCenter(new THREE.Vector3()), df = ANIDEF[look && look.chara];
+  var fr = df && ANI[look.chara] ? Math.min(1, (df.pf || 1) * (look.sx === 'm' ? 2.7 : 1.42)) : .8, H = sz.y * fr; d.position.sub(new THREE.Vector3(ct.x, bx.max.y - H / 2, ct.z)); piv.add(d);
+  var old = SHOW; SHOW = { cv: cv, cx: cv.getContext('2d'), piv: piv, H: H, W: Math.min(Math.max(sz.x, sz.z), H * 1.2), a: old ? old.a : .3, v: 0, drag: false, t: 0 };
+  if (!cv._b){ cv._b = 1; var lx = 0;
+    cv.addEventListener('pointerdown', function(e){ if (SHOW){ SHOW.drag = true; lx = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (x){} } });
+    cv.addEventListener('pointermove', function(e){ if (SHOW && SHOW.drag){ SHOW.a += (e.clientX - lx) * .012; lx = e.clientX; } });
+    ['pointerup', 'pointercancel'].forEach(function(n){ cv.addEventListener(n, function(){ if (SHOW) SHOW.drag = false; }); }); }
+  return true;
+}
+function showTick(){
+  var S = SHOW; if (!S || !S.cv.offsetParent) return; var r = S.cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
+  var now = performance.now() / 1000, dt = Math.min(.1, now - (S.t || now)); S.t = now; if (!S.drag) S.a += dt * 1.15;
+  var pr = renderer.getPixelRatio(), dc = renderer.domElement, k = Math.min(1, dc.width / pr / r.width, dc.height / pr / r.height), w = Math.floor(r.width * k), h = Math.floor(r.height * k);
+  var cw = Math.floor(w * pr), chh = Math.floor(h * pr); if (S.cv.width !== cw || S.cv.height !== chh){ S.cv.width = cw; S.cv.height = chh; }
+  S.piv.rotation.y = S.a; S.piv.rotation.z = Math.sin(now * 3) * .03; S.piv.position.y = Math.abs(Math.sin(now * 3)) * .03 * S.H; thumbScene.add(S.piv);
+  var cam = S.cam || (S.cam = new THREE.PerspectiveCamera(24, 1, .05, 60)); cam.aspect = w / h; cam.updateProjectionMatrix();
+  var D = Math.max(S.H / 2, (S.W / 2) / (w / h)) * 1.14 / Math.tan(12 * Math.PI / 180); cam.position.set(0, D * .06, -D); cam.lookAt(0, 0, 0);
+  var vp = new THREE.Vector4(); renderer.getViewport(vp); renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
+  renderer.render(thumbScene, cam); S.cx.drawImage(dc, 0, dc.height - chh, cw, chh, 0, 0, cw, chh);
+  renderer.setScissorTest(false); renderer.setViewport(vp); thumbScene.remove(S.piv);
+}
+window.__w3d = { showcase: showcase, setSchool: setSchool, needChara: needChara, _seat: function(k){ return seatDriver(player, { chara: k }); }, _ani: ANIDEF, asset: function(n){ return AS[n] ? 'data:image/' + (/png$/.test(n) ? 'png' : 'jpeg') + ';base64,' + AS[n] : ''; }, thumbs: thumbs, portrait: portrait, _mats: function(){ var d = player.getObjectByName('driver'), o = []; d.traverse(function(x){ if (x.isMesh) o.push([x.name, x.material.name, !!x.material.onBeforeCompile && x.material.customProgramCacheKey ? x.material.customProgramCacheKey() : 'none', x.material.map ? 1 : 0]); }); return o; }, _drv: function(){ var d = player.getObjectByName('driver'); if (!d) return { DRV: !!DRV }; d.updateMatrixWorld(true); var b = new THREE.Box3().setFromObject(d); return { DRV: !!DRV, vis: d.visible, min: b.min.toArray(), max: b.max.toArray(), car: new THREE.Box3().setFromObject(player.userData.root).max.toArray() }; }, gear: function(){ return gearOf(kmh()).g; }, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
   detour: detour, finishLine: finishLine, boost: boost, hold: hold, equip: equipPlayer, view: setView, lane: lane, steer: steer, drift: drift, drifting: drifting, kmh: kmh,
   _st: st, _sky: sky, _fin: finish, _tower: function(){ return TOWER; },
   stats: function(){ var i = renderer.info; return { calls: i.render.calls, tris: i.render.triangles, tier: tier, pr: renderer.getPixelRatio(), carLen: CAR_LEN, carW: CAR_W }; } };
@@ -2610,7 +2637,7 @@ function renderLook(){
     store.set('sibaq.saleh.look', cur); SFX.tap(); renderLook(); equip(); lookPic(); }); });
 }
 addEventListener('w3d-chara', function(e){ if (myLook().chara === e.detail) lookPic(); });
-function lookPic(){ if (!E.portrait) return; try { var u = E.portrait(myLook(), 300, 190); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
+function lookPic(){ if (!E.portrait) return; try { if (E.showcase && E.showcase($('#lkShow'), myLook())){ $('#lkShow').hidden = false; $('#lkPic').hidden = true; return; } } catch (e){} try { var u = E.portrait(myLook(), 300, 190); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
 function myLook(){ var l = store.get('sibaq.saleh.look', null) || (GN.sex() === 'm' ? {} : { chara: 'yara', hcOn: true, hc: '#e2b85c' }); return { sx: GN.sex() === 'm' ? 'm' : 'f', chara: CHARAS.some(function(c){ return c.k === l.chara; }) ? l.chara : (GN.sex() === 'm' ? 'neon' : 'yara'), hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: l.cc || '#e0457b', hair: l.hair != null ? l.hair : (GN.sex() === 'm' ? 1 : 0), hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff' }; }
 function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook(), perks: perks(), cls: !!(R && R.cls) }; }
 function equip(color){ if (E.equip) E.equip(carCfg(color)); else E.setDriver(color || curDriver().car); }
