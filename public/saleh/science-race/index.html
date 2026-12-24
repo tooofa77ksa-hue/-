@@ -745,7 +745,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
     <h2 class="step"><span class="num">★</span>سباق الأصدقاء</h2>
     <p class="howto">أنشئي سباقًا فيظهر <b>رمز</b>. كل لاعبة تفتح الرابط على جهازها، تختار سيارتها، وتكتب الرمز. الأسئلة نفسها للجميع، والترتيب يظهر مباشرة.</p>
     <div class="list" style="margin-top:14px">
-      <button class="card" id="clHost"><span class="big">🏁</span><span class="txt"><span class="t1">أنشئ سباقًا جديدًا</span><span class="t2">على شاشة كبيرة أو أي جهاز</span></span></button>
+      <button class="card" id="clHostPlay"><span class="big">🏁</span><span class="txt"><span class="t1">أنشئ سباقًا وألعب معهم</span><span class="t2">من نفس هذا الجهاز</span></span></button>
       <button class="card" id="clJoinGo"><span class="big">🚗</span><span class="txt"><span class="t1">أنضمّ إلى سباق برمز</span><span class="t2">من الآيباد أو الجوال أو الكمبيوتر</span></span></button>
     </div>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>
@@ -768,6 +768,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
   <div class="wrap wide">
     <button class="back" id="lobbyBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>خروج</button>
     <div class="lobby-top" id="lobbyTop"></div>
+    <label class="namebox" id="hostNameBox" hidden><span>اسمكِ:</span><input id="hostName" type="text" maxlength="14" autocomplete="off" placeholder="اسمكِ هنا"></label>
     <div class="roster" id="roster"></div>
     <button class="go" id="clStart" hidden>ابدئي السباق</button>
     <p class="clmsg" id="lobbyMsg" aria-live="polite"></p>
@@ -2951,7 +2952,7 @@ $('#nextBtn').addEventListener('click', function(){
   if (R.i < R.N - 1){ R.i++; toGate(); }
   else { var id = R.id; vign(2); E.finishLine(function(){ if (R && R.id === id) finish(); }); }
 });
-$('#quit').addEventListener('click', function(){ var wasCls = R && R.cls; R = null; stopUi(); if (wasCls){ CL.leave(); show('s-home'); } else { renderLessons(); show('s-lesson'); } });
+$('#quit').addEventListener('click', function(){ var wasCls = R && R.cls; R = null; stopUi(); if (wasCls && CL.hostQuit()) return; if (wasCls){ CL.leave(); show('s-home'); } else { renderLessons(); show('s-lesson'); } });
 
 function toast(t, good){ var el = $('#toast'); el.innerHTML = t; el.className = 'toast ' + (good ? 'good' : 'bad'); void el.offsetWidth; el.classList.add('show'); }
 var vignT = 0;
@@ -3112,11 +3113,11 @@ function finish(){
     }).join('') +
     '<div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>';
   if (R.cls){ h = h.replace('<div class="btnrow"><button class="go" id="again">جولة جديدة</button><button class="ghost" id="other">درس آخر</button></div>',
-      '<div class="rv-h">ترتيب الفصل</div><div class="board" id="myBoard"><p class="clmsg">بانتظار أصدقائكِ…</p></div><div class="btnrow"><button class="go" id="again">العودة للبداية</button><button class="ghost" id="other">خروج</button></div>');
+      '<div class="rv-h">ترتيب الفصل</div><div class="board" id="myBoard"><p class="clmsg">بانتظار أصدقائكِ…</p></div><div class="btnrow"><button class="go" id="again">' + (CL.playing() ? 'إنهاء السباق وإعلان النتيجة' : 'العودة للبداية') + '</button><button class="ghost" id="other"' + (CL.playing() ? ' hidden' : '') + '>خروج</button></div>');
     CL.finished({ c: c, c1: c1, c3: c3, gain: R.gain, score: Math.floor(R.score) }); }
   $('#result').innerHTML = h;
   var wasCls = R.cls;
-  $('#again').addEventListener('click', function(){ SFX.tap(); if (wasCls){ CL.leave(); R = null; show('s-home'); } else startRound(); });
+  $('#again').addEventListener('click', function(){ SFX.tap(); if (wasCls && CL.playing()) CL.hostBtn(); else if (wasCls){ CL.leave(); R = null; show('s-home'); } else startRound(); });
   $('#other').addEventListener('click', function(){ SFX.tap(); R = null; if (wasCls){ CL.leave(); show('s-home'); } else { renderLessons(); show('s-lesson'); } });
   stopUi();
   R = null; show('s-result');
@@ -3129,7 +3130,11 @@ function finish(){
    منشئ السباق = المضيف: تختار الدرس، تعرض الرمز، ترسل الأسئلة نفسها للجميع، وتجمع التقدّم وتبثّ الترتيب كل ثانية. */
 var CL = (function(){
   var PEER_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', PFX = 'sibaq-uloom-saleh-';
-  var peer = null, conns = {}, kids = {}, code = '', host = null, me = null, mates = {}, started = false, lastSend = 0, lastBoard = 0, ended = false, boardList = [];
+  var peer = null, conns = {}, kids = {}, code = '', host = null, me = null, mates = {}, started = false, lastSend = 0, lastBoard = 0, ended = false, boardList = [], play = false, wake = null;
+  /* play = منشئ السباق يلعب من الجهاز نفسه: لاعب محلي معرّفه host، يستقبل رسائل السباق مباشرة بلا شبكة */
+  var LOCAL = { send: function(d){ onHostData({ peer: 'host' }, d); } };
+  function keepAwake(){ try { if (navigator.wakeLock && !wake) navigator.wakeLock.request('screen').then(function(w){ wake = w; w.addEventListener('release', function(){ wake = null; }); }, function(){}); } catch(e){} }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && started && CL.hosting) keepAwake(); });
   function loadPeer(){
     return new Promise(function(res, rej){
       if (window.Peer) return res(window.Peer);
@@ -3177,13 +3182,17 @@ var CL = (function(){
     }).join('');
   }
   /* ---------- منشئ السباق ---------- */
-  function hostStart(){
-    CL.hosting = true; SFX.tap(); renderChapters(); show('s-chapter');
+  function hostStart(p){
+    leave(); play = p; CL.hosting = true; SFX.tap(); renderChapters(); show('s-chapter');
   }
   function newCode(){ return String(1000 + Math.floor(Math.random() * 9000)); }
   function hostLobby(){
     show('s-lobby'); $('#clStart').hidden = false; $('#clStart').disabled = true; msg('#lobbyMsg', 'جارٍ تجهيز السباق…');
-    $('#roster').innerHTML = '';
+    $('#roster').innerHTML = ''; $('#hostNameBox').hidden = !play; keepAwake();
+    if (play){
+      me = 'host'; host = LOCAL; $('#hostName').value = myName();
+      kids.host = { id: 'host', name: (myName() || 'أنا').slice(0, 14), car: myCar || curDriver().car, look: cleanLook(myLook()), gain: 0, done: 0, c: 0, fin: false };
+    }
     var L = S.lesson === 'all' ? null : lessonOf(S.lesson);
     loadPeer().then(function(P){
       (function open(tries){
@@ -3195,7 +3204,7 @@ var CL = (function(){
         peer.on('error', function(e){ if (e && e.type === 'unavailable-id' && tries < 5){ try { peer.destroy(); } catch(x){} open(tries + 1); } else msg('#lobbyMsg', NETFAIL); });
         peer.on('connection', function(c){
           c.on('data', function(d){ onHostData(c, d); });
-          c.on('close', function(){ delete conns[c.peer]; if (!started){ delete kids[c.peer]; renderRoster(); } });
+          c.on('close', function(){ delete conns[c.peer]; if (!started){ delete kids[c.peer]; renderRoster(); } else if (kids[c.peer]) kids[c.peer].gone = true; });
         });
       })(0);
     }).catch(function(){ msg('#lobbyMsg', NETFAIL); });
@@ -3203,7 +3212,7 @@ var CL = (function(){
   function renderRoster(){
     var list = kidList();
     $('#roster').innerHTML = rosterHtml(list);
-    $('#clStart').disabled = !list.length;
+    $('#clStart').disabled = list.length < (play ? 2 : 1);
     $('#clStart').textContent = list.length ? 'ابدئي السباق (' + AR(list.length) + ')' : 'ابدئي السباق';
     sendAll({ t: 'roster', list: list.map(function(k){ return { id: k.id, name: k.name, car: k.car }; }) });
   }
@@ -3222,17 +3231,19 @@ var CL = (function(){
   function hostGo(){
     var qs = pick(S.ch, S.lesson); if (!qs.length) return;
     started = true; hostN = qs.length; ended = false;
-    sendAll({ t: 'start', lv: myLv(), ch: S.ch.n, lesson: S.lesson, keys: qs.map(function(q){ return q.k; }), list: kidList().map(function(k){ return { id: k.id, name: k.name, car: k.car, look: k.look }; }) });
-    show('s-host'); $('#clEnd').hidden = false;
+    var go = { t: 'start', lv: myLv(), ch: S.ch.n, lesson: S.lesson, keys: qs.map(function(q){ return q.k; }), list: kidList().map(function(k){ return { id: k.id, name: k.name, car: k.car, look: k.look }; }) };
+    sendAll(go); $('#clEnd').hidden = false; keepAwake();
+    if (play) onKidData(go); else show('s-host');
     $('#hostTitle').textContent = 'سباق الأصدقاء · ' + S.ch.name;
     hostTimer = setInterval(hostBoard, 1000); hostBoard();
   }
   function hostBoard(){
     var list = kidList();
-    sendAll({ t: 'board', N: hostN, list: (ended ? rank(list) : list).map(function(k){ return { id: k.id, name: k.name, car: k.car, gain: k.gain, done: k.done, c: k.c, fin: k.fin }; }), ended: ended });
+    var bd = { t: 'board', N: hostN, list: (ended ? rank(list) : list).map(function(k){ return { id: k.id, name: k.name, car: k.car, gain: k.gain, done: k.done, c: k.c, fin: k.fin }; }), ended: ended };
+    sendAll(bd); if (play) onKidData(bd);
     if (ended) return;
     $('#board').innerHTML = boardHtml(rankLive(list), hostN, null);
-    if (list.length && list.every(function(k){ return k.fin; })) hostEnd();
+    if (list.length && list.every(function(k){ return k.fin || k.gone; })) hostEnd();
   }
   function hostEnd(){
     if (ended) return; ended = true; SFX.finish();
@@ -3244,13 +3255,23 @@ var CL = (function(){
       '<div class="btnrow" style="margin-top:16px"><button class="go" id="clAgain">سباق جديد بنفس اللاعبات</button><button class="ghost" id="clClose">إغلاق</button></div>';
     $('#board').innerHTML = h; $('#clEnd').hidden = true; $('#hostTitle').textContent = 'نتيجة سباق الأصدقاء';
     hostBoard();
-    $('#clAgain').addEventListener('click', function(){ started = false; ended = false; clearInterval(hostTimer); Object.keys(kids).forEach(function(id){ var k = kids[id]; k.gain = 0; k.done = 0; k.c = 0; k.fin = false; k.ft = 0; });
-      sendAll({ t: 'again' }); show('s-lobby'); renderRoster(); });
+    $('#clAgain').addEventListener('click', rematch);
     $('#clClose').addEventListener('click', function(){ leave(); show('s-home'); });
+  }
+  function rematch(){
+    started = false; ended = false; clearInterval(hostTimer); R = null; stopUi();
+    Object.keys(kids).forEach(function(id){ if (kids[id].gone){ delete kids[id]; return; } var k = kids[id]; k.gain = 0; k.done = 0; k.c = 0; k.fin = false; k.ft = 0; });
+    sendAll({ t: 'again' }); show('s-lobby'); $('#clStart').hidden = false; renderRoster();
+  }
+  /* المنشئ الذي يلعب: زر النتيجة يُنهي السباق ثم يصير «سباق جديد» */
+  function hostBtn(){ if (!ended) hostEnd(); else rematch(); }
+  function hostQuit(){   // خرج المنشئ من اللعب: السباق يستمر عند الباقين ويصير جهازه لوحة عرض
+    if (!play) return false;
+    delete kids.host; play = false; host = null; me = null; show('s-host'); hostBoard(); return true;
   }
   /* ---------- الطالبة ---------- */
   function joinScreen(){
-    SFX.tap();
+    leave(); SFX.tap();
     if (!S.driver){ S.driver = DRIVERS[0].id; }
     $('#clName').value = myName();
     paintPalette();
@@ -3284,7 +3305,7 @@ var CL = (function(){
     equip(myCar);
   }
   function lobbyKid(){
-    show('s-lobby'); $('#clStart').hidden = true;
+    show('s-lobby'); $('#clStart').hidden = true; $('#hostNameBox').hidden = true;
     $('#lobbyTop').innerHTML = '<p>انضممتِ إلى السباق ✓</p><p>بانتظار منشئ السباق لبدء السباق… استعدّي!</p>';
     msg('#lobbyMsg', '');
   }
@@ -3310,6 +3331,7 @@ var CL = (function(){
       var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(d.ended ? boardList : rankLive(boardList), d.N || 8, me) + (d.ended ? awardHtml(boardList, me) : '');
       var ct = $('#clsTop'), my = boardList.map(function(k){ return k.id; }).indexOf(String(me)); if (ct && d.ended && my >= 0) ct.innerHTML = placeTop(my + 1);
       if (d.ended) ended = true;
+      if (d.ended && play){ var ab = $('#again'), ob = $('#other'); if (ab) ab.textContent = 'سباق جديد بنفس اللاعبات'; if (ob) ob.hidden = false; }
     }
   }
   function matesFrom(list){ var out = []; list.forEach(function(k){ if (String(k.id) === me) return; var m = { id: String(k.id), name: String(k.name || '').slice(0, 14), color: k.car, look: cleanLook(k.look), gain: 0, noise: 0, shown: 0 }; mates[m.id] = m; out.push(m); }); return out; }
@@ -3322,16 +3344,17 @@ var CL = (function(){
   function finished(r){ if (host){ try { host.send({ t: 'prog', gain: r.gain, done: R.N, c: r.c, score: r.score, fin: true }); } catch(e){} } }
   function leave(){
     clearInterval(hostTimer); started = false; ended = false; CL.hosting = false;
-    try { if (peer) peer.destroy(); } catch(e){} peer = null; host = null; conns = {}; kids = {}; mates = {}; boardList = [];
+    try { if (peer) peer.destroy(); } catch(e){} peer = null; host = null; me = null; play = false; try { if (wake) wake.release(); } catch(e){} wake = null; conns = {}; kids = {}; mates = {}; boardList = [];
   }
   $('#toClass').addEventListener('click', function(){ SFX.tap(); show('s-class'); });
-  $('#clHost').addEventListener('click', hostStart);
+  $('#clHostPlay').addEventListener('click', function(){ hostStart(true); });
+  $('#hostName').addEventListener('input', function(){ var n = this.value.trim().slice(0, 14); if (n) store.set('sibaq.saleh.myname', n); if (kids.host){ kids.host.name = n || 'أنا'; renderRoster(); } });
   $('#clJoinGo').addEventListener('click', joinScreen);
   $('#clJoin').addEventListener('click', join);
   $('#clStart').addEventListener('click', function(){ SFX.tap(); hostGo(); });
   $('#clEnd').addEventListener('click', hostEnd);
   $('#lobbyBack').addEventListener('click', function(){ leave(); show('s-home'); });
-  return { hosting: false, hostLobby: hostLobby, tick: tick, finished: finished, leave: leave };
+  return { hosting: false, hostLobby: hostLobby, tick: tick, finished: finished, leave: leave, playing: function(){ return play; }, hostBtn: hostBtn, hostQuit: hostQuit };
 })();
 
 /* البداية: ولد أو بنت أولًا */
