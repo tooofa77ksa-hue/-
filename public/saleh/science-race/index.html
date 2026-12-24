@@ -372,7 +372,7 @@ html:not(.has3d) .stage{display:none}
   background:radial-gradient(ellipse at 50% 58%,rgba(0,0,0,0) 45%,rgba(255,170,90,.22) 80%,rgba(120,40,120,.45) 100%)}
 .vign.on{opacity:1}
 
-.panel{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper);
+.panel{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(253,248,251,.995);/* شبه معتمة عمدًا: لو كانت معتمة تمامًا وأطول من الشاشة، يحجب كروم رسم المشهد خلفها */
   border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -14px 30px -16px rgba(20,4,30,.7);transform:translateY(104%);transition:transform .55s var(--ease);visibility:hidden}
 #s-race.open .panel{transform:none;visibility:visible}
 #s-race.open .view{height:calc(42% + 12px)}
@@ -631,7 +631,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
       <input id="myname" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اسمكِ هنا"></label>
     <h2 class="step"><span class="num">٣</span>اختاري مدرسة الانطلاق</h2><div class="schoolbox">
       <div class="schools" id="schools"></div><small>ثم تتسابقين إلى <b>إدارة تعليم جدة</b> وتفوزين عند خط النهاية.</small></div>
-    <div class="coinsbar"><span class="coins">🪙 <b id="coinsH">٠</b> عملة</span><button class="ghost garagebtn" id="toGarage">🏎️ الكراج: سيارات فاخرة</button></div>
+    <div class="coinsbar"><span class="coins">🪙 <b id="coinsH">٠</b> عملة</span><button class="ghost garagebtn" id="toGarage">🛵 الكراج: دبابات وسيارات</button></div>
     <button class="go" id="toChapters" disabled>التالي: اختيار الفصل</button>
     <button class="ghost classbtn" id="toClass">سباق الأصدقاء: العبي مع أصدقائكِ</button>
     <details class="fold"><summary>📖 كيف ألعب؟</summary><ul>
@@ -639,7 +639,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
       <li>💡 <b>أخطأتِ مرة؟</b> يظهر لكِ تلميح. المرة الثانية تحويلة أطول بـ ٤٥٠&nbsp;م.</li>
       <li>⚡ <b>نيترو التحدي:</b> مرة بعد كل بوابة. حدّدي الملاحظة، ثم المطلوب، ثم المفهوم العلمي، ثم الجواب، ولكِ دقيقتان.</li>
       <li>🏎️ <b>القيادة:</b> وجّهي السيارة بالأسهم، واضغطي «تفحيط» مع السهم لتنزلق، و«بوري» للبوري.</li></ul></details>
-    <details class="fold small"><summary>المصادر والإسناد</summary><p>الإسناد: تم أخذ الأصوات من <b>Freesound</b> (رخصة CC0) · تم أخذ شخصيات السائقين من <b>Quaternius</b> (CC0) · تم أخذ الخامات والسماء من <b>ambientCG</b> و<b>Poly Haven</b> (CC0) · مجسم السيارة «Ferrari 458 Italia» لـ vicent091036 و«Car Concept» من <b>Khronos</b> (CC BY 4.0) · مجسم برج جدة «Jeddah+ Tower» لـ <b>Void.com</b> على <b>Sketchfab</b> (CC BY 4.0) · اليدان من <b>WebXR Input Profiles</b> (MIT) · واجهات المباني والبلد القديمة مولّدة بالذكاء الاصطناعي من صور الأسرة. الشخصيات من <b>Sketchfab</b> (CC BY 4.0، صُغّرت خاماتها): <span dir="ltr">“Bunny chibi girl” by vitascky · “Cute Chibi Girl” by Dawood3D · “Chibi Girl Character” by Dawood3D · “Female - Style 4” by mifusaja · “Anime school girl (Rigged)” by darknessvoid403 · “Cute Girl Character” by ridho.mnf · “Handpainted watercolor anime girl” by Anna.Espenstein · “Chibi catgirl” by DarienToad · “Skateboarder Girl” by miaru3d · “[Original] Soft and Stylized Girl in purple” by Kanna-nakajima · “Vivi- Anime girl model” by rosaliarenda · “Little Girl Rigged 3D Model” by CG-Moon · “Elle - Sci-Fi Anime Girl” by kaisamafab · “Taila | Original work” by Partaevil · “Lady Pink” by xervolt · “Miss Kawai” by gem · “Free Mixamo retextured Model” by JonnyMANSON · “Space Explorer” by insectscorch · “JUMPSUIT Low Poly” by 1799danly · “Low-poly Ninja” by danieldarko · “Little Astronaut” by jellevermandere · “Little Astronaut” by Rude_Randal · “Spiral Knight” by forest_swamp · “Levi - 3D Stylized Character” by huseyinb · “SciFi Character Model - FastLane” by guhselukas · “Stylized Battle Wizard” by Aartee · “Low-poly Samurai” by danieldarko · “Steampunk Android Boy” by yanix · “Junk Yard Robot Boy” by GBaldsing · “Combat Ninja (Inspired by Jin-Roh: Wolf Brigade)” by Axinovium · “Tantalus Pilot (rigged)” by tegnemaskin · “GameBoy” by NoMoreFeelings</span></p></details>
+    <details class="fold small"><summary>المصادر والإسناد</summary><p>الإسناد: تم أخذ الأصوات من <b>Freesound</b> (رخصة CC0) · تم أخذ شخصيات السائقين من <b>Quaternius</b> (CC0) · تم أخذ الخامات والسماء من <b>ambientCG</b> و<b>Poly Haven</b> (CC0) · مجسم السيارة «Ferrari 458 Italia» لـ vicent091036 و«Car Concept» من <b>Khronos</b> (CC BY 4.0) · مجسم الدباب «Quad Bike 3d» لـ Tech developers ومجسم الفيسبا «3December 2021 Day 2: Scooter» لـ Liberi Arcano من <b>Sketchfab</b> (CC BY 4.0، عُدّلت الألوان) · مجسم برج جدة «Jeddah+ Tower» لـ <b>Void.com</b> على <b>Sketchfab</b> (CC BY 4.0) · اليدان من <b>WebXR Input Profiles</b> (MIT) · واجهات المباني والبلد القديمة مولّدة بالذكاء الاصطناعي من صور الأسرة. الشخصيات من <b>Sketchfab</b> (CC BY 4.0، صُغّرت خاماتها): <span dir="ltr">“Bunny chibi girl” by vitascky · “Cute Chibi Girl” by Dawood3D · “Chibi Girl Character” by Dawood3D · “Female - Style 4” by mifusaja · “Anime school girl (Rigged)” by darknessvoid403 · “Cute Girl Character” by ridho.mnf · “Handpainted watercolor anime girl” by Anna.Espenstein · “Chibi catgirl” by DarienToad · “Skateboarder Girl” by miaru3d · “[Original] Soft and Stylized Girl in purple” by Kanna-nakajima · “Vivi- Anime girl model” by rosaliarenda · “Little Girl Rigged 3D Model” by CG-Moon · “Elle - Sci-Fi Anime Girl” by kaisamafab · “Taila | Original work” by Partaevil · “Lady Pink” by xervolt · “Miss Kawai” by gem · “Free Mixamo retextured Model” by JonnyMANSON · “Space Explorer” by insectscorch · “JUMPSUIT Low Poly” by 1799danly · “Low-poly Ninja” by danieldarko · “Little Astronaut” by jellevermandere · “Little Astronaut” by Rude_Randal · “Spiral Knight” by forest_swamp · “Levi - 3D Stylized Character” by huseyinb · “SciFi Character Model - FastLane” by guhselukas · “Stylized Battle Wizard” by Aartee · “Low-poly Samurai” by danieldarko · “Steampunk Android Boy” by yanix · “Junk Yard Robot Boy” by GBaldsing · “Combat Ninja (Inspired by Jin-Roh: Wolf Brigade)” by Axinovium · “Tantalus Pilot (rigged)” by tegnemaskin · “GameBoy” by NoMoreFeelings</span></p></details>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>
   </div>
 </section>
@@ -731,7 +731,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
     <button class="back" data-go="s-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</button>
     <h2 class="step"><span class="num">🏎️</span>الكراج</h2>
     <div class="stage" aria-hidden="true"></div>
-    <p class="howto">اجمعي العملات: كل إجابة صحيحة <b>🪙١٠</b>، وكل <b>تحدّي نيترو</b> (مهارة تفكير عليا) <b>🪙٤٠</b>، والمركز في السباق حتى <b>🪙٣٠</b>. ثم اشتري سيارة فاخرة بقدرات خارقة.</p>
+    <p class="howto">اجمعي العملات: كل إجابة صحيحة <b>🪙١٠</b>، وكل <b>تحدّي نيترو</b> (مهارة تفكير عليا) <b>🪙٤٠</b>، والمركز في السباق حتى <b>🪙٣٠</b>. ثم اشتري دبابًا أو سيارة فاخرة بقدرات خارقة.</p>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsG">٠</b> عملة</span></div>
     <div class="workshop" id="workshop"></div>
     <div class="list" id="garage"></div>
@@ -1213,7 +1213,65 @@ COCKPIT_F = bake(COCKPIT_F, false, /^steering_/, new THREE.Vector3(-.345, .795, 
 CONCEPT = bake(CONCEPT, /^Wheel(Front|Rear)[LR]$/, /^InteriorSteering(Wheel0\d|Handle[LR]|Cylinder)/, new THREE.Vector3(.005, .65, .935), new THREE.Vector3(0, .42, -.9));
 var CAR_BOX = new THREE.Box3().setFromObject(CAR);
 var CAR_LEN = CAR_BOX.max.z - CAR_BOX.min.z, CAR_W = CAR_BOX.max.x - CAR_BOX.min.x;
+/* الدبابات (دباب أربع كفرات وفيسبا، Sketchfab CC BY): تُحمَّل عند الحاجة من مجلد chars، وألوانها من هنا */
+var RIDE = { quad: { file: 'ride_quad.glb', seat: [0, .98, .28], rear: 1.4, fy: .62, tail: [.36, .78], ao: [.8, .62], eye: [0, 1.72, .1] },
+             vespa: { file: 'ride_vespa.glb', seat: [0, 1.16, .42], rear: 1.42, fy: .5, tail: [.1, 1.04], ao: [.5, .62], eye: [0, 2.42, .3] } };
+var RPAL = { pink: { paint: '#ff4f9e', white: '#fff4fa', seat: '#fff0f7', rim: '#ffc2de', dark: '#4b2c3e', rack: '#ffffff', glow: '#ff6fb5' },
+             hearts: { paint: '#ffa9d2', white: '#ffffff', seat: '#ff3d8b', rim: '#ff5fa5', dark: '#7a3a5a', rack: '#ff5fa5', glow: '#ff8cc6', hearts: '#ff2f7f' },
+             lilac: { paint: '#b98cff', white: '#fff4fb', seat: '#ff9ccb', rim: '#ff9ccb', dark: '#4a3560', glow: '#c79bff', hearts: '#ff8cc6' },
+             blue: { paint: '#1f7bff', white: '#f4f8ff', seat: '#1b2030', rim: '#5fc4ff', dark: '#20242e', glow: '#3f9bff' },
+             fire: { paint: '#1c1d24', white: '#e5323b', seat: '#e5323b', rim: '#ff4a3a', dark: '#101114', rack: '#ff4a3a', glow: '#ff4a3a' } };
+var RSRC = {}, RLOAD = {}, RMATS = {}, LASTCFG = null;
+function rideMat(f, k){
+  var id = f + k; if (RMATS[id]) return RMATS[id]; var P = RPAL[f] || RPAL.pink, m;
+  if (k === 'paint' || k === 'white' || k === 'rim') m = new THREE.MeshPhysicalMaterial({ color: P[k], metalness: .08, roughness: .3, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.1, side: THREE.DoubleSide });
+  else if (k === 'rack') m = new THREE.MeshPhysicalMaterial({ color: P.rack || P.dark, roughness: .35, clearcoat: 1 });
+  else if (k === 'hearts') m = new THREE.MeshPhysicalMaterial({ color: P.hearts || '#ff2f7f', roughness: .25, clearcoat: 1 });
+  else if (k === 'seat') m = new THREE.MeshPhysicalMaterial({ color: P.seat, roughness: .7, sheen: 1, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff') });
+  else if (k === 'tail') m = MAT.tail; else if (k === 'metal') m = MAT.chrome;
+  else if (k === 'head') m = new THREE.MeshStandardMaterial({ color: '#fff7e6', emissive: '#fff1cf', emissiveIntensity: 1.6, roughness: .2 });
+  else if (k === 'amber') m = new THREE.MeshStandardMaterial({ color: '#ffb347', emissive: '#ff8a1e', emissiveIntensity: .6, roughness: .3 });
+  else m = new THREE.MeshStandardMaterial({ color: k === 'tire' ? '#26222a' : P.dark, roughness: k === 'tire' ? .85 : .6, side: THREE.DoubleSide });
+  return RMATS[id] = m;
+}
+var heartGeo = (function(){ var h = new THREE.Shape(); h.moveTo(0, -.5); h.bezierCurveTo(-.2, -.25, -.55, 0, -.55, .24); h.bezierCurveTo(-.55, .52, -.15, .6, 0, .28); h.bezierCurveTo(.15, .6, .55, .52, .55, .24); h.bezierCurveTo(.55, 0, .2, -.25, 0, -.5);
+  var g = new THREE.ExtrudeGeometry(h, { depth: .12, bevelEnabled: true, bevelThickness: .1, bevelSize: .08, bevelSegments: 3, curveSegments: 10 }); g.translate(0, 0, -.06); return g; })();
+/* قلوب ملتصقة بالهيكل: نرمي شعاعًا نحو البدي ونضع القلب على السطح بميلانه */
+var HEARTS = { quad: [[1.5, 1.0, .72, -1, 0, 0, .2], [1.5, 1.0, -.62, -1, 0, 0, .17], [1.5, 1.22, -.5, -1, 0, 0, .15], [1.5, .8, .12, -1, 0, 0, .15]],
+               vespa: [[1.5, .72, .75, -1, 0, 0, .22], [1.5, .95, 1.05, -1, 0, 0, .12], [.28, 1.0, -3, 0, 0, 1, .15], [1.5, .6, -.95, -1, 0, 0, .11]] };
+function addHearts(root, model, f){
+  root.updateMatrixWorld(true); var rc = new THREE.Raycaster(), body = root.children.filter(function(o){ return /__(paint|white)$/.test(o.name) && !/^wheel/.test(o.name); });
+  HEARTS[model].forEach(function(h){ [-1, 1].forEach(function(sd){
+    rc.set(new THREE.Vector3(h[0] * sd, h[1], h[2]), new THREE.Vector3(h[3] * sd, h[4], h[5])); var hit = rc.intersectObjects(body, false)[0]; if (!hit) return;
+    var n = hit.face.normal.clone(); if (n.dot(rc.ray.direction) > 0) n.negate();
+    var m = new THREE.Mesh(heartGeo, rideMat(f, 'hearts')), up = Math.abs(n.y) > .8 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
+    m.position.copy(hit.point).addScaledVector(n, .004); m.up.copy(up); m.lookAt(hit.point.clone().add(n)); m.scale.setScalar(h[6]); m.scale.z *= .5; m.name = 'heart'; root.add(m); }); });
+}
+function needRide(k){
+  if (RSRC[k] || !RIDE[k]) return Promise.resolve(!!RSRC[k]);
+  if (!RLOAD[k]) RLOAD[k] = gltfLoader.loadAsync('chars/' + RIDE[k].file).then(function(g){
+    var root = new THREE.Group(), wh = {}; g.scene.updateMatrixWorld(true); var L = []; g.scene.traverse(function(o){ if (o.isMesh) L.push(o); });
+    L.forEach(function(o){ var nm = (/__/.test(o.name) ? o.name : o.parent.name), w = /^(wheel_..)__/.exec(nm), m = new THREE.Mesh(o.geometry, MAT.plastic); m.name = nm; m.userData.rk = nm.split('__')[1];
+      var c = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
+      if (w){ if (!wh[w[1]]){ var q = wh[w[1]] = new THREE.Group(); q.name = w[1]; q.position.copy(c); root.add(q); } wh[w[1]].add(m); } else { m.position.copy(c); root.add(m); } });
+    RSRC[k] = root;
+    if (LASTCFG && LASTCFG.model === k){ CARCFG.model = ''; equipPlayer(LASTCFG); }
+    (rivals || []).forEach(function(c){ if (c.userData.want && c.userData.want[0] === k){ var nc = makeCar('#fff', true, false, k, c.userData.want[1]); swapRoot(c, nc); if (c.userData.look) seatDriver(c, c.userData.look); } });
+    dispatchEvent(new CustomEvent('w3d-ride', { detail: k })); return true;
+  }).catch(function(){ delete RLOAD[k]; return false; });
+  return RLOAD[k];
+}
+function swapRoot(car, nc){ var u = car.userData, n = nc.userData; if (u.root) car.remove(u.root); if (u.ao) car.remove(u.ao); car.add(n.root); car.add(n.ao); u.root = n.root; u.ao = n.ao; u.wheels = n.wheels; u.model = n.model; u.steer = n.steer; }
+function makeRide(shadow, model, f){
+  var root = RSRC[model].clone(true), wheels = [], R = RIDE[model];
+  root.traverse(function(o){ if (o.isMesh){ o.material = rideMat(f, o.userData.rk); o.castShadow = !!shadow; } if (/^wheel_..$/.test(o.name)) wheels.push(o); });
+  if ((RPAL[f] || {}).hearts) addHearts(root, model, f);
+  var car = new THREE.Group(); car.add(root);
+  var ao = new THREE.Mesh(new THREE.PlaneGeometry(2.62 * R.ao[0], 5.2 * R.ao[1]), aoMat); ao.rotation.x = -Math.PI / 2; ao.position.y = .012; car.add(ao);
+  car.userData = { wheels: wheels, root: root, ao: ao, model: model }; return car;
+}
 function makeCar(col, lod, shadow, model, finish){
+  if (RIDE[model]){ if (RSRC[model]) return makeRide(shadow, model, finish); needRide(model); model = 'ferrari'; finish = null; }
   var src = model === 'concept' ? CONCEPT : lod === 'mid' ? MID : lod ? LOD : CAR, root = src.clone(true), body = finish ? finishMat(col, finish) : paint(col, lod === true), wheels = [];
   root.traverse(function(o){
     if (o.isMesh){ var mk = MK.get(o.geometry); o.material = mk === 'body' ? body : mk; o.castShadow = !!shadow; o.userData.isBody = mk === 'body'; }
@@ -1453,10 +1511,29 @@ function fireTick(dt){
 function gunPic(n, w){ thumbs([], 1, 1); var g = makeGun(n), piv = new THREE.Group(); g.rotation.y = -1.25; g.rotation.x = .1; g.position.y = .02; piv.add(g); thumbScene.add(piv);
   var cam = new THREE.PerspectiveCamera(24, 1, .05, 20), vp = new THREE.Vector4(), pr = renderer.getPixelRatio(), dc = renderer.domElement; cam.position.set(-.1, .12, -1.35); cam.lookAt(0, 0, 0); renderer.getViewport(vp);
   renderer.setScissorTest(true); renderer.setViewport(0, 0, w, w); renderer.setScissor(0, 0, w, w); renderer.render(thumbScene, cam); var o = mkCanvas(w, w); o.getContext('2d').drawImage(dc, 2, dc.height - w * pr + 2, w * pr - 4, w * pr - 4, 0, 0, w, w); renderer.setScissorTest(false); renderer.setViewport(vp); thumbScene.remove(piv); return o.toDataURL('image/jpeg', .9); }
-function makeAnimeDriver(look){
+/* وضعية الجلوس على الدباب: نثني الساقين (الفخذ للأمام والساق لأسفل) ونباعد بينهما. h ارتفاع الورك من طول الشخصية، a حدّ عرض الساقين (ما بعده ذراع لا يُثنى) */
+var SITH = { teal: { h: .36 }, pink: { h: .28 }, bunny: { h: .24, a: .3 }, lamar: { h: .06, k: 1.55 }, lulu: { h: .36 }, skate: { h: .28, k: 1.3 }, lilac: { h: .42 }, astro: { h: .27, a: .3 }, astro2: { h: .24, a: .3 },
+  knight: { h: .34 }, wizard: { h: .24, a: .3 }, steam: { h: .28 }, junk: { h: .36 }, gamer: { h: .22, a: .3 } };
+function sitGeo(g, yaw, q){
+  g = g.clone(); var P = g.attributes.position, N = g.attributes.normal, n = P.count, fx = Math.sin(yaw), fz = -Math.cos(yaw), sx = Math.cos(yaw), sz = Math.sin(yaw);
+  var h = q.h, kn = h * .5, sm = function(a, b, x){ var u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }, A1 = 1.25, A2 = 1.2;
+  for (var i = 0; i < n; i++){
+    var x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (y > h + .05) continue;
+    var f = x * fx + z * fz, s = x * sx + z * sz, qa = q.a + .2 * (1 - sm(h * .7, h * .84, y)), w = (1 - sm(h - .05, h + .05, y)) * (1 - sm(qa, qa + .03, Math.abs(s))) * sm(-q.b - .05, -q.b, f + .12 * (1 - sm(0, h * .5, y))); if (w <= 0) continue;
+    var a2 = -A2 * (1 - sm(kn - .04, kn + .04, y)) * w, a1 = A1 * w, nf = N ? N.getX(i) * fx + N.getZ(i) * fz : 0, ns = N ? N.getX(i) * sx + N.getZ(i) * sz : 0, ny = N ? N.getY(i) : 0, c, t, dy, u;
+    c = Math.cos(a2); t = Math.sin(a2); dy = y - kn; u = f * c - dy * t; y = kn + f * t + dy * c; f = u; u = nf * c - ny * t; ny = nf * t + ny * c; nf = u;
+    c = Math.cos(a1); t = Math.sin(a1); dy = y - h; u = f * c - dy * t; y = h + f * t + dy * c; f = u; u = nf * c - ny * t; ny = nf * t + ny * c; nf = u;
+    s += Math.max(-1, Math.min(1, s / .03)) * q.o * sm(0, h * .45, h - P.getY(i));
+    P.setXYZ(i, f * fx + s * sx, y, f * fz + s * sz); if (N) N.setXYZ(i, nf * fx + ns * sx, ny, nf * fz + ns * sz);
+  }
+  P.needsUpdate = true; if (N) N.needsUpdate = true; return g;
+}
+function sitDef(k){ return Object.assign({ h: .5, a: .14, b: .1, o: .09 }, SITH[k] || {}); }
+function makeAnimeDriver(look, sit){
   var A = ANI[look.chara]; if (!A) return null;
   var hold = new THREE.Group(), c = new THREE.Group(); hold.add(c);
   A.root.children.forEach(function(m){ var n = m.clone(); n.frustumCulled = false; n.castShadow = false;
+    if (sit){ var ck = 'sit'; m.userData.sg = 0; n.geometry = (A[ck] = A[ck] || new Map()).get(m) || sitGeo(m.geometry, A.def.yaw, sitDef(look.chara)); A[ck].set(m, n.geometry); }
     var tt = TINT[look.chara], done = 0; if (tt) [['cc', look.ccOn], ['hc', look.hcOn]].forEach(function(w){ if (w[1] && !done && tt[w[0]]) tt[w[0]].forEach(function(t){ if (!done && t.m.test(m.userData.mat)){
       if (w[0] === 'cc' && look.hcOn && tt.hc && tt.hc.some(function(q){ return q.m.test(m.userData.mat); })) n.material = tint2(m.material, tt.hc[0], look.hc, t, look.cc); else n.material = tintMat(m.material, t, look[w[0]]); done = 1; } }); });
     c.add(n); });
@@ -1476,8 +1553,8 @@ function animeTick(){
   d.rotation.y = Math.sin(now * w * .5) * (.004 + .02 * dn);
   d.position.y = u.y0 + Math.abs(Math.sin(now * w)) * (.002 + .004 * dn);
 }
-function makeDriverModel(look){
-  if (look && look.chara && ANI[look.chara]) return makeAnimeDriver(look);
+function makeDriverModel(look, sit){
+  if (look && look.chara && ANI[look.chara]) return makeAnimeDriver(look, sit);
   if (look && look.chara) needChara(look.chara);
   if (!DRV) return null; look = Object.assign({}, LOOK_DEF, look || {});
   var realM = look.sx === 'm' && DRV.bodyM; var c = SkeletonUtils.clone(realM ? DRV.bodyM : DRV.body); var hold = new THREE.Group(); hold.add(c); hold.updateMatrixWorld(true);
@@ -1504,7 +1581,10 @@ function makeDriverModel(look){
 var SEAT = { ferrari: new THREE.Vector3(-.33, -.31, .16), concept: new THREE.Vector3(0, -.26, -.05) };
 function seatDriver(car, look){
   var old = car.getObjectByName('driver'); if (old) car.remove(old);
-  var d = makeDriverModel(look); if (!d) return null; d.name = 'driver';
+  var rd = RIDE[car.userData.model], d = makeDriverModel(look, !!rd); if (!d) return null; d.name = 'driver';
+  if (rd){   // فوق مقعد الدباب: ورك الشخصية على المقعد
+    var hy = .86, ks = 1.22; if (d.userData.anime){ var df = ANIDEF[look.chara]; hy = .42 + (df.y || 0) + (sitDef(look.chara).h - .045) * 1.6 * (df.s || 1); ks *= sitDef(look.chara).k || 1; }
+    d.scale.setScalar(ks); d.position.set(rd.seat[0], rd.seat[1] - hy * ks, rd.seat[2]); car.add(d); return d; }
   d.position.copy(SEAT[car.userData.model] || SEAT.ferrari); car.add(d); return d;
 }
 
@@ -1521,7 +1601,7 @@ var _ray = new THREE.Raycaster(), _down = new THREE.Vector3(0, -1, 0);
 function surfY(root, x, z, def){ _ray.set(new THREE.Vector3(x, 6, z), _down); var h = _ray.intersectObject(root, true).filter(function(i){ return i.object.visible && i.object.material !== MAT.glass; });
   if (!h.length) return def; var w = h[0].point.clone(); return root.parent ? root.parent.worldToLocal(w).y : w.y; }
 function buildParts(pk){
-  var old = player.getObjectByName('parts'); if (old) player.remove(old);
+  var old = player.getObjectByName('parts'); if (old) player.remove(old); if (RIDE[player.userData.model]) return;
   var g = new THREE.Group(); g.name = 'parts'; var root = player.userData.root; if (!root) return;
   var ry = player.rotation.y, py = player.position.y; player.rotation.y = 0; player.updateMatrixWorld(true);
   var bx = new THREE.Box3().setFromObject(root); bx.min.sub(player.position); bx.max.sub(player.position);
@@ -1871,7 +1951,7 @@ function NIT(){ return NITRO * (.85 + .15 * CARCFG.nitro); }
 var CARCFG = { model: 'ferrari', color: '#8e4bd6', finish: null, nitro: 1, drift: 1, flame: 'blue' };
 var cockpit = null, VIEW = 'chase';
 function equipPlayer(cfg){
-  cfg = Object.assign({}, CARCFG, cfg || {}); var same = cfg.model === CARCFG.model && cfg.finish === CARCFG.finish;
+  LASTCFG = cfg = Object.assign({}, CARCFG, cfg || {}); if (RIDE[cfg.model]) cfg.color = (RPAL[cfg.finish] || RPAL.pink).glow; var same = cfg.model === CARCFG.model && cfg.finish === CARCFG.finish;
   var pk = cfg.perks || {}, on = !cfg.cls;   // في سباق الفصل: الترقيات شكلية فقط (العدل بين الطالبات)
   PERK = { spd: on ? 1 + .03 * (pk.math || 0) : 1, arm: on ? 1 + .08 * (pk.english || 0) : 1 };
   cfg = Object.assign({}, cfg, { nitro: (cfg.nitro || 1) * (on ? 1 + .05 * (pk.science || 0) : 1), drift: (cfg.drift || 1) * (on ? 1 + .06 * (pk.arabic || 0) : 1) });
@@ -1881,10 +1961,10 @@ function equipPlayer(cfg){
     if (player.userData.root) player.remove(player.userData.root);
     if (player.userData.ao) player.remove(player.userData.ao);
     player.add(nc.userData.root); player.add(nc.userData.ao);
-    player.userData.root = nc.userData.root; player.userData.ao = nc.userData.ao; player.userData.wheels = nc.userData.wheels; player.userData.model = cfg.model;
+    player.userData.root = nc.userData.root; player.userData.ao = nc.userData.ao; player.userData.wheels = nc.userData.wheels; player.userData.model = nc.userData.model;
     player.userData.steer = nc.userData.steer;
-    cockpit = null;
-    if (cfg.model !== 'concept'){   // منظور السائق في كل السيارات: مقصورة نظيفة واقعية (Car Concept) بلون السيارة؛ هيكل الفيراري يُخفى من الداخل
+    if (cockpit) player.remove(cockpit); cockpit = null;
+    if (cfg.model !== 'concept' && !RIDE[player.userData.model]){   // منظور السائق في كل السيارات: مقصورة نظيفة واقعية (Car Concept) بلون السيارة؛ هيكل الفيراري يُخفى من الداخل
       var cc = makeCar(cfg.color, false, false, 'concept', cfg.finish);
       cockpit = cc.userData.root; cockpit.userData.isCockpit = true; player.add(cockpit); cockpit.visible = false;
       player.userData.steer = cc.userData.steer; player.userData.cockpitCar = cc;
@@ -1904,11 +1984,13 @@ function equipPlayer(cfg){
   var fc = cfg.flame === 'electric' ? [1.2, 2.2, 3.2] : cfg.flame === 'gold' ? [3, 2.2, 1] : [2.4, 2.4, 2.6];
   flameMat.color.setRGB(fc[0], fc[1], fc[2]);
   flames.forEach(function(f, i){ f.position.set(cfg.model === 'concept' ? [-.55, 0, .55][i] : [-.2, 0, .2][i], cfg.model === 'concept' ? .45 : .5, CAR_LEN / 2 - .02); f.children.forEach(function(m){ m.visible = cfg.model !== 'concept' || i !== 1; }); });
+  var rd = RIDE[player.userData.model]; if (rd) flames.forEach(function(f, i){ f.position.set([-.2, 0, .2][i], rd.fy, rd.rear); });
+  brakeGlow.forEach(function(b){ b.position.y = rd ? rd.tail[1] : .72; b.position.z = rd ? rd.rear + .1 : CAR_LEN / 2 + .08; });
   setView(VIEW);
 }
 function setDriver(col){ equipPlayer({ color: col || '#8e4bd6' }); }
 /* المنظور: خلف السيارة، أو من مقعد السائق (المقود واليدان والطبلون) */
-var EYE = { ferrari: new THREE.Vector3(0, 1.0, .3), concept: new THREE.Vector3(0, 1.0, .3) }, FWD = { ferrari: 1, concept: 1 };   // المنظور دائمًا من مقصورة الكونسبت (إحداثياته: يتجه نحو +z)   // إحداثيات النموذج نفسه (الكونسبت يتجه نحو +z)
+var EYE = { ferrari: new THREE.Vector3(0, 1.0, .3), concept: new THREE.Vector3(0, 1.0, .3), quad: new THREE.Vector3().fromArray(RIDE.quad.eye), vespa: new THREE.Vector3().fromArray(RIDE.vespa.eye) }, FWD = { ferrari: 1, concept: 1 };   // المنظور دائمًا من مقصورة الكونسبت (إحداثياته: يتجه نحو +z)   // إحداثيات النموذج نفسه (الكونسبت يتجه نحو +z)
 function setView(v){
   VIEW = v === 'cockpit' ? 'cockpit' : 'chase';
   var inside = VIEW === 'cockpit';
@@ -1935,7 +2017,7 @@ function placeRival(c, i){ var u = c.userData, row = Math.floor(i / 3);
   u.zo = (i < 3 ? [-7, -6.5, 5][i] : (row % 2 ? 1 : -1) * (8 + 9 * Math.ceil(row / 2)) + (i % 3) * 2); u.z = u.zo; u.yaw = 0; }
 function raceStart(bots, gapsFn){
   rivals.forEach(function(c){ scene.remove(c); });
-  rivals = (bots || []).map(function(b, i){ var c = makeCar(b.color, i < 3 ? 'mid' : true, false); c.add(underglow(b.color)); if (b.name) c.add(nameTag(b.name, b.color)); if (i < 6 && b.look) seatDriver(c, b.look); placeRival(c, i); c.position.set(c.userData.x, 0, c.userData.z); scene.add(c); return c; });
+  rivals = (bots || []).map(function(b, i){ var vh = String(b.look && b.look.veh || '').split(':'), rv = RIDE[vh[0]] ? vh : null, c = makeCar(b.color, i < 3 ? 'mid' : true, false, rv && rv[0], rv && rv[1]); if (rv){ c.userData.want = rv; c.userData.look = i < 6 && b.look; } c.add(underglow(b.color)); if (b.name){ var tg = nameTag(b.name, b.color); if (rv) tg.position.y = 3.05; c.add(tg); } if (i < 6 && b.look) seatDriver(c, b.look); placeRival(c, i); c.position.set(c.userData.x, 0, c.userData.z); scene.add(c); return c; });
   st.gaps = gapsFn; st.mode = 'grid'; st.v = 0; st.vTarget = 0; st.dist = 0; st.x = -XMAX; st.vx = 0; st.yaw = 0; st.steer = 0;
   st.boost = 0; st.detour = 0; st.gateAt = null; st.finAt = null; st.tunAt = null; tunnel.visible = false; gate.visible = false; finish.visible = false;
   startLine.visible = true; st.startAt = 10; st.burn = 1;
@@ -2092,7 +2174,7 @@ function frame(){
   var braking = st.mode !== 'show' && (dvv < -3 || st.hold || st.gateWait) ? 1 : 0;
   brakeL += (braking - brakeL) * Math.min(1, dt * 10);
   MAT.tail.emissiveIntensity = 2.4 + brakeL * 6;
-  brakeGlow.forEach(function(b){ b.visible = VIEW !== 'cockpit' && st.mode !== 'show' && brakeL > .03; b.material.opacity = brakeL; b.scale.setScalar(.55 + brakeL * .9); b.position.x = b.userData.sd * (player.userData.model === 'concept' ? .78 : .62); });
+  brakeGlow.forEach(function(b){ b.visible = VIEW !== 'cockpit' && st.mode !== 'show' && brakeL > .03; b.material.opacity = brakeL; b.scale.setScalar(.55 + brakeL * .9); b.position.x = b.userData.sd * (RIDE[player.userData.model] ? RIDE[player.userData.model].tail[0] : player.userData.model === 'concept' ? .78 : .62); });
   var gNow = gearOf(st.v * 3.6).g; if (st.mode === 'race' && gNow > lastGear){ popT = .16; } lastGear = gNow; popT = Math.max(0, popT - dt);
   flames.forEach(function(f){ f.visible = st.boost > 0 || popT > 0; if (f.visible && !(st.boost > 0)){ f.scale.set(.6, 1, .45 + Math.random() * .3); return; } if (f.visible){ var s = .75 + Math.random() * .55, big = st.surge < .6 ? 1.6 : 1; f.scale.set(big * (.9 + Math.random() * .3), 1, s * big * (1 + Math.min(1, st.boost) * .6)); f.rotation.z = (Math.random() - .5) * .3; } });
   nitroLight.intensity = st.boost > 0 ? (st.surge < .6 ? 16 : 7) + Math.random() * 5 : 0;
@@ -2253,10 +2335,11 @@ function thumbs(items, w, h){
   var pr = renderer.getPixelRatio(), vp = new THREE.Vector4(); renderer.getViewport(vp);
   var out = mkCanvas(w, h), ox = out.getContext('2d'), urls = [];
   items.forEach(function(it){
-    var car = makeCar(it.color || '#8e4bd6', false, false, it.model === 'concept' ? 'concept' : 'ferrari', it.finish || null);
+    var car = makeCar(it.color || '#8e4bd6', false, false, it.model || 'ferrari', it.finish || null), rd = RIDE[it.model];
+    if (rd && !RSRC[it.model]){ urls.push(null); return; }
     thumbScene.add(car);
-    var cz = it.model === 'concept' ? 1.12 : 1;
-    thumbCam.position.set(3.7 * cz, 1.3 * cz, -5.1 * cz); thumbCam.lookAt(0, .42, -.15);
+    var cz = rd ? (it.model === 'quad' ? .9 : .78) : it.model === 'concept' ? 1.12 : 1;
+    thumbCam.position.set(3.7 * cz, 1.3 * cz, -5.1 * cz); thumbCam.lookAt(0, rd ? (it.model === 'vespa' ? .95 : .7) : .42, -.15);
     renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
     renderer.render(thumbScene, thumbCam);
     var dc = renderer.domElement;
@@ -2309,7 +2392,11 @@ function showTick(){
   renderer.render(thumbScene, cam); S.cx.drawImage(dc, 0, dc.height - chh, cw, chh, 0, 0, cw, chh);
   renderer.setScissorTest(false); renderer.setViewport(vp); thumbScene.remove(S.piv);
 }
-window.__w3d = { pace: pace, _tier: function(){ return tier; }, fire: fire, gunPic: gunPic, showcase: showcase, setSchool: setSchool, needChara: needChara, _seat: function(k){ return seatDriver(player, { chara: k }); }, _ani: ANIDEF, asset: function(n){ return AS[n] || ''; }, thumbs: thumbs, portrait: portrait, _mats: function(){ var d = player.getObjectByName('driver'), o = []; d.traverse(function(x){ if (x.isMesh) o.push([x.name, x.material.name, !!x.material.onBeforeCompile && x.material.customProgramCacheKey ? x.material.customProgramCacheKey() : 'none', x.material.map ? 1 : 0]); }); return o; }, _drv: function(){ var d = player.getObjectByName('driver'); if (!d) return { DRV: !!DRV }; d.updateMatrixWorld(true); var b = new THREE.Box3().setFromObject(d); return { DRV: !!DRV, vis: d.visible, min: b.min.toArray(), max: b.max.toArray(), car: new THREE.Box3().setFromObject(player.userData.root).max.toArray() }; }, gear: function(){ return gearOf(kmh()).g; }, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
+/* للفحص فقط: لقطة شخصية على دباب من زاوية */
+function rideShot(k, model, f, a, w, R){ w = w || 260; R = R || 7.4; thumbs([], 1, 1); var c = makeRide(false, model, f), cam = new THREE.PerspectiveCamera(26, 1, .1, 50), vp = new THREE.Vector4(), pr = renderer.getPixelRatio(), dc = renderer.domElement; if (k != null) seatDriver(c, typeof k === 'string' ? { chara: k, sx: ANIDEF[k] ? 'f' : k || 'm' } : k); thumbScene.add(c);
+  cam.position.set(Math.sin(a) * R, 1.9, -Math.cos(a) * R); cam.lookAt(0, 1.2, 0); renderer.getViewport(vp); renderer.setScissorTest(true); renderer.setViewport(0, 0, w, w); renderer.setScissor(0, 0, w, w); renderer.render(thumbScene, cam);
+  var o = mkCanvas(w, w); o.getContext('2d').drawImage(dc, 0, dc.height - w * pr, w * pr, w * pr, 0, 0, w, w); renderer.setScissorTest(false); renderer.setViewport(vp); thumbScene.remove(c); return o.toDataURL('image/jpeg', .85); }
+window.__w3d = { _ride: rideShot,  pace: pace, _tier: function(){ return tier; }, fire: fire, gunPic: gunPic, showcase: showcase, setSchool: setSchool, needChara: needChara, needRide: needRide, _sith: SITH, _player: player, _seat: function(k){ return seatDriver(player, { chara: k }); }, _ani: ANIDEF, asset: function(n){ return AS[n] || ''; }, thumbs: thumbs, portrait: portrait, _mats: function(){ var d = player.getObjectByName('driver'), o = []; d.traverse(function(x){ if (x.isMesh) o.push([x.name, x.material.name, !!x.material.onBeforeCompile && x.material.customProgramCacheKey ? x.material.customProgramCacheKey() : 'none', x.material.map ? 1 : 0]); }); return o; }, _drv: function(){ var d = player.getObjectByName('driver'); if (!d) return { DRV: !!DRV }; d.updateMatrixWorld(true); var b = new THREE.Box3().setFromObject(d); return { DRV: !!DRV, vis: d.visible, min: b.min.toArray(), max: b.max.toArray(), car: new THREE.Box3().setFromObject(player.userData.root).max.toArray() }; }, gear: function(){ return gearOf(kmh()).g; }, setDriver: setDriver, showroom: showroom, raceStart: raceStart, go: go, driveToGate: driveToGate, nitro: nitro, wobble: wobble,
   detour: detour, finishLine: finishLine, boost: boost, hold: hold, equip: equipPlayer, view: setView, lane: lane, steer: steer, drift: drift, drifting: drifting, kmh: kmh,
   _st: st, _sky: sky, _fin: finish, _tower: function(){ return TOWER; },
   stats: function(){ var i = renderer.info; return { calls: i.render.calls, tris: i.render.triangles, tier: tier, pr: renderer.getPixelRatio(), carLen: CAR_LEN, carW: CAR_W }; } };
@@ -2695,6 +2782,16 @@ var GARAGE = [
   { id: 'gold', need: { k: 'best', v: 250, t: 'وصّلي سرعتكِ إلى ٢٥٠ كم/س بالنيترو' }, name: 'الرياضية الذهبية', price: 350, model: 'ferrari', finish: 'gold', nitro: 1.25, drift: 1.2, flame: 'gold', coin: 1.5, hots: 1.5, ab: ['عملات ×١٫٥', 'لهب ذهبي', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ffe38a,#b07a12)' },
   { id: 'concept', need: { k: 'c', v: 40, t: '٤٠ إجابة صحيحة' }, name: 'سيارة المستقبل الكهربائية', price: 600, model: 'concept', finish: 'pearl', nitro: 1.6, drift: 1.3, flame: 'electric', coin: 1.5, hots: 2, ab: ['نيترو كهربائي خارق ٦٠٪', 'نقاط التفكير ×٢', 'عملات ×١٫٥'], sw: 'linear-gradient(135deg,#7fd6ff,#3a1d6e)' }
 ];
+/* الدبابات: أول المعرض، الأول والثاني مجانًا للجميع */
+GARAGE = (GN.sex() === 'm' ? [
+  { id: 'quadblue', name: 'الدباب الأزرق', price: 0, model: 'quad', finish: 'blue', nitro: 1.1, drift: 1.2, flame: 'blue', coin: 1, hots: 1, ab: ['أربع كفرات', 'تفحيط أطول'], sw: 'linear-gradient(135deg,#5fc4ff,#1f7bff)' },
+  { id: 'quadfire', name: 'الدباب الأسود الناري', price: 120, model: 'quad', finish: 'fire', nitro: 1.25, drift: 1.3, flame: 'gold', coin: 1, hots: 1.25, ab: ['نيترو أقوى ٢٥٪', 'لهب ذهبي'], sw: 'linear-gradient(135deg,#ff4a3a,#1c1d24)' }
+] : [
+  { id: 'quadpink', name: 'الدباب الوردي', price: 0, model: 'quad', finish: 'pink', nitro: 1.1, drift: 1.2, flame: 'blue', coin: 1, hots: 1, ab: ['أربع كفرات', 'تفحيط أطول'], sw: 'linear-gradient(135deg,#ffc2de,#ff4f9e)' },
+  { id: 'vespapink', name: 'الفيسبا الوردية', price: 0, model: 'vespa', finish: 'pink', nitro: 1.15, drift: 1.1, flame: 'blue', coin: 1, hots: 1, ab: ['خفيفة وسريعة'], sw: 'linear-gradient(135deg,#fff4fa,#ff4f9e)' },
+  { id: 'quadhearts', name: 'دباب القلوب', price: 120, model: 'quad', finish: 'hearts', nitro: 1.25, drift: 1.3, flame: 'gold', coin: 1.25, hots: 1.25, ab: ['نيترو أقوى ٢٥٪', 'عملات ×١٫٢٥'], sw: 'linear-gradient(135deg,#ffd6ea,#ff2f7f)' },
+  { id: 'vespalilac', name: 'فيسبا الليلك', price: 200, model: 'vespa', finish: 'lilac', nitro: 1.3, drift: 1.2, flame: 'electric', coin: 1.25, hots: 1.5, ab: ['نيترو كهربائي ٣٠٪', 'نقاط التفكير ×١٫٥'], sw: 'linear-gradient(135deg,#ff9ccb,#b98cff)' }
+]).concat(GARAGE);
 function coins(){ return +store.get('sibaq.saleh.coins', 0) || 0; }
 /* تقدّم المواد (مشترك بين كل ألعاب صالح: رياضيات، علوم، لغتي، إنجليزي). كل مادة تبني جزءًا من السيارة */
 var CHILD = 'saleh', SUBJ = 'science', PK = 'itqan.' + CHILD + '.v1', LV = [10, 25, 50, 100, 200];
@@ -2711,8 +2808,8 @@ function totals(){ var p = prog(), c = 0, h = 0; SUBJS.forEach(function(s){ c +=
 function needOk(g){ if (!g.need) return true; var T = totals(); return T[g.need.k] >= g.need.v; }
 function needTxt(g){ var T = totals(), n = g.need; return '🔒 تُفتح: ' + n.t + ' (' + AR(Math.min(T[n.k], n.v)) + '/' + AR(n.v) + ')'; }
 function addCoins(n){ var c = coins() + Math.round(n); store.set('sibaq.saleh.coins', c); paintCoins(); return c; }
-function owned(){ var o = store.get('sibaq.saleh.owned', ['classic']) || ['classic']; if (o.indexOf('classic') < 0) o.push('classic'); return o; }
-function curCar(){ var id = store.get('sibaq.saleh.car', 'classic'); return GARAGE.filter(function(g){ return g.id === id && owned().indexOf(id) >= 0; })[0] || GARAGE[0]; }
+function owned(){ var o = store.get('sibaq.saleh.owned', ['classic']) || ['classic']; GARAGE.forEach(function(g){ if (!g.price && o.indexOf(g.id) < 0) o.push(g.id); }); return o; }
+function curCar(){ var id = store.get('sibaq.saleh.car', 'classic'); return GARAGE.filter(function(g){ return g.id === id && owned().indexOf(id) >= 0; })[0] || GARAGE.filter(function(g){ return g.id === 'classic'; })[0]; }
 function paintCoins(){ ['#coinsH', '#coinsG'].forEach(function(id){ var el = $(id); if (el) el.textContent = AR(coins()); }); }
 var CHARAS = GN.sex() === 'm'
   ? [{ k: '', n: 'السائق' }, { k: 'neon', n: 'نيون' }, { k: 'explorer', n: 'المستكشف' }, { k: 'racer', n: 'المتسابق' }, { k: 'ninja', n: 'نينجا' }, { k: 'astro', n: 'رائد الفضاء' }, { k: 'astro2', n: 'كوكب' }, { k: 'knight', n: 'الفارس' }, { k: 'levi', n: 'سالم' }, { k: 'scifi', n: 'سايبر' }, { k: 'wizard', n: 'الغامض' }, { k: 'samurai', n: 'ساموراي' }, { k: 'steam', n: 'صامولة' }, { k: 'junk', n: 'خردة' }, { k: 'shadow', n: 'الظل' }, { k: 'pilot', n: 'الطيار' }, { k: 'gamer', n: 'جيمر' }]
@@ -2724,7 +2821,7 @@ var HAIRC = [{ n: 'أسود', c: '#141010' }, { n: 'بني', c: '#4a2a18' }, { n
 var SEXM = window.GN && GN.sex() === 'm';
 var SUITC = [{ n: SEXM ? 'أزرق' : 'بنفسجي', c: SEXM ? '#2f6bff' : '#7b3fd0' }, { n: 'وردي', c: '#e0457b' }, { n: 'فيروزي', c: '#1fae9f' }, { n: 'أصفر', c: '#f0b429' }, { n: 'أبيض', c: '#eeeef2' }, { n: 'كحلي', c: '#1f2a5c' }, { n: 'أحمر', c: '#c8202e' }];
 var HAIRS = SEXM ? [{ n: 'شعر قصير' }, { n: 'خوذة سباق' }] : [{ n: 'شعر طويل' }, { n: 'كعكتان' }];
-function cleanLook(l){ l = l && typeof l === 'object' ? l : {}; var hx = /^#[0-9a-f]{6}$/i; return { sx: l.sx === 'm' ? 'm' : 'f', chara: /^[a-z0-9]{3,9}$/.test(l.chara) ? l.chara : '', gun: l.sx === 'm' && l.gun >= 1 && l.gun <= 4 ? l.gun | 0 : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: hx.test(l.cc) ? l.cc : '#e0457b', hair: l.hair === 1 ? 1 : 0, hc: hx.test(l.hc) ? l.hc : '#3a2418', suit: hx.test(l.suit) ? l.suit : '#7b3fd0', acc: '#ffffff' }; }
+function cleanLook(l){ l = l && typeof l === 'object' ? l : {}; var hx = /^#[0-9a-f]{6}$/i; return { sx: l.sx === 'm' ? 'm' : 'f', chara: /^[a-z0-9]{3,9}$/.test(l.chara) ? l.chara : '', gun: l.sx === 'm' && l.gun >= 1 && l.gun <= 4 ? l.gun | 0 : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: hx.test(l.cc) ? l.cc : '#e0457b', hair: l.hair === 1 ? 1 : 0, hc: hx.test(l.hc) ? l.hc : '#3a2418', suit: hx.test(l.suit) ? l.suit : '#7b3fd0', acc: '#ffffff', veh: /^(quad|vespa):[a-z]{3,8}$/.test(l.veh) ? l.veh : '' }; }
 function renderLook(){
   var l = myLook(), ch = !!l.chara, tint = ch && !SEXM && l.chara !== 'lulu';
   $('#lkChara').innerHTML = CHARAS.map(function(h){ return '<button class="chc" type="button" data-ch="' + h.k + '" aria-pressed="' + (l.chara === h.k) + '"><img alt="" src="' + pic('ch_' + (h.k || (SEXM ? 'm' : 'f')) + '.jpg') + '"><span>' + h.n + '</span></button>'; }).join('');
@@ -2745,9 +2842,10 @@ function renderLook(){
     if (b.dataset.h != null) cur.hair = +b.dataset.h; if (b.dataset.hc){ cur.hc = b.dataset.hc; cur.hcOn = true; } if (b.dataset.suit) cur.suit = b.dataset.suit;
     store.set('sibaq.saleh.look', cur); SFX.tap(); renderLook(); equip(); lookPic(); }); });
 }
+addEventListener('w3d-ride', function(){ garagePhotos(); if (!$('#s-garage').hidden) renderGarage(); });
 addEventListener('w3d-chara', function(e){ if (myLook().chara === e.detail) lookPic(); });
 function lookPic(){ if (!E.portrait) return; try { if (E.showcase && E.showcase($('#lkShow'), myLook())){ $('#lkShow').hidden = false; $('#lkPic').hidden = true; return; } } catch (e){} try { var u = E.portrait(myLook(), 300, 190); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
-function myLook(){ var l = store.get('sibaq.saleh.look', null) || (GN.sex() === 'm' ? {} : { chara: 'yara', hcOn: true, hc: '#e2b85c' }); return { sx: GN.sex() === 'm' ? 'm' : 'f', chara: CHARAS.some(function(c){ return c.k === l.chara; }) ? l.chara : (GN.sex() === 'm' ? 'neon' : 'yara'), gun: GN.sex() === 'm' ? (l.gun != null ? l.gun : 1) : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: l.cc || '#e0457b', hair: l.hair != null ? l.hair : (GN.sex() === 'm' ? 1 : 0), hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff' }; }
+function myLook(){ var l = store.get('sibaq.saleh.look', null) || (GN.sex() === 'm' ? {} : { chara: 'yara', hcOn: true, hc: '#e2b85c' }); return { sx: GN.sex() === 'm' ? 'm' : 'f', chara: CHARAS.some(function(c){ return c.k === l.chara; }) ? l.chara : (GN.sex() === 'm' ? 'neon' : 'yara'), gun: GN.sex() === 'm' ? (l.gun != null ? l.gun : 1) : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: l.cc || '#e0457b', hair: l.hair != null ? l.hair : (GN.sex() === 'm' ? 1 : 0), hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff', veh: /^(quad|vespa)$/.test(curCar().model) ? curCar().model + ':' + curCar().finish : '' }; }
 function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook(), perks: perks(), cls: !!(R && R.cls) }; }
 function equip(color){ if (E.equip) E.equip(carCfg(color)); else E.setDriver(color || curDriver().car); }
 function renderGarage(){
@@ -2776,7 +2874,7 @@ function renderGarage(){
   // معاينة السيارة المختارة في المعرض خلف الشاشة
   equip();
 }
-$('#toGarage').addEventListener('click', function(){ SFX.tap(); garagePhotos(); renderGarage(); show('s-garage'); });
+$('#toGarage').addEventListener('click', function(){ SFX.tap(); garagePhotos(); renderGarage(); show('s-garage'); if (E.needRide) ['quad', 'vespa'].forEach(E.needRide); });
 
 /* ===== المنظور: خلف السيارة / من مقعد السائق ===== */
 var VIEWNOW = store.get('sibaq.saleh.view', 'chase');
