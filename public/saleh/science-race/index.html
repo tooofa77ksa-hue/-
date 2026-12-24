@@ -27,7 +27,7 @@
     'العبي': 'العب', 'جاوبي': 'جاوب', 'أكملي': 'أكمل', 'اربطي': 'اربط', 'ركّزي': 'ركّز', 'خذي': 'خذ', 'شاهدي': 'شاهد',
     'اسمعي': 'اسمع', 'اضغطي': 'اضغط', 'استمري': 'استمر', 'حاولي': 'حاول', 'اجمعي': 'اجمع', 'تعلّمي': 'تعلّم', 'ابقي': 'ابقَ',
     'أعيدي': 'أعد', 'اقرأي': 'اقرأ', 'اختاري،': 'اختر،', 'اقتربي': 'اقترب', 'اسحبي': 'اسحب', 'انقري': 'انقر', 'المسي': 'المس',
-    'فاحمدي': 'فاحمد', 'تتسابقين': 'تتسابق', 'تنطلقين': 'تنطلق', 'وتفوزين': 'وتفوز', 'تفوزين': 'تفوز', 'تتسابقي': 'تتسابق', 'تحصلين': 'تحصل', 'تجمعين': 'تجمع', 'تختارين': 'تختار', 'تصلين': 'تصل', 'تربحين': 'تربح', 'تساعدي': 'تساعد', 'تفهمينه': 'تفهمه', 'تستطيعين': 'تستطيع', 'تفهمين': 'تفهم', 'تقدرين': 'تقدر', 'تخسرين': 'تخسر'
+    'فاحمدي': 'فاحمد', 'تتسابقين': 'تتسابق', 'تنطلقين': 'تنطلق', 'وتفوزين': 'وتفوز', 'تفوزين': 'تفوز', 'تبدئين': 'تبدأ', 'تنتهين': 'تنتهي', 'تتسابقي': 'تتسابق', 'تحصلين': 'تحصل', 'تجمعين': 'تجمع', 'تختارين': 'تختار', 'تصلين': 'تصل', 'تربحين': 'تربح', 'تساعدي': 'تساعد', 'تفهمينه': 'تفهمه', 'تستطيعين': 'تستطيع', 'تفهمين': 'تفهم', 'تقدرين': 'تقدر', 'تخسرين': 'تخسر'
   };
   var NOUN = {  // أسماء وضمائر
     'زميلاتكِ': 'زملائك', 'الزميلات': 'الزملاء', 'زميلات': 'زملاء', 'الطالبات': 'الطلاب', 'طالبة': 'طالب', 'طالبات': 'طلاب',
@@ -568,6 +568,8 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
 @media (max-width:385px) and (orientation:portrait){.hud{gap:4px!important}.hud .iconbtn{width:36px!important;height:38px!important;border-radius:11px}.hud .iconbtn svg{width:17px;height:17px}.hud .pill{padding-left:7px!important;padding-right:7px!important;min-width:0!important}.hud .track{min-width:34px!important}}
 @media (max-width:350px) and (orientation:portrait){.hud .iconbtn{width:32px!important}.speedo{transform:scale(.72)!important;transform-origin:100% 100%}.lanes .drift{padding:0 10px!important;min-width:0!important}}
 @media (max-height:352px) and (orientation:landscape){.lanes .nitrob{transform:scale(.85);transform-origin:100% 100%;margin-bottom:-12px}.pill.score{padding-top:0!important;padding-bottom:0!important}}
+.route{display:inline-flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;margin-top:8px;padding:6px 14px;border-radius:99px;background:rgba(32,12,48,.72);border:1.5px solid #ffd27a;color:#fff;font-weight:700;font-size:14.5px}.route i{font-style:normal;color:#ffd27a}
+#routeCap{position:absolute;left:50%;top:118px;font-size:13px;gap:2px 6px;padding:5px 11px;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .4s;z-index:2}#routeCap.on{opacity:1}
 </style>
 </head>
 <body>
@@ -613,6 +615,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
       <span class="kick">علوم السادس · المركزي</span>
       <h1>سباق مركزي العلوم</h1>
       <p>أسئلة اختبارات المركزي من فصولكِ الستة (كل أسئلة المدن + ما لم يأتِ في المركزي)، على طريق المدينة وقت الغروب</p>
+      <div class="route"><span>🏫 البداية: المدرسة</span><i>←</i><span>🏁 النهاية: إدارة تعليم جدة</span></div>
     </header>
     <div class="stage" aria-hidden="true"></div>
     <h2 class="sexq" data-nog>مين يلعب؟</h2><div class="sexbar" id="sexBar" data-nog><button type="button" id="sexPickF" class="sxb"><img alt="" id="sxF"><span>أنا بنت</span></button><button type="button" id="sexPickM" class="sxb"><img alt="" id="sxM"><span>أنا ولد</span></button></div>
@@ -635,6 +638,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
     <button class="go" id="toChapters" disabled>التالي: اختيار الفصل</button>
     <button class="ghost classbtn" id="toClass">سباق الأصدقاء: العبي مع أصدقائكِ</button>
     <details class="fold"><summary>📖 كيف ألعب؟</summary><ul>
+      <li>🏫 <b>الطريق:</b> تبدئين من المدرسة، وتنتهين عند <b>إدارة تعليم جدة</b> 🏁.</li>
       <li>🚦 <b>كل بوابة سؤال.</b> الصح يعطيكِ نيترو وطريقًا أقصر بـ ٤٥٠&nbsp;م.</li>
       <li>💡 <b>أخطأتِ مرة؟</b> يظهر لكِ تلميح. المرة الثانية تحويلة أطول بـ ٤٥٠&nbsp;م.</li>
       <li>⚡ <b>نيترو التحدي:</b> مرة بعد كل بوابة. حدّدي الملاحظة، ثم المطلوب، ثم المفهوم العلمي، ثم الجواب، ولكِ دقيقتان.</li>
@@ -669,6 +673,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
 <!-- ٤) السباق -->
 <section id="s-race" class="screen" hidden>
   <div class="view" id="view">
+    <div class="route" id="routeCap" aria-live="polite"></div>
     <div class="vign" id="vign"></div>
     <div class="hud">
       <button class="iconbtn" id="quit" aria-label="خروج من السباق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -2712,6 +2717,8 @@ function startRound(opt){
     return vis.map(function(b){ return b.shown - myWay(); });
   });
   engineOn(true);
+  var rc = $('#routeCap'), sn = SCHOOLS.filter(function(x){ return x.id === mySchool(); })[0];
+  rc.innerHTML = '<span>🏫 ' + esc(sn ? sn.n : 'المدرسة') + '</span><i>←</i><span>🏁 إدارة تعليم جدة</span>'; rc.classList.add('on'); setTimeout(function(){ rc.classList.remove('on'); }, 5200);
   countdown(R.id, function(){ E.go(); toGate(); });
   startUi();
 }
@@ -3193,7 +3200,7 @@ function finish(){
   var medalCol = ['#f4c04e','#cfd3dc','#d99a62','#b9a6c8'][pos - 1];
   var ST = ['', 'صح من أول مرة', 'صح بعد المراجعة', 'تحويلة: راجعي الحل'];
   var STI = ['', IC_OK, IC_OK, IC_TURN];
-  var h = '<div class="res-top">' + (R.cls ? '<div id="clsTop"><div class="cupbig" aria-hidden="true">🏁</div><h2>أحسنتِ، وصلتِ!</h2><p>مركزكِ يظهر هنا بعد لحظة.</p></div>' : placeTop(pos)) + '<p>' + lvNow().ic + ' ' + lvNow().n + ' · ' + (L ? L.tag + ': ' + esc(L.name) : esc(S.ch.title)) + '</p>' +
+  var h = '<div class="res-top">' + (R.cls ? '<div id="clsTop"><div class="cupbig" aria-hidden="true">🏁</div><h2>أحسنتِ، وصلتِ!</h2><p>مركزكِ يظهر هنا بعد لحظة.</p></div>' : placeTop(pos) + '<p>🏁 وصلتِ إلى إدارة تعليم جدة</p>') + '<p>' + lvNow().ic + ' ' + lvNow().n + ' · ' + (L ? L.tag + ': ' + esc(L.name) : esc(S.ch.title)) + '</p>' +
     '<p>نقاطكِ ' + grp(Math.floor(R.score / 10) * 10) + '</p>' +
     '<p class="coins" style="display:inline-block;margin-top:8px">🪙 +' + AR(earned) + ' · رصيدكِ ' + AR(bal) + '</p>' +
     (R.hotsN ? '<p>⚡ تحدّيات التفكير العليا: ' + AR(R.hotsOk || 0) + ' من ' + AR(R.hotsN) + '</p>' : '') + '</div>' +
@@ -3435,7 +3442,7 @@ var CL = (function(){
         hud();
       }
       var mb = $('#myBoard'); if (mb) mb.innerHTML = boardHtml(boardList, d.N || 8, me) + (d.ended ? awardHtml(boardList, me) : '');
-      var ct = $('#clsTop'), my = boardList.filter(function(k){ return k.id === String(me); })[0]; if (ct && my && my.fin && ct._p !== my.p){ ct._p = my.p; ct.innerHTML = placeTop(my.p) + '<p>⏱️ وصلتِ في ' + clock(my.tm) + '</p>'; }
+      var ct = $('#clsTop'), my = boardList.filter(function(k){ return k.id === String(me); })[0]; if (ct && my && my.fin && ct._p !== my.p){ ct._p = my.p; ct.innerHTML = placeTop(my.p) + '<p>🏁 وصلتِ إلى إدارة تعليم جدة</p><p>⏱️ وصلتِ في ' + clock(my.tm) + '</p>'; }
       if (d.ended) ended = true;
       if (d.ended && play){ var ab = $('#again'), ob = $('#other'); if (ab) ab.textContent = 'سباق جديد بنفس اللاعبات'; if (ob) ob.hidden = false; }
     }
