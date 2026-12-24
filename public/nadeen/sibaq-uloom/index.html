@@ -2650,7 +2650,7 @@ function renderQ(){
   var L = lessonOf(q.lesson);
   $('#qmeta').innerHTML = '<span class="gate">البوابة ' + AR(R.i + 1) + ' من ' + AR(R.N) + '</span><span class="tag">' + (L ? L.tag : '') + '</span><span class="tag">ص' + q.page + '</span><span data-nog class="tag src' + (q.un ? ' un' : '') + '">' + (q.un === 2 ? '🖼️ رسمة مهمة من الكتاب' : q.un ? '📖 لم تأتِ في المركزي' : '📍 مركزي ' + esc(q.city || '')) + '</span>';
   $('#qtext').innerHTML = q.q;
-  $('#qvis').innerHTML = q.vis ? q.vis + (q.vis.indexOf('<img') === 0 ? '<span class="zm">🔍 اضغطي على الرسمة لتكبيرها</span>' : '') : '';
+  $('#qvis').innerHTML = q.vis ? q.vis + (q.vis.indexOf('<img') === 0 ? '<span class="zm">🔍 اضغطي على الرسمة لتكبيرها' + (q.page ? ' · <b>📖 الكتاب ص' + q.page + '</b>' : '') + '</span>' : '') : '';
   var LET = ['أ','ب','ج','د','هـ'];
   var o = $('#opts');
   o.className = 'opts' + (q.type === 'tf' ? ' two' : '');
