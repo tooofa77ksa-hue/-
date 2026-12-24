@@ -79,7 +79,7 @@ const RETRY=["لا بأس، كل خطأ نتعلّم منه","قريبة! اقر
 const pick=a=>a[Math.random()*a.length|0];
 let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?660:220;o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(ok?.35:.4));o.start();o.stop(ac.currentTime+.4);if(ok){const o2=ac.createOscillator();o2.connect(g);o2.frequency.value=880;o2.type="triangle";o2.start(ac.currentTime+.12);o2.stop(ac.currentTime+.35)}}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#ffb43b","#7b4fd6","#3fb4c9","#ff7aa2","#1f9d63"];for(let i=0;i<40;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=pick(cols);p.style.animationDelay=Math.random()*.5+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),2400)}
-const FOOT=`<footer>جميع الأسئلة والقواعد من كتاب «لغتي» للصف الثالث الابتدائي ج١ (طبعة ١٤٤٨) مع رقم الصفحة، ومن مهارات الاختبار المركزي. هذه مراجعة ولا تغني عن الكتاب.<br>إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر · للطلبات والتواصل (واتساب): <a href="https://wa.me/966580908077">٠٥٨٠٩٠٨٠٧٧</a><br>بالنيّة نبدأ… وبالإتقان نُسلّم</footer>`;
+const FOOT=`<footer>جميع الأسئلة والقواعد من كتاب «لغتي» للصف الثالث الابتدائي ج١ (طبعة ١٤٤٨) مع رقم الصفحة، ومن مهارات الاختبار المركزي. هذه مراجعة ولا تغني عن الكتاب.<br>إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر · للطلبات والتواصل (واتساب): <a href="https://wa.me/966580908077">٠٥٨٠٩٠٨٠٧٧</a><br>بالنيّة نبدأ… وبالإتقان نُسلّم<br><small style="font-size:11px;opacity:.75">إهداء لروز الشيخ 🌸</small></footer>`;
 const skillOf=k=>DATA.skills.find(s=>s.key===k);
 function qsOf(k){return DATA.questions.filter(q=>q.s===k)}
 function starsOf(k){const v=S.sk[k];if(!v||!v.best)return 0;return v.best>=.9?3:v.best>=.7?2:v.best>=.4?1:0}
@@ -90,7 +90,7 @@ function home(){
   const groups={};DATA.skills.forEach(s=>{(groups[s.group]=groups[s.group]||[]).push(s)});
   const done=S.days[today()]?"✅ أنجزتِ مهمة اليوم":"";
   app.innerHTML=`<header class="top"><h1>🏝️ جزيرة لغتي</h1><span class="pill">⭐ ${ar(totalStars())} / ${ar(DATA.skills.length*3)}</span></header>
-  <div class="hero"><p><b>أهلًا بكِ يا روز الشيخ! 🌸</b></p><p>كل محطة مهارة من كتابك: <b>تعلّمي</b> القاعدة، ثم <b>العبي</b>، ثم <b>اكتبي</b> في دفترك.</p>
+  <div class="hero"><p><b>أهلًا بكِ يا بطلة! 🌸</b></p><p>كل محطة مهارة من كتابك: <b>تعلّمي</b> القاعدة، ثم <b>العبي</b>، ثم <b>اكتبي</b> في دفترك.</p>
   <button class="big" onclick="mission()">🎯 مهمة اليوم (١٠ أسئلة منوّعة)</button><p class="pg center">${done}</p></div>
   ${Object.keys(groups).map(g=>`<h2 class="sec">${esc(g)}</h2><div class="grid">${groups[g].map(s=>{const n=qsOf(s.key).length;return `<button class="st" onclick="station('${s.key}')">${s.hot?'<span class="hot">🔥 مركزي</span>':''}<div class="ic">${s.icon}</div><div class="nm">${esc(s.name)}</div><div class="stars">${"★".repeat(starsOf(s.key))}${"☆".repeat(3-starsOf(s.key))}</div><div class="pg">${ar(n)} سؤال${(()=>{const m=qsOf(s.key).filter(q=>q.src).length;return m?` · ${ar(m)} مركزي`:""})()}</div></button>`}).join("")}</div>`).join("")}
   <button class="big ghost" onclick="parent()">👪 لوحة ولي الأمر</button>${FOOT}`;
