@@ -90,7 +90,7 @@ function home(){
   const groups={};DATA.skills.forEach(s=>{(groups[s.group]=groups[s.group]||[]).push(s)});
   const done=S.days[today()]?"✅ أنجزتِ مهمة اليوم":"";
   app.innerHTML=`<header class="top"><h1>🏝️ جزيرة لغتي</h1><span class="pill">⭐ ${ar(totalStars())} / ${ar(DATA.skills.length*3)}</span></header>
-  <div class="hero"><p><b>أهلًا بكِ يا بطلة! 🌸</b></p><p>كل محطة مهارة من كتابك: <b>تعلّمي</b> القاعدة، ثم <b>العبي</b>، ثم <b>اكتبي</b> في دفترك.</p>
+  <div class="hero"><p><b>أهلًا بكِ يا روز الشيخ! 🌸</b></p><p>كل محطة مهارة من كتابك: <b>تعلّمي</b> القاعدة، ثم <b>العبي</b>، ثم <b>اكتبي</b> في دفترك.</p>
   <button class="big" onclick="mission()">🎯 مهمة اليوم (١٠ أسئلة منوّعة)</button><p class="pg center">${done}</p></div>
   ${Object.keys(groups).map(g=>`<h2 class="sec">${esc(g)}</h2><div class="grid">${groups[g].map(s=>{const n=qsOf(s.key).length;return `<button class="st" onclick="station('${s.key}')">${s.hot?'<span class="hot">🔥 مركزي</span>':''}<div class="ic">${s.icon}</div><div class="nm">${esc(s.name)}</div><div class="stars">${"★".repeat(starsOf(s.key))}${"☆".repeat(3-starsOf(s.key))}</div><div class="pg">${ar(n)} سؤال${(()=>{const m=qsOf(s.key).filter(q=>q.src).length;return m?` · ${ar(m)} مركزي`:""})()}</div></button>`}).join("")}</div>`).join("")}
   <button class="big ghost" onclick="parent()">👪 لوحة ولي الأمر</button>${FOOT}`;
