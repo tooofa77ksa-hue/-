@@ -27,7 +27,7 @@
     'العبي': 'العب', 'جاوبي': 'جاوب', 'أكملي': 'أكمل', 'اربطي': 'اربط', 'ركّزي': 'ركّز', 'خذي': 'خذ', 'شاهدي': 'شاهد',
     'اسمعي': 'اسمع', 'اضغطي': 'اضغط', 'استمري': 'استمر', 'حاولي': 'حاول', 'اجمعي': 'اجمع', 'تعلّمي': 'تعلّم', 'ابقي': 'ابقَ',
     'أعيدي': 'أعد', 'اقرأي': 'اقرأ', 'اختاري،': 'اختر،', 'اقتربي': 'اقترب', 'اسحبي': 'اسحب', 'انقري': 'انقر', 'المسي': 'المس',
-    'فاحمدي': 'فاحمد', 'تتسابقين': 'تتسابق', 'تنطلقين': 'تنطلق', 'وتفوزين': 'وتفوز', 'تفوزين': 'تفوز', 'تبدئين': 'تبدأ', 'تنتهين': 'تنتهي', 'تتسابقي': 'تتسابق', 'تحصلين': 'تحصل', 'تجمعين': 'تجمع', 'تختارين': 'تختار', 'تصلين': 'تصل', 'تربحين': 'تربح', 'تساعدي': 'تساعد', 'تفهمينه': 'تفهمه', 'تستطيعين': 'تستطيع', 'تفهمين': 'تفهم', 'تقدرين': 'تقدر', 'تخسرين': 'تخسر'
+    'فاحمدي': 'فاحمد', 'تتسابقين': 'تتسابق', 'تنطلقين': 'تنطلق', 'وتفوزين': 'وتفوز', 'تفوزين': 'تفوز', 'تبدئين': 'تبدأ', 'تبدئي': 'تبدأ', 'تنتهين': 'تنتهي', 'تتسابقي': 'تتسابق', 'تحصلين': 'تحصل', 'تجمعين': 'تجمع', 'تختارين': 'تختار', 'تصلين': 'تصل', 'تربحين': 'تربح', 'تساعدي': 'تساعد', 'تفهمينه': 'تفهمه', 'تستطيعين': 'تستطيع', 'تفهمين': 'تفهم', 'تقدرين': 'تقدر', 'تخسرين': 'تخسر'
   };
   var NOUN = {  // أسماء وضمائر
     'زميلاتكِ': 'زملائك', 'الزميلات': 'الزملاء', 'زميلات': 'زملاء', 'الطالبات': 'الطلاب', 'طالبة': 'طالب', 'طالبات': 'طلاب',
@@ -570,6 +570,9 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
 @media (max-height:352px) and (orientation:landscape){.lanes .nitrob{transform:scale(.85);transform-origin:100% 100%;margin-bottom:-12px}.pill.score{padding-top:0!important;padding-bottom:0!important}}
 .route{display:inline-flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;margin-top:8px;padding:6px 14px;border-radius:99px;background:rgba(32,12,48,.72);border:1.5px solid #ffd27a;color:#fff;font-weight:700;font-size:14.5px}.route i{font-style:normal;color:#ffd27a}
 #routeCap{position:absolute;left:50%;top:118px;font-size:13px;gap:2px 6px;padding:5px 11px;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .4s;z-index:2}#routeCap.on{opacity:1}
+.card{flex-wrap:wrap}.stg{flex:0 0 100%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#6b4b86;margin-top:4px}.stg i{flex:1;height:7px;border-radius:9px;background:#e7daf0;overflow:hidden}.stg i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8fb0,#7b3fd0)}
+.szbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 14px}.szb{border:3px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(32,12,48,.55);color:#fff;font-family:inherit;padding:7px 4px;cursor:pointer}.szb b{display:block;font-size:16px}.szb small{font-size:12px;opacity:.92}.szb[aria-pressed="true"]{background:#fff;color:#1d1030;border-color:#ffd27a}
+.stgres{background:#fff7e0;color:#3a1d10;border:2px solid #e0a23a;border-radius:14px;padding:9px 12px;font-weight:700;text-align:center;margin:10px 0}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;direction:ltr}.fr>span{padding:0 3px}.fr>span:first-child{border-bottom:2px solid currentColor}
 .typedwrap{display:block!important}.typed{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .typed input{font:inherit;font-size:22px;text-align:center;padding:10px;border-radius:14px;border:3px solid #c9b3e6;direction:ltr}
@@ -675,6 +678,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
     <h2 class="step"><span class="num">٥</span><span id="lessonHead">اختاري الدرس</span></h2>
     <div class="srbar" id="srcBar" data-nog></div>
     <div class="lvbar" id="lvBar"></div>
+    <div class="szbar" id="szBar"></div>
     <div class="list" id="lessons"></div>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>
   </div>
@@ -2657,10 +2661,10 @@ function renderLessons(){
   var c = S.ch;
   $('#lessonHead').textContent = c.title.split(':')[0] + ': اختاري المستوى والدرس';
   var h = '<button class="card all" data-l="all"><span class="big">كل</span><span class="txt"><span class="t1">كل الفصل</span><span class="t2">' +
-    esc(c.name) + ' | ' + qWord(srcCount('all')) + '</span></span>' + bestTxt(c.n + '-all') + '</button>';
+    esc(c.name) + ' | ' + qWord(srcCount('all')) + '</span></span>' + progTxt(c, 'all') + bestTxt(c.n + '-all') + '</button>';
   h += c.lessons.map(function(L){
     return '<button class="card" data-l="' + L.id + '"' + (srcCount(L.id) ? '' : ' disabled') + '><span class="big" style="font-size:19px">' + L.idAr + '</span><span class="txt"><span class="t1">' +
-      esc(L.name) + '</span><span class="t2">ص' + L.pages + ' | ' + (srcCount(L.id) ? qWord(srcCount(L.id)) : 'لا أسئلة في هذا الجزء') + '</span></span>' + bestTxt(c.n + '-' + L.id) + '</button>';
+      esc(L.name) + '</span><span class="t2">ص' + L.pages + ' | ' + (srcCount(L.id) ? qWord(srcCount(L.id)) : 'لا أسئلة في هذا الجزء') + '</span></span>' + progTxt(c, L.id) + bestTxt(c.n + '-' + L.id) + '</button>';
   }).join('');
   $('#lessons').innerHTML = h;
   document.querySelectorAll('#lessons .card').forEach(function(b){
@@ -2693,10 +2697,21 @@ function renderLevels(){
   var el = $('#lvBar'); if (!el) return; var cur = myLv();
   el.innerHTML = [1, 2, 3].map(function(v){ var L = LVS[v]; return '<button type="button" class="lvb" data-v="' + v + '" aria-pressed="' + (v === cur) + '"><b>' + L.ic + ' ' + L.n + '</b><small>' + AR(L.q) + ' أسئلة</small><small>' + L.d + '</small></button>'; }).join('');
   el.querySelectorAll('.lvb').forEach(function(b){ b.addEventListener('click', function(){ store.set('sibaq.badr2.level', +b.getAttribute('data-v')); SFX.tap(); renderLessons(); }); });
+  var z = $('#szBar'); if (z){ z.innerHTML = [['st', '🏁 مراحل قصيرة', AR(LVS[cur].q) + ' أسئلة جديدة كل مرة'], ['all', '🛣️ كل الأسئلة', 'سباق واحد طويل']].map(function(x){ return '<button type="button" class="szb" data-z="' + x[0] + '" aria-pressed="' + ((x[0] === 'all') === bigRace()) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>'; }).join('');
+    z.querySelectorAll('.szb').forEach(function(b){ b.addEventListener('click', function(){ store.set('sibaq.badr2.size', b.getAttribute('data-z')); SFX.tap(); renderLessons(); }); }); }
 }
+/* ===== مراحل بلا تكرار: نتذكر كم مرة أُجيب كل سؤال، ونبدأ دائمًا بما لم يُجَب ===== */
+function seenMap(){ var m = store.get('sibaq.badr2.seen', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; }
+function markSeen(k){ var m = seenMap(); m[k] = (m[k] || 0) + 1; store.set('sibaq.badr2.seen', m); }
+function bigRace(){ return store.get('sibaq.badr2.size', 'st') === 'all'; }
+function poolOf(ch, lid){ return ch.qs.filter(function(q){ return (lid === 'all' || q.lesson === lid) && srcOk(q); }); }
+function freshOf(list){ var m = seenMap(), lo = Infinity; list.forEach(function(q){ lo = Math.min(lo, m[q.k] || 0); }); return list.filter(function(q){ return (m[q.k] || 0) === lo; }); }
+function progOf(ch, lid){ var a = poolOf(ch, lid), m = seenMap(), d = a.filter(function(q){ return m[q.k]; }).length; return { n: a.length, done: d, left: a.length - d, next: freshOf(a).length }; }
+function stageQ(left){ var q = LVS[myLv()].q; return bigRace() || left - q <= 2 ? left : q; }
+function progTxt(ch, lid){ var g = progOf(ch, lid); if (!g.n) return ''; return '<span class="stg"><i><b style="width:' + Math.round(100 * g.done / g.n) + '%"></b></i>' + (g.done >= g.n ? '✓ اكتملت كل الأسئلة' : g.done ? 'حللتِ ' + AR(g.done) + ' من ' + AR(g.n) + ' · باقي ' + AR(g.left) : 'لم تبدئي بعد') + '</span>'; }
 function pick(ch, lid, lv){
-  lv = LVS[lv] ? lv : myLv(); var MAXQ = LVS[lv].q, out = [], used = {}, ord = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] }[lv];
-  var all = ch.qs.filter(function(q){ return (lid === 'all' || q.lesson === lid) && srcOk(q); });
+  lv = LVS[lv] ? lv : myLv(); var MAXQ = 0, out = [], used = {}, ord = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] }[lv];
+  var all = freshOf(poolOf(ch, lid)); MAXQ = bigRace() || all.length - LVS[lv].q <= 2 ? all.length : LVS[lv].q;
   ord.forEach(function(want){
     var groups = {}, keys = [];
     all.forEach(function(q){ if ((LVQ[q.k] || 2) !== want) return; var g = q.k.split('-').slice(0, 2).join('-'); if (!groups[g]){ groups[g] = []; keys.push(g); } groups[g].push(q); });
@@ -2946,12 +2961,13 @@ document.addEventListener('keydown', function(e){ if ((e.key === 'c' || e.key ==
 
 /* ===== ⚡ نيترو التحدي (علوم): سؤال تفكير علمي بخطوات: الملاحظة ← المطلوب ← المفهوم العلمي ← الجواب، ووقته دقيقتان ===== */
 var HOTS_SEC = 120, OPS = ['جمع', 'طرح', 'ضرب', 'قسمة'], hotsTimer = 0;
+function freshHots(l){ var m = seenMap(), lo = Infinity; l.forEach(function(q){ lo = Math.min(lo, m['n:' + q.k] || 0); }); return l.filter(function(q){ return (m['n:' + q.k] || 0) === lo; }); }
 function hotsPool(){
   var used = R.hotsUsed || {};
   var all = [];
   BANK.chapters.forEach(function(c){ if (c.n <= S.ch.n) c.qs.forEach(function(q){ if (q.hots && !used[q.k]) all.push(q); }); });
   var mine = all.filter(function(q){ return q.ch === S.ch.n; });
-  return mine.length ? mine : all;
+  return freshHots(mine.length ? mine : all);
 }
 function paintNitro(){
   var ok = R && R.hotsSeg !== R.i && !R.hotsOn && hotsPool().length > 0 && !$('#s-race').classList.contains('open');
@@ -2963,7 +2979,7 @@ function useNitro(){
   if (!R || R.hotsOn || R.hotsSeg === R.i || $('#s-race').classList.contains('open')) return;
   var pool = hotsPool(); if (!pool.length) return;
   var q = pool[Math.floor(Math.random() * pool.length)];
-  R.hotsUsed = R.hotsUsed || {}; R.hotsUsed[q.k] = 1; R.hotsSeg = R.i; R.hotsOn = true; R.hotsN = (R.hotsN || 0) + 1;
+  R.hotsUsed = R.hotsUsed || {}; R.hotsUsed[q.k] = 1; markSeen('n:' + q.k); R.hotsSeg = R.i; R.hotsOn = true; R.hotsN = (R.hotsN || 0) + 1;
   var others = BANK.chapters.reduce(function(a, c){ return a.concat(c.qs.filter(function(x){ return x.hots && x.k !== q.k && x.given !== q.given; })); }, []);
   var o = others[Math.floor(Math.random() * others.length)] || q;
   R.hs = { q: q, step: 0, tries: 0, t0: Date.now(), ok: false, done: false,
@@ -3056,7 +3072,7 @@ function answer(i, btn){
   if (i === q.c){
     R.locked = true; btn.classList.add('ok'); $('#opts').classList.add('locked');
     lockOpts();
-    R.res.push({ q: q, st: R.att === 0 ? 1 : 2, picks: R.picks.slice() });
+    R.res.push({ q: q, st: R.att === 0 ? 1 : 2, picks: R.picks.slice() }); markSeen(q.k);
     R.gain += STEP; botsStep(); R.done++;
     R.mult = Math.min(10, R.mult + (R.att === 0 ? 3 : 1)); R.score += 500 * R.mult; paintMult(true);
     R.coins = (R.coins || 0) + (R.att === 0 ? 10 : 5) * curCar().coin; addProg('c');
@@ -3080,7 +3096,7 @@ function answer(i, btn){
       R.locked = true; $('#opts').classList.add('locked');
       var cb = $('#opts').querySelector('.opt[data-i="' + q.c + '"]'); if (cb) cb.classList.add('ok');
       lockOpts();
-      R.res.push({ q: q, st: 3, picks: R.picks.slice() });
+      R.res.push({ q: q, st: 3, picks: R.picks.slice() }); markSeen(q.k);
       R.gain -= STEP; botsStep(); R.done++;
       R.mult = 1; paintMult(true);
       SFX.detour(); toast('تحويلة <span class="sgn" dir="ltr">+' + meters(STEP) + '</span> م', false); E.detour();
@@ -3254,17 +3270,19 @@ function finish(){
   var medalCol = ['#f4c04e','#cfd3dc','#d99a62','#b9a6c8'][pos - 1];
   var ST = ['', 'صح من أول مرة', 'صح بعد المراجعة', 'تحويلة: راجعي الحل'];
   var STI = ['', IC_OK, IC_OK, IC_TURN];
+  var sp = progOf(S.ch, S.lesson), nq = stageQ(sp.next), againTxt = sp.left ? 'المرحلة التالية: ' + qWord(nq) + (nq > 2 ? ' جديدة' : '') : 'مراجعة من جديد';
+  var stageBox = '<div class="stgres">' + (sp.left ? '🎯 حللتِ ' + AR(sp.done) + ' من ' + AR(sp.n) + ' سؤالًا' + (S.lesson === 'all' ? ' في هذا الفصل' : ' في هذا الدرس') + '، وباقي ' + AR(sp.left) + '. كل مرحلة أسئلة جديدة.' : '🎉 ما شاء الله، حللتِ كل الأسئلة: ' + AR(sp.n) + ' من ' + AR(sp.n) + '!') + '</div>';
   var h = '<div class="res-top">' + (R.cls ? '<div id="clsTop"><div class="cupbig" aria-hidden="true">🏁</div><h2>أحسنتِ، وصلتِ!</h2><p>مركزكِ يظهر هنا بعد لحظة.</p></div>' : placeTop(pos) + '<p>🏁 وصلتِ إلى إدارة تعليم جدة</p>') + '<p>' + lvNow().ic + ' ' + lvNow().n + ' · ' + (L ? 'الدرس ' + L.idAr + ': ' + esc(L.name) : esc(S.ch.title)) + '</p>' +
     '<p>نقاطكِ ' + grp(Math.floor(R.score / 10) * 10) + '</p>' +
     '<p class="coins" style="display:inline-block;margin-top:8px">🪙 +' + AR(earned) + ' · رصيدكِ ' + AR(bal) + '</p>' +
     (R.hotsN ? '<p>⚡ تحدّيات التفكير العليا: ' + AR(R.hotsOk || 0) + ' من ' + AR(R.hotsN) + '</p>' : '') + '</div>' +
+    stageBox +     '<div class="btnrow"><button class="go" id="again">' + againTxt + '</button><button class="ghost" id="other">درس آخر</button></div>' +
     '<div class="stats"><div class="stat"><b>' + AR(c) + '/' + AR(R.N) + '</b><span>إجابات صحيحة</span></div>' +
     '<div class="stat"><b>' + AR(c1) + '</b><span>من أول مرة</span></div>' +
     '<div class="stat"><b>' + AR(c3) + '</b><span>تحويلات</span></div>' +
     '<div class="stat"><b>' + meters(routeLen(R.gain)) + '</b><span>طول طريقكِ (م)</span></div></div>' +
     (R.cls ? '' : '<div class="standings">') + (R.cls ? [] : rows).map(function(r, i){ return '<div class="' + (r.me ? 'me' : '') + '"><b>' + AR(i + 1) + '</b><i style="background:' + r.c + '"></i>' + esc(r.n) + '<em>' + meters(routeLen(r.g)) + ' م</em></div>'; }).join('') + (R.cls ? '' : '</div>') +
     '<div class="res-enc">' + (c === R.N ? 'أتممتِ كل البوابات، والتوفيق من الله. ' : '') + enc() + '</div>' +
-    '<div class="btnrow"><button class="go" id="again">جولة جديدة</button><button class="ghost" id="other">درس آخر</button></div>' +
     '<div class="rv-h">مراجعة الأسئلة</div>' +
     R.res.map(function(r, i){
       var q = r.q, Lq = lessonOf(q.lesson);
@@ -3275,7 +3293,7 @@ function finish(){
         blk('b-watch', 'انتبهي', q.watch) + blk('b-chk', 'كيف أتأكد؟', q.chk) + blk('b-pat', 'لو تغيّرت الأرقام', q.pat) + '</details></div>';
     }).join('') +
     '<div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>';
-  if (R.cls){ h = h.replace('<div class="btnrow"><button class="go" id="again">جولة جديدة</button><button class="ghost" id="other">درس آخر</button></div>',
+  if (R.cls){ h = h.replace('<div class="btnrow"><button class="go" id="again">' + againTxt + '</button><button class="ghost" id="other">درس آخر</button></div>',
       '<div class="rv-h">ترتيب الفصل</div><div class="board" id="myBoard"><p class="clmsg">بانتظار أصدقائكِ…</p></div><div class="btnrow"><button class="go" id="again">' + (CL.playing() ? 'إنهاء السباق وإعلان النتيجة' : 'العودة للبداية') + '</button><button class="ghost" id="other"' + (CL.playing() ? ' hidden' : '') + '>خروج</button></div>');
     CL.finished({ c: c, c1: c1, c3: c3, gain: R.gain, score: Math.floor(R.score) }); }
   $('#result').innerHTML = h;
