@@ -1,0 +1,67 @@
+مصادر الأصول (كلها مجانية):
+- car.glb / car_lod.glb / car_ao.png: "Ferrari 458 Italia" by vicent091036 (Sketchfab), CC BY 4.0 — via three.js examples (examples/models/gltf/ferrari.glb). مُعدّل: حُذفت المقصورة الداخلية وبُسّطت الشبكة.
+- sky.hdr: "The Sky is On Fire" — Poly Haven, CC0 (مصغّر إلى 1024×512).
+- asphalt_*.jpg: Asphalt031 — ambientCG, CC0.
+- f1..f4 (واجهات): Facade018A, Facade020A, Facade024A, Facade013 — ambientCG, CC0.
+أصوات حقيقية (كلها CC0 من Freesound، مقصوصة ومعدّلة المستوى):
+- engine_loop.mp3: "car_idle_loop.wav" by AndrewAlexander (freesound 369053) — نغمته تُرفع مع السرعة.
+- rev.mp3: "Acceleration of a Sports Car Engine like Ferrari or Lamborghini or Porsche" by florianreichelt (457560).
+- screech_loop.mp3: "Chrysler LHS tire squeal 03" by audible-edge (71738).
+- horn.mp3: "J1_Car_Horn" by Iamgiorgio (371833).
+- nitro.mp3: "Nitro Activation" by strexet (404333).
+- crash.mp3: "Clank Car Crash Collision" by qubodup (151624).
+- engine_hi.mp3: مقطع من "Acceleration of a Sports Car Engine like Ferrari or Lamborghini or Porsche" by florianreichelt (457560، CC0) — طبقة الهدير في السرعات العالية.
+- car_concept.glb: "Car Concept" — Khronos glTF Sample Assets، © 2024 Darmstadt Graphics Group GmbH، CC BY 4.0 (مبني على نموذج CC0 من Unity Fan). مُعدّل: حُذفت لوحة الشعار وبعض أجزاء المحرك، وصُغّرت الخامات. لا يُستعمل شعار Khronos.
+- cockpit_ferrari.glb: المقود والطبلون والمقاعد من نموذج Ferrari 458 نفسه (CC BY 4.0).
+- pave_*.jpg: PavingStones131، conc_*.jpg: Concrete034 — ambientCG، CC0.
+- hand_left.glb / hand_right.glb: "generic-hand" من WebXR Input Profiles (@webxr-input-profiles/assets 1.0.19) © 2019 Amazon، MIT License — أصابعها تُثنى لتقبض على المقود.
+
+Driver character (driver_f.glb, hair_long.glb, hair_buns.glb): "Universal Base Characters" (Standard, free) by Quaternius — CC0 1.0 Public Domain (https://quaternius.com). Resized textures to 1024/512 WebP; racing suit, gloves and hair colour are applied in the game shader.
+- bld_awf / bld_maw / bld_edu (واجهات المدرستين وإدارة تعليم جدة): صور مولّدة بنموذج الصور في ChatGPT (gpt-image-2) انطلاقًا من صور التقطتها أسرة اللاعب؛ لا أصول طرف ثالث.
+- jeddah_tower.glb: "Jeddah+ Tower" by Void.com (Sketchfab, uid 6deeec5c360d4f0592559834ff9fcd30), CC Attribution 4.0 — https://sketchfab.com/3d-models/jeddah-tower-6deeec5c360d4f0592559834ff9fcd30 . مُعالج: ضغط الخامات إلى ١٠٢٤ فقط، الشكل كما هو (٣٠٩٠٦ مثلث).
+- bld_bala / bld_balb (واجهات جدة التاريخية «البلد»): صور مولّدة بنموذج الصور في ChatGPT (gpt-image-2) بوصف معماري للروشان الحجازي؛ لا أصول طرف ثالث.
+- الإسناد داخل الصفحة: سطر صغير أسفل الصفحة الرئيسية يذكر المصادر (Freesound، Quaternius، ambientCG، Poly Haven، Khronos، Void.com، WebXR) بحسب طلب ولي الأمر (١٧ ديسمبر).
+- driver_m.glb / hair_m1.glb / hair_m2.glb (سائق الولد): "Universal Base Characters" (Standard) — Superhero_Male وHair_SimpleParted وHair_Buzzed — by Quaternius، CC0 1.0 (https://quaternius.com). صُغّرت الخامات إلى 1024/512 WebP ولُوّنت البدلة والشعر داخل اللعبة.
+- (١٨ ديسمبر) تلطيف الإضاءة: شمس أهدأ، سماء أقل احمرارًا، توهّج (Bloom) ونيون أضعف، إضاءة واجهات أخفّ.
+
+--- شخصيات البنات (Sketchfab، رخصة CC BY 4.0) ---
+girl_bunny.glb  : «Bunny chibi girl» — vitascky — https://sketchfab.com/3d-models/bunny-chibi-girl-1dbcb5f847804c75822615e161505d83
+girl_teal.glb   : «Cute Chibi Girl» — Dawood3D — https://sketchfab.com/3d-models/cute-chibi-girl-c42960a64f7c4cd89706e79da4d04de0
+girl_pink.glb   : «Chibi Girl Character» — Dawood3D — https://sketchfab.com/3d-models/chibi-girl-character-3e795731d68d416eb0b8770a6b363e65
+girl_hijab.glb  : «Female - Style 4 (Pose 2: Welcome)» — mifusaja — https://sketchfab.com/3d-models/female-style-4-pose-2-welcome-f292e6a3c4b743f9898631dc776daa25
+(صُغّرت الخامات إلى ٥١٢ بكسل، وعُدّلت وضعية أذرع الأرنبة بالبرنامج)
+
+--- شخصيات البنات والأولاد (٢٣ ديسمبر، مجلد chars/، Sketchfab، CC BY 4.0؛ عُدّلت الوضعية وصُغّرت الخامات) ---
+yara.glb : «Anime school girl (Rigged)» — darknessvoid403 — https://sketchfab.com/3d-models/840af76ddb694560a4bd16b0ca83bd50
+joud.glb : «Cute Girl Character» — ridho.mnf — https://sketchfab.com/3d-models/bba356a4e5d348e7839cc9caefac67da
+lamar.glb : «Handpainted watercolor anime girl» — Anna.Espenstein — https://sketchfab.com/3d-models/b6e4176f7cb5494f997ad1fa08bbef18
+lulu.glb : «Chibi catgirl» — DarienToad — https://sketchfab.com/3d-models/539a6c09c45048949ec5b70e51198c00
+skate.glb : «Skateboarder Girl» — miaru3d — https://sketchfab.com/3d-models/dd83045ca50948108529df5f2d76440e
+lilac.glb : «[Original] Soft and Stylized Girl in purple» — Kanna-nakajima — https://sketchfab.com/3d-models/167a0b0d1d244291b857bda2ce0fcd46
+vivi.glb : «Vivi- Anime girl model» — rosaliarenda — https://sketchfab.com/3d-models/fee9038e5d3749bfadfb15f43469fddd
+ruby.glb : «Little Girl Rigged 3D Model» — CG-Moon — https://sketchfab.com/3d-models/2b5c9b749a714dd6b0d04c7de83c254e
+elle.glb : «Elle - Sci-Fi Anime Girl» — kaisamafab — https://sketchfab.com/3d-models/e16bf07a62e54b8ea99ca2653675bb41
+taila.glb : «Taila | Original work» — Partaevil — https://sketchfab.com/3d-models/8ae231b61fc34827be30e2a1edc5b811
+rose.glb : «Lady Pink» — xervolt — https://sketchfab.com/3d-models/b845ce34400e41b5b888d82098337018
+rim.glb : «Miss Kawai» — gem — https://sketchfab.com/3d-models/e419703c1d824072ac0543de68bfcaf4
+neon.glb : «Free Mixamo retextured Model» — JonnyMANSON — https://sketchfab.com/3d-models/62990b050faf48dd8590d5d15872857c
+explorer.glb : «Space Explorer» — insectscorch — https://sketchfab.com/3d-models/a1e6be12bbfc4cccb9cde8aa77128775
+racer.glb : «JUMPSUIT Low Poly» — 1799danly — https://sketchfab.com/3d-models/ddbd830d325b40ceb3829149de146d63
+ninja.glb : «Low-poly Ninja» — danieldarko — https://sketchfab.com/3d-models/54783c019894430bb163e02fff915fe9
+astro.glb : «Little Astronaut» — jellevermandere — https://sketchfab.com/3d-models/12184db58b1f44c987537b5607c32098
+astro2.glb : «Little Astronaut» — Rude_Randal — https://sketchfab.com/3d-models/5bb793a440164595ac4cb605822b2d88
+knight.glb : «Spiral Knight» — forest_swamp — https://sketchfab.com/3d-models/9d7e445a4b17475ea8a99c3e15020668
+levi.glb : «Levi - 3D Stylized Character» — huseyinb — https://sketchfab.com/3d-models/2a19347e0698413abef02dc63ed82947
+scifi.glb : «SciFi Character Model - FastLane» — guhselukas — https://sketchfab.com/3d-models/e04d4f8606854c858ec6771d044b5693
+wizard.glb : «Stylized Battle Wizard» — Aartee — https://sketchfab.com/3d-models/ffdcd461607d45c580d251d5ab064348
+samurai.glb : «Low-poly Samurai» — danieldarko — https://sketchfab.com/3d-models/bb59b046d8d74ef589eee02b0fac03f1
+steam.glb : «Steampunk Android Boy» — yanix — https://sketchfab.com/3d-models/f0404136e805401197075be932023ad8
+junk.glb : «Junk Yard Robot Boy» — GBaldsing — https://sketchfab.com/3d-models/1fac6302809c4f039b4e34c0cd1146b7
+shadow.glb : «Combat Ninja (Inspired by Jin-Roh: Wolf Brigade)» — Axinovium — https://sketchfab.com/3d-models/7c86af5d0c5442778a9030f3e40b192d
+pilot.glb : «Tantalus Pilot (rigged)» — tegnemaskin — https://sketchfab.com/3d-models/7c02e58adc654904a686095dee29c362
+gamer.glb : «GameBoy» — NoMoreFeelings — https://sketchfab.com/3d-models/d1f396eae44141058ec945234af36b16
+ألعاب الليزر الأربع: مرسومة بالكود، بلا أصول خارجية.
+
+--- الدبابات (٢٤ ديسمبر، مجلد chars/، Sketchfab، CC BY 4.0؛ فُصلت القطع وعُدّلت الألوان بـ tools/rides/prep_rides.py) ---
+ride_quad.glb : «Quad Bike 3d» — Tech developers — https://sketchfab.com/3d-models/quad-bike-3d-aa9d465112c8419a832f204e0d97fa52
+ride_vespa.glb : «3December 2021 Day 2: Scooter» — Liberi Arcano — https://sketchfab.com/3d-models/3december-2021-day-2-scooter-db9f2f8c6c4f418c9a2ca170ee60a737
