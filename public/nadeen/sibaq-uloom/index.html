@@ -2903,7 +2903,10 @@ function answer(i, btn){
     SFX.ok(); toast('نيترو <span class="sgn" dir="ltr">−' + meters(STEP) + '</span> م', true); E.nitro(); vign(2.4);
     fb.className = 'fb good';
     fb.innerHTML = '<div class="head"><span class="ic">' + IC_OK + '</span>' + (R.att === 0 ? 'صح! طريق مختصر' : 'صح! راجعتِ فوصلتِ') + '</div>' +
-      blk('b-chk', 'كيف أتأكد؟', q.chk) + '<div class="enc">' + enc() + '</div>';
+      blk('b-req', 'المطلوب', q.req) + blk('b-kw', 'الكلمة الدالة', q.kw) + blk('b-how', 'الحل', q.how) + (q.sol || '') +
+      blk('b-chk', 'كيف أتأكد؟', q.chk) + blk('b-watch', 'انتبهي', q.watch) +
+      '<div><span class="lb" style="font-weight:700;font-size:15px;color:var(--green-ink)">الجواب: </span><span class="ansbox">' + q.ans + '</span></div>' +
+      blk('b-pat', 'لو تغيّرت الأرقام', q.pat) + '<div class="enc">' + enc() + '</div>'; /*sharh-ok*/
     nextReady();
   } else {
     R.att++; btn.classList.add('bad');
