@@ -304,6 +304,7 @@ table.par{width:100%;border-collapse:collapse;background:#fff;border-radius:10px
 table.par td,table.par th{border-bottom:1px solid var(--line);padding:8px;text-align:start}
 .exam-q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .exam-sec{display:flex;flex-direction:column;gap:12px}
+@media (orientation:landscape) and (min-width:700px){.exam-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.exam-pass{position:sticky;top:6px;max-height:calc(100vh - 14px);overflow:auto;background:#fffdf6;border:2px solid #c9a24a;border-radius:12px;padding:8px 12px}.exam-pass .passage{font-size:1.02em;line-height:1.9}.exam-qs{min-width:0}}
 .exam-sec>h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--teal-d)}
 .marks{font-family:var(--body);font-size:.7em;color:var(--muted);font-weight:400}
 .qhead{color:var(--clay);font-family:var(--ar);font-weight:700;font-size:1.3em;border-bottom:2px solid var(--clay-l);padding-bottom:4px}
@@ -713,6 +714,7 @@ function exam(x,o){o=o||{};screen();var c=el('div','card');main.appendChild(c);v
       else{var opts=b.t==='tf'?['صح ✓','خطأ ✗']:b.o;q.appendChild(el('div','nask',num+fmt(b.q||'')));var g=el('div','opts');opts.forEach(function(op,oi){var bt=btn('opt nask',fmt(op),function(){[].forEach.call(g.children,function(z){z.classList.remove('sel')});bt.classList.add('sel');rec.val=oi;sfx('tap')});g.appendChild(bt)});q.appendChild(g)}
       sec.appendChild(q)});c.appendChild(sec)});
   delete x._shown;
+  (function(){var ps=c.querySelectorAll('.passage');if(ps.length!==1)return;var w0=ps[0].parentNode,first=c.querySelector('.qhead,.exam-sec');if(!first)return;var sp=el('div','exam-split'),pw=el('div','exam-pass'),qs=el('div','exam-qs');c.insertBefore(sp,first);sp.appendChild(pw);sp.appendChild(qs);pw.appendChild(w0);var n=sp.nextSibling;while(n){var nx=n.nextSibling;qs.appendChild(n);n=nx}})();
   var r=el('div','row');r.appendChild(btn('btn big green','📤 سلّم الاختبار',submit));c.appendChild(r);
   timer=setInterval(function(){left--;var e=$('#etm');if(e){e.textContent='⏱️ '+ar(Math.floor(left/60))+':'+ar(String(left%60).padStart(2,'0'));e.classList.toggle('low',left<=120)}if(left<=0){clearInterval(timer);submit()}},1000);
   function right(rec){var b=rec.b;if(b.t==='match'){var k=0;b.pairs.forEach(function(p,i){if(String(rec.val[i])===String(i))k++});return k/b.pairs.length}
