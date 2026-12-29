@@ -656,6 +656,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
   <div class="wrap">
     <button class="back" data-go="s-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>السائقة</button>
     <h2 class="step"><span class="num">٤</span>اختاري الفصل</h2>
+    <a class="card all" id="toCities" href="mudun-1448/" style="text-decoration:none;color:inherit;margin-bottom:10px"><span class="big">🏙️</span><span class="txt"><span class="t1">اختبارات المدن ١٤٤٨</span><span class="t2">الورقة الرسمية: لعب وطباعة وشرح | يتم تحديث الموقع باستمرار، نرجو الاطلاع</span></span></a>
     <div class="list" id="chapters"></div>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em></a></div>
   </div>
@@ -2637,6 +2638,7 @@ function best(key){ var a = store.get('sibaq.saleh.best', {}); return a && typeo
 function bestTxt(key){ var b = best(key + (typeof LVS === 'undefined' ? '' : lvKey())); return b ? '<span class="best">أفضل نتيجة ' + AR(b.c) + '/' + AR(b.n) + '</span>' : ''; }
 
 function renderChapters(){
+  if ($('#toCities')) $('#toCities').style.display = CL.hosting ? 'none' : '';
   $('#chapters').innerHTML = BANK.chapters.map(function(c, i){
     var n = c.qs.length;
     return '<button class="card" data-i="' + i + '"' + (n ? '' : ' disabled') + '><span class="big">' + c.nAr + '</span><span class="txt"><span class="t1">' +
@@ -3034,7 +3036,7 @@ function answer(i, btn){
     SFX.ok(); toast('نيترو <span class="sgn" dir="ltr">−' + meters(STEP) + '</span> م', true); E.nitro(); vign(2.4);
     fb.className = 'fb good';
     fb.innerHTML = '<div class="head"><span class="ic">' + IC_OK + '</span>' + (R.att === 0 ? 'صح! طريق مختصر' : 'صح! راجعتِ فوصلتِ') + '</div>' +
-      blk('b-chk', 'كيف أتأكد؟', q.chk) + '<div class="enc">' + enc() + '</div>';
+      blk('b-how', 'الشرح', q.how) + (q.sol || '') + blk('b-chk', 'كيف أتأكد؟', q.chk) + '<div class="enc">' + enc() + '</div>';
     nextReady();
   } else {
     R.att++; btn.classList.add('bad');
