@@ -529,6 +529,11 @@ table.tally td{padding:1px 8px;vertical-align:middle}
 .ticker b{color:#C9F4E6}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .menu{padding-bottom:calc(64px + var(--safe-b))!important}
+.updcard{display:flex;align-items:center;gap:14px;margin-top:20px;padding:12px 16px;min-height:64px;border-radius:var(--r-md);background:#fff1f6;color:var(--ink);text-decoration:none;font-size:18px;font-weight:700;line-height:1.45}.updcard b{display:block;color:#b3284f;font-size:15.5px}
+.bell{position:relative;flex:none;font-size:30px;line-height:1}.bell i{position:absolute;top:-6px;inset-inline-start:-8px;min-width:22px;height:22px;border-radius:99px;background:#c0392b;color:#fff;font-size:16px;font-weight:700;line-height:22px;font-style:normal;text-align:center}
+#updPop{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(20,8,34,.72)}#updPop[hidden]{display:none}
+#updPop>div{width:100%;max-width:400px;max-height:90vh;overflow:auto;background:#fdf8fb;color:#2a1838;border-radius:22px;padding:24px 20px 20px;text-align:center}#updPop .bell{display:inline-block;font-size:46px}#updPop .bell i{font-size:15px}
+#updPop h2{font-size:23px;line-height:1.45;color:#5b2a76;margin:10px 0 6px}#updPop p{font-size:17px;line-height:1.7}#updPop .go{display:grid;place-items:center;text-decoration:none}#updPop button{margin-top:16px;width:100%;min-height:50px;border:2px solid #cdb5d6;border-radius:var(--r-md);background:none;color:#5b2a76;font:inherit;font-size:18px;font-weight:700}
 .store .dua{display:block;font-size:17px;font-weight:700;line-height:1.7;margin-top:6px;font-style:normal;color:inherit}.menu .foot .store{font-size:16px;line-height:1.75}
 .menu .foot{margin-bottom:calc(30px + var(--safe-b))}
 body.racing .ticker{display:none}
@@ -640,6 +645,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
       <div class="schools" id="schools"></div><small>ثم تتسابقين إلى <b>إدارة تعليم جدة</b> وتفوزين عند خط النهاية.</small></div>
     <div class="coinsbar"><span class="coins">🪙 <b id="coinsH">٠</b> عملة</span><button class="ghost garagebtn" id="toGarage">🛵 الكراج: دبابات وسيارات</button></div>
     <button class="go" id="toChapters" disabled>التالي: اختيار الفصل</button>
+    <!--UPD--><a class="updcard" href="mudun-1448/"><span class="bell" aria-hidden="true">🔔<i>!</i></span><span><b>تحديث جديد</b>الاختبارات المدمجة عام ١٤٤٨</span></a><!--/UPD-->
     <button class="ghost classbtn" id="toClass">سباق الأصدقاء: العبي مع أصدقائكِ</button>
     <details class="fold"><summary>📖 كيف ألعب؟</summary><ul>
       <li>🏫 <b>الطريق:</b> تبدئين من المدرسة، وتنتهين عند <b>إدارة تعليم جدة</b> 🏁.</li>
@@ -657,7 +663,7 @@ img.fig{display:block;margin:0 auto;max-width:100%;max-height:36vh;min-height:90
   <div class="wrap">
     <button class="back" data-go="s-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>السائقة</button>
     <h2 class="step"><span class="num">٤</span>اختاري الفصل</h2>
-    <a class="card all" id="toCities" href="mudun-1448/" style="text-decoration:none;color:inherit;margin-bottom:10px"><span class="big">🏙️</span><span class="txt"><span class="t1">اختبارات المدن ١٤٤٨</span><span class="t2">الورقة الرسمية: لعب وطباعة وشرح | يتم تحديث الموقع باستمرار، نرجو الاطلاع</span></span></a>
+    <a class="card all" id="toCities" href="mudun-1448/" style="text-decoration:none;color:inherit;margin-bottom:10px"><span class="big">🏙️</span><span class="txt"><span class="t1">الاختبارات المدمجة عام ١٤٤٨</span><span class="t2">اختبارات المدن: لعب وطباعة وشرح | يتم تحديث الموقع باستمرار، نرجو الاطلاع</span></span></a>
     <div class="list" id="chapters"></div>
     <div class="foot"><a class="store" href="https://wa.me/966580908077?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D8%AA%D9%82%D8%A7%D9%86" target="_blank" rel="noopener">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<span>للطلبات والتواصل (واتساب): <b dir="ltr">0580908077</b></span><em class="motto">بالنيّة نبدأ… وبالإتقان نُسلّم</em><strong class="dua" data-nog>لا تنسوني من دعوة بظهر الغيب لي ولوالديّ ولأولادي 🤲</strong></a></div>
   </div>
@@ -3527,6 +3533,9 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
 })();
 </script>
 
+<!--UPD--><div id="updPop" hidden role="dialog" aria-modal="true" aria-labelledby="updT"><div data-nog><span class="bell" aria-hidden="true">🔔<i>!</i></span><h2 id="updT">تحديث جديد: الاختبارات المدمجة عام ١٤٤٨</h2><p>قسم جديد في اللعبة، تُضاف إليه الاختبارات أولًا بأول. نرجو الاطلاع باستمرار.</p><a class="go" href="mudun-1448/">فتح القسم</a><button type="button">متابعة إلى اللعبة</button></div></div>
+<script>(function(){var p=document.getElementById('updPop'),K='sibaq.saleh.upd',seen=0;try{seen=sessionStorage.getItem(K);}catch(e){}function off(){p.hidden=true;try{sessionStorage.setItem(K,'1');}catch(e){}}
+if(!seen){p.hidden=false;p.querySelector('.go').focus({preventScroll:true});}p.querySelector('button').addEventListener('click',off);p.querySelector('.go').addEventListener('click',off);p.addEventListener('click',function(e){if(e.target===p)off();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)off();});})();</script><!--/UPD-->
 <button class="iconbtn" id="nashHome" type="button">🎵 أنشودة</button>
 <div id="figZoom" hidden role="dialog" aria-label="الرسمة مكبّرة"><img alt="الرسمة مكبّرة"><button type="button">✕ رجوع للسؤال</button></div>
 <script>document.addEventListener("click",function(e){var z=document.getElementById("figZoom"),t=e.target;if(t.classList&&t.classList.contains("fig")){z.querySelector("img").src=t.src;z.hidden=false;}else if(z.contains(t))z.hidden=true;});</script>
