@@ -141,6 +141,7 @@ function doPrint(mode){
   setTimeout(function(){ window.print(); setTimeout(function(){ if (!window.matchMedia || !matchMedia('print').matches) off(); }, 1500); }, 60);
 }
 $('#pStudent').addEventListener('click', function(){ doPrint('pr-student'); });
+$('#pStudentC').addEventListener('click', function(){ doPrint('pr-student'); document.body.classList.add('pr-color'); window.addEventListener('afterprint', function o(){ document.body.classList.remove('pr-color'); window.removeEventListener('afterprint', o); }); });
 $('#pSharh').addEventListener('click', function(){ doPrint('pr-sharh'); });
 $('#reset').addEventListener('click', function(){
   if (!confirm('أبدأ الاختبار من جديد؟')) return;

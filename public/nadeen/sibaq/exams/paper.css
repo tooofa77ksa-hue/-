@@ -206,3 +206,7 @@ body.pr-sharh .ex{break-inside:avoid;page-break-inside:avoid}
   .tfb{padding:1px 6px}
   .bar-btns button{flex:1 1 45%;font-size:12px;padding:8px 6px}
 }
+
+.ofig{max-width:100%;height:auto;display:block}
+body.pr-student.pr-color img{filter:none}
+body.pr-student.pr-color .red,body.pr-student.pr-color .note-red,body.pr-student.pr-color .rb{color:#c00000!important}
