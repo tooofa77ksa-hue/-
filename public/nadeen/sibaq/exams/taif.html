@@ -7,21 +7,29 @@
 <link rel="stylesheet" href="paper.css?v=1">
 </head>
 <body>
-<header class="bar no-print">
-  <div class="bar-top">
-    <a class="back" href="../">🏎️ رجوع للعبة</a>
-    <b class="bt">اختبار الطائف</b>
-    <span class="score">درجتكِ: <b id="sc">٠</b> من ٤٠</span>
-  </div>
-  <div class="bar-btns">
-    <button id="pStudent">🖨️ ورقة الطالبة أبيض وأسود</button>
-    <button id="pStudentC">🖨️ ورقة الطالبة ملوّنة</button>
-    <button id="pSharh">🖨️ الورقة المشروحة (لولي الأمر)</button>
-    <button id="reset">↺ أعيد الحل</button>
-  </div>
-  <div class="bar-pdf">أو احفظيها PDF: <a href="pdf/taif-talibah.pdf" download>ورقة الطالبة</a> · <a href="pdf/taif-mashruh.pdf" download>الورقة المشروحة</a> · <a href="makkah.html">اختبار مكة المكرمة (مدمج) ←</a></div>
+<header class="hub no-print">
+  <a class="back" href="../">🏎️ رجوع للعبة</a>
+  <h1>🏫 اختبار المدارس المدمجة عام ١٤٤٨</h1>
+  <div class="sub">رياضيات · رابع ابتدائي · يتم التحديث دائمًا ⚠️</div>
 </header>
-<div class="howto no-print">حلّي مثل الاختبار تمامًا: اضغطي على الخيار، أو على (صح) أو (خطأ)، أو اكتبي في الخانة ثم «تحقّقي ✓». بعد كل جواب يظهر الشرح تحته، حتى لو كان جوابكِ صحيحًا.</div>
+<nav class="hubbox no-print">
+  <div class="tabs"><a class="tab on" href="taif.html?m=live"><b>الاختبار الأول</b><small>الطائف · نهاية الفترة الأولى</small></a><a class="tab" href="makkah.html?m=live"><b>الاختبار الثاني</b><small>مكة المكرمة · مدمج النموذج (٢)</small></a></div>
+  <div class="modes">
+    <a class="mode m-live" href="?m=live"><b>✍️ حلّي هنا</b><small>على نفس الورقة</small></a>
+    <a class="mode m-blank" href="?m=blank"><b>📝 ورقة فارغة</b><small>للطالبة</small></a>
+    <a class="mode m-sharh" href="?m=sharh"><b>✅ محلولة ومشروحة</b><small>لولي الأمر</small></a>
+  </div>
+  <div class="prints">
+    <button id="pStudent" class="pb k">🖨️ للطالبة: أبيض وأسود</button>
+    <button id="pStudentC" class="pb c">🎨 للطالبة: ملوّنة</button>
+    <button id="pSharh" class="pb g">🖨️ المشروحة لولي الأمر</button>
+    <button id="pMine" class="pb y">🖨️ اطبعي حلّي</button>
+  </div>
+  <div class="pdfs"><a href="pdf/taif-talibah.pdf" download class="pd b">⬇️ PDF فارغ (أبيض وأسود)</a><a href="pdf/taif-mashruh.pdf" download class="pd gr">⬇️ PDF محلول ومشروح</a></div>
+  <div class="note n1">وصلت ٤ صفحات من ٤. الأجوبة محسوبة ومأخوذة من كتاب الطالب ١٤٤٨ مع رقم الدرس والصفحة. الرسوم مقصوصة من الورقة نفسها بعد إزالة العلامة المائية.</div>
+  <div class="note n2">✍️ حلّي على نفس الورقة: اضغطي على الإجابة الصحيحة، أو (صح) أو (خطأ)، واكتبي في الفراغات ثم «تحقّقي ✓». يظهر الشرح تحت كل سؤال حتى لو كانت إجابتكِ صحيحة. وفي الآخر اضغطي «✅ صحّحي» لتصحيح كل ما بقي.</div>
+</nav>
+<div class="fixbar no-print"><button id="fixAll" class="fx o">✅ صحّحي</button><span class="score">درجتكِ: <b id="sc">٠</b> من ٤٠</span><button id="reset" class="fx s">↺ من جديد</button></div>
 <main id="paper">
 <section class="page taif"><div class="frame"><div class="hdr">
 <table class="h1"><tr><td class="hr"><table class="hinfo"><tr><td class="g lb">المادة</td><td>رياضيات</td></tr><tr><td class="g lb">الصف</td><td>الرابع</td></tr><tr><td class="g lb">الزمن</td><td>ساعتان ونصف</td></tr><tr><td class="g lb">التاريخ</td><td></td></tr></table></td><td class="hm">المملكة العربية السعودية<br>وزارة التعليم<br>الإدارة العامة للتعليم بمحافظة الطائف</td>

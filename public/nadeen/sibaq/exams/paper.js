@@ -143,6 +143,16 @@ function doPrint(mode){
 $('#pStudent').addEventListener('click', function(){ doPrint('pr-student'); });
 $('#pStudentC').addEventListener('click', function(){ doPrint('pr-student'); document.body.classList.add('pr-color'); window.addEventListener('afterprint', function o(){ document.body.classList.remove('pr-color'); window.removeEventListener('afterprint', o); }); });
 $('#pSharh').addEventListener('click', function(){ doPrint('pr-sharh'); });
+$('#pMine').addEventListener('click', function(){ doPrint('pr-mine'); });
+$('#fixAll').addEventListener('click', function(){
+  var left = $$('.it:not(.done)');
+  left.forEach(function(it){ var k = it.getAttribute('data-kind');
+    if (k === 'fill') { if ($$('.bl', it).some(function(b){ return norm(b.value); })) checkFill(it, true); else { checkFill(it, true); } }
+    else { it.classList.add('done'); var h = $('.xh', it); if (h) { h.className = 'xh no'; h.textContent = 'لم تجيبي على هذا السؤال، اقرئي الشرح 🌱'; } if (k === 'mc') $$('.opt', it)[+it.getAttribute('data-c')].classList.add('right'); if (k === 'tf') { var c = $('.tfa', it); c.classList.add('bad'); } it.setAttribute('data-got', 0); }
+  });
+  score(); toast(left.length ? 'تم التصحيح، اقرئي الشرح تحت كل سؤال 🌷' : 'صحّحتِ كل الأسئلة 🌷');
+  var d = $('#done'); if (d && !d.hidden) d.scrollIntoView({ behavior: 'smooth' });
+});
 $('#reset').addEventListener('click', function(){
   if (!confirm('أبدأ الاختبار من جديد؟')) return;
   state = {}; save(); location.reload();
@@ -151,6 +161,10 @@ $('#reset').addEventListener('click', function(){
 // وضع الطباعة من الرابط (?print=student أو sharh) لصناعة ملفات PDF
 var qp = /[?&]print=(student|sharh)/.exec(location.search);
 if (qp) document.body.classList.add('pr-' + qp[1]);
+var mm = /[?&]m=(live|blank|sharh)/.exec(location.search), MODE = mm ? mm[1] : 'live';
+document.body.classList.add('m-' + MODE);
+if (MODE === 'blank') { document.body.classList.add('pr-student'); qp = qp || ['', 'student']; }
+if (MODE === 'sharh') { document.body.classList.add('pr-sharh'); qp = qp || ['', 'sharh']; }
 
 // استرجاع الحل السابق
 $$('.it').forEach(function(it){

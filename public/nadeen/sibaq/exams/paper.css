@@ -154,6 +154,7 @@ input.bl.bad,select.bl.bad{background:#ffd1d1}
 /* ---------- الطباعة ---------- */
 @page{size:A4;margin:7mm}
 @media print{
+  .hub,.hubbox,.fixbar{display:none!important}
   body{background:#fff;font-size:11.6px;line-height:1.45}
   td,th{padding:2px 4px}
   .frame{padding:6px}
@@ -210,3 +211,35 @@ body.pr-sharh .ex{break-inside:avoid;page-break-inside:avoid}
 .ofig{max-width:100%;height:auto;display:block}
 body.pr-student.pr-color img{filter:none}
 body.pr-student.pr-color .red,body.pr-student.pr-color .note-red,body.pr-student.pr-color .rb{color:#c00000!important}
+
+/* ---------- واجهة الاختبار (مثل نموذج ثالث) ---------- */
+.hub{background:linear-gradient(135deg,#1b2a5e,#2c4aa0);color:#fff;text-align:center;padding:40px 12px 20px;border-radius:0 0 26px 26px;position:relative}
+.hub h1{margin:6px 0 4px;font-size:clamp(19px,5.4vw,28px)}
+.hub .sub{font-size:14px;opacity:.92}
+.hub .back{position:absolute;top:8px;right:10px;font-size:12px}
+.hubbox{max-width:800px;margin:12px auto 0;padding:0 8px}
+.tabs,.modes{display:flex;gap:8px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px}
+.tab,.mode{flex:1;text-align:center;text-decoration:none;color:#1b2a5e;border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;gap:2px}
+.tab small,.mode small{font-weight:400;font-size:12px;opacity:.85}
+.tab.on{background:#1b2a5e;color:#fff}
+body.m-live .mode.m-live{background:#c2410c;color:#fff}
+body.m-blank .mode.m-blank{background:#1b2a5e;color:#fff}
+body.m-sharh .mode.m-sharh{background:#15803d;color:#fff}
+.prints{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pb{font:inherit;font-size:14px;border:0;border-radius:16px;padding:11px 8px;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.pb.k{background:#111}.pb.c{background:linear-gradient(90deg,#7c3aed,#db2777)}.pb.g{background:#15803d}.pb.y{background:#e3a008}
+.pdfs{display:flex;gap:8px;margin-bottom:10px}
+.pd{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:9px 6px;font-size:13px;background:#fff}
+.pd.b{border:2.5px solid #1b2a5e;color:#1b2a5e}.pd.gr{border:2.5px solid #15803d;color:#15803d}
+.note{border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:13.5px;line-height:1.75}
+.note.n1{background:#fff8e1;border:2px solid #f0c75e;color:#6b4e00}
+.note.n2{background:#fff1ea;border:2px solid #f08a5d;color:#7a2e0b}
+.fixbar{position:sticky;bottom:0;z-index:25;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px;background:rgba(233,237,242,.94);backdrop-filter:blur(4px)}
+.fx{font:inherit;font-size:16px;border:0;border-radius:16px;padding:9px 18px;color:#fff;cursor:pointer}
+.fx.o{background:linear-gradient(90deg,#c2410c,#ea580c)}.fx.s{background:#64748b;font-size:14px}
+.fixbar .score{position:static;box-shadow:none}
+@media (max-width:560px){.fixbar .score{position:static}}
+body.m-blank .chk,body.m-blank .tfb,body.m-blank .fixbar{display:none!important}
+body.m-blank input.bl,body.m-blank select.bl{pointer-events:none;background:none}
+body.m-sharh .fixbar{display:none}
+body.pr-mine .ex,body.pr-mine .chk,body.pr-mine .tfb{display:none!important}
