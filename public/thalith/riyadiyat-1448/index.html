@@ -4,7 +4,9 @@
 @font-face{font-family:"Naskh";src:url(fonts/NotoNaskhArabic-Bold.ttf);font-weight:700}
 @font-face{font-family:"Baloo";src:url(fonts/BalooBhaijaan2-SemiBold.ttf);font-weight:600}
 @font-face{font-family:"Baloo";src:url(fonts/BalooBhaijaan2-Bold.ttf);font-weight:700}
-@page{size:A4;margin:0}
+@page{size:A4;margin:16mm 20mm 16mm 16mm}
+/* أمر ٣٠ ديسمبر: هوامش طباعة لا تقل عن ١٥مم، وأكثر من جهة التجليد (اليمين)؛ الصفحة تُصغَّر لتدخل داخل الهوامش */
+@media print{.page{zoom:.82}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff;color:#000}
 body{font-family:"Naskh",serif;font-size:14.2px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -327,6 +329,6 @@ addEventListener('resize',fit);show();
 document.getElementById('chk').onclick=()=>{check(cur());const f=cur().querySelector('.verdict');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('re').onclick=()=>{reset(cur());scrollTo(0,0)};
 document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p;const keep=M;let target=p==='bw'||p==='col'?'blank':p==='sol'?'solved':M;M=target;show();const sh=cur();sh.classList.toggle('colorprint',p==='col');
- document.getElementById('pg').textContent=(target==='blank'?'@page{margin:0}':'@page{margin:9mm 0 13mm}')+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
+ document.getElementById('pg').textContent='@page{size:A4;margin:16mm 20mm 16mm 16mm}'+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
  setTimeout(()=>{window.print();sh.classList.remove('colorprint');document.getElementById('pg').textContent='';M=keep;show()},80)});
 </script></body></html>
