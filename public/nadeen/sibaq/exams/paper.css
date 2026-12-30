@@ -188,7 +188,12 @@ body.pr-sharh input.bl,body.pr-sharh select.bl{display:none}
 body.pr-sharh .opt{background:#fff!important;text-decoration:none!important}
 body.pr-sharh .opt.c,body.pr-sharh .opt.right{background:#c8ecd0!important}
 body.pr-sharh .it{break-inside:auto;page-break-inside:auto}
-body.pr-sharh .ex{break-inside:avoid;page-break-inside:avoid}
+@media print{body.pr-sharh .page{break-after:auto!important;page-break-after:auto!important}body.pr-sharh .frame{border:0;padding:0}body.pr-sharh .next{display:none}body.pr-sharh .pno{margin:4px 0 10px;color:#888;font-size:.85em}body.pr-sharh .hdr,body.pr-sharh .sech{break-after:avoid;page-break-after:avoid}body.pr-sharh .ex{font-size:.86em;line-height:1.45;padding:4px 8px;margin:3px 4px 5px}body.pr-sharh .fig img,body.pr-sharh .pchart img,body.pr-sharh .fig svg{max-height:40mm;width:auto}}
+body.pr-sharh .ex{break-inside:auto;page-break-inside:auto}
+body.pr-sharh tr,body.pr-sharh .xb,body.pr-sharh .fig,body.pr-sharh .pq>.qt{break-inside:avoid;page-break-inside:avoid}
+body.pr-sharh .qrow{break-after:avoid;page-break-after:avoid}body.pr-sharh .orow{break-before:avoid;page-break-before:avoid}
+body.pr-sharh .qt-long>tbody>tr,body.pr-sharh .qt-fill>tbody>tr{break-inside:auto;page-break-inside:auto}
+body.pr-sharh .qt-long .qt,body.pr-sharh .qt-fill .qt{break-inside:avoid}
 /* الجوال: الورقة كاملة بنفس شكلها */
 @media (max-width:560px){
   .bar{position:static}
