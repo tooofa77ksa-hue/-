@@ -1,7 +1,7 @@
-/* استبيان أولياء الأمور — يظهر في بداية اللعبة. النتائج تذهب إلى نموذج Jotform. */
+/* استبيان أولياء الأمور — لا يظهر عند فتح الصفحة (أمر أم بدر ٣٠ ديسمبر): زر صغير في الزاوية، وبعد اللعب بطاقة صغيرة تدعو للتقييم. النتائج تذهب إلى نموذج Jotform. */
 (function(){
   var FORM='263633252593056', K='sv1448_done', L='sv1448_later';
-  try{ if(localStorage.getItem(K)) return; if(+(localStorage.getItem(L)||0)>=3) return; }catch(e){}
+  try{ if(localStorage.getItem(K)) return; }catch(e){}
   var me=document.currentScript||{}, ds=me.dataset||{};
   var subject=ds.subject||'', game=ds.game||document.title||location.pathname;
   var REG=["الرياض","مكة المكرمة (جدة، مكة، الطائف)","المدينة المنورة","القصيم","المنطقة الشرقية (الدمام، الأحساء)","عسير (أبها)","تبوك","حائل","الحدود الشمالية","جازان","نجران","الباحة","الجوف"];
@@ -17,8 +17,34 @@
   '.sv-stars{display:flex;justify-content:center;gap:6px}.sv-stars button{border:0;background:none;font-size:36px;color:#ddd;cursor:pointer;padding:0 2px}.sv-stars button.on{color:#f5b301}'+
   '.sv-go{width:100%;margin-top:14px;border:0;border-radius:16px;padding:13px;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#4BA46E,#2e8b57);cursor:pointer}'+
   '.sv-later{display:block;margin:10px auto 0;border:0;background:none;color:#888;font-size:15px;text-decoration:underline;cursor:pointer}.sv-end{text-align:center;color:#888;font-size:13px;margin-top:10px;line-height:1.8}.sv-tag{display:inline-block;background:#e8f7ee;color:#2e7d4f;border-radius:30px;padding:5px 13px;font-size:15px}';
+  css+='#sv-fab{position:fixed;left:10px;bottom:52px;z-index:2147483646;border:0;border-radius:30px;padding:5px 10px;font:700 12px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80;background:rgba(255,255,255,.88);box-shadow:0 2px 8px #0002;opacity:.9;cursor:pointer;direction:rtl}'+
+  '#sv-tip{position:fixed;left:10px;right:10px;bottom:52px;z-index:2147483646;max-width:360px;margin:0 auto;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:11px 14px;direction:rtl;text-align:center;font:700 15px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
+  '#sv-tip .sv-tb{display:flex;gap:8px;justify-content:center;margin-top:8px}#sv-tip button{border:0;border-radius:14px;padding:7px 14px;font:inherit;cursor:pointer}#sv-tip .y{background:#4BA46E;color:#fff}#sv-tip .n{background:#eee;color:#555}#sv-tip .x{position:absolute;top:4px;left:8px;background:none;color:#999;padding:0 4px;font-size:18px}';
+  var styled=false;
+  function addCss(){ if(styled)return; styled=true; var st=document.createElement('style');st.textContent=css;document.head.appendChild(st); }
+  function fab(){
+    addCss(); if(document.getElementById('sv-fab'))return;
+    var b=document.createElement('button');b.id='sv-fab';b.type='button';b.textContent='⭐ رأيكم يهمنا';
+    b.onclick=function(){ var t=document.getElementById('sv-tip'); if(t)t.remove(); build(); };
+    document.body.appendChild(b);
+  }
+  function tip(){
+    try{ if(localStorage.getItem(K)) return; if(+(localStorage.getItem(L)||0)>=3) return; }catch(e){}
+    if(document.getElementById('sv-ov')||document.getElementById('sv-tip'))return;
+    addCss(); var t=document.createElement('div');t.id='sv-tip';
+    t.innerHTML='<button type="button" class="x" aria-label="إغلاق">×</button>انتهيتم من اللعب؟ يشرفنا تقييمكم ⭐<div class="sv-tb"><button type="button" class="y">قيّم الآن</button><button type="button" class="n">لاحقًا</button></div>';
+    var later=function(){try{localStorage.setItem(L,+(localStorage.getItem(L)||0)+1)}catch(e){}t.remove()};
+    t.querySelector('.x').onclick=later; t.querySelector('.n').onclick=later;
+    t.querySelector('.y').onclick=function(){t.remove();build()};
+    document.body.appendChild(t);
+  }
+  // بعد اللعب: بعد ٤ دقائق على الأقل وتفاعل كافٍ (٢٠ ضغطة)
+  var taps=0, t0=Date.now(), asked=false;
+  function maybe(){ if(asked)return; if(taps>=20&&Date.now()-t0>=240000){asked=true;tip();} }
+  document.addEventListener('pointerdown',function(){taps++;maybe()},true);
+  setInterval(maybe,30000);
   function build(){
-    var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+    addCss(); if(document.getElementById('sv-ov'))return;
     var ov=document.createElement('div');ov.id='sv-ov';
     ov.innerHTML='<div id="sv-c"><div class="sv-dua"><b>🤲 اللهم وفّق أبناءنا وبناتنا</b>وارزقهم أعلى الدرجات، والفهم والحفظ، وبارك لهم في علمهم وأوقاتهم، واجعلهم قرّة أعين لوالديهم</div>'+
     '<h2>يشرفنا مشاركتكم 🌸</h2><div class="sv-sub">دقيقة واحدة فقط… ورأيكم يساعدنا نخدم أبناءنا أكثر</div>'+
@@ -29,7 +55,7 @@
     '<div class="sv-q"><label class="sv-t">كيف كانت تجربة ابنكم/ابنتكم؟</label><div class="sv-stars">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-v="'+i+'">★</button>'}).join('')+'</div></div>'+
     '<div class="sv-q"><label class="sv-t">هل ساعدت اللعبة على الفهم والمراجعة؟</label>'+chips('hp',HP)+'</div>'+
     '<div class="sv-q"><label class="sv-t">كلمة أو اقتراح <span class="sv-o">(اختياري)</span></label><textarea id="sv-msg" rows="2" placeholder="اكتبوا ما تحبون…"></textarea></div>'+
-    '<button type="button" class="sv-go">إرسال 💚</button><button type="button" class="sv-later">لاحقًا، أبدأ اللعب الآن</button>'+
+    '<button type="button" class="sv-go">إرسال 💚</button><button type="button" class="sv-later">لاحقًا</button>'+
     '<div class="sv-end">شكرًا لكم، جزاكم الله خيرًا 🤲<br>لا تنسونا من دعوة بظهر الغيب</div></div>';
     ['keydown','keyup','keypress','wheel','touchmove','pointerdown','mousedown'].forEach(function(e){ov.addEventListener(e,function(ev){ev.stopPropagation()})});
     document.body.appendChild(ov);
@@ -48,9 +74,9 @@
       fetch('https://submit.jotform.com/submit/'+FORM,{method:'POST',mode:'no-cors',body:f}).then(function(){
         try{localStorage.setItem(K,'1')}catch(e){}
         c.innerHTML='<div class="sv-dua" style="font-size:18px"><b>وصلنا رأيكم 💚</b>شكرًا لكم، جزاكم الله خيرًا<br>وفّق الله أبناءكم لأعلى الدرجات 🤲</div><button type="button" class="sv-go">ابدأ اللعب 🎮</button>';
-        c.querySelector('.sv-go').onclick=function(){ov.remove()};
+        c.querySelector('.sv-go').onclick=function(){ov.remove()};var f2=document.getElementById('sv-fab');if(f2)f2.remove();
       }).catch(function(){ov.querySelector('.sv-sub').textContent='تعذّر الإرسال، تأكدوا من الإنترنت وحاولوا مرة ثانية'});
     };
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fab);else fab();
 })();
