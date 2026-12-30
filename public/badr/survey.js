@@ -31,6 +31,14 @@
     var IC=['⭐','💡','🌸'],k=0,ic=b.querySelector('.ic');
     function dance(){k=(k+1)%IC.length;ic.textContent=IC[k];b.classList.remove('dance');void b.offsetWidth;b.classList.add('dance');}
     setTimeout(function(){b.classList.add('dance')},1200); setInterval(dance,4000);
+    /* لا يغطي أزرار اللعبة: إن كان تحته زر أو رابط يختفي حتى يتفرّغ المكان */
+    function under(){ if(!document.body.contains(b))return; var r=b.getBoundingClientRect(),hit=false; b.style.visibility='hidden';
+      var pts=[[r.left+4,r.top+r.height/2],[r.right-4,r.top+r.height/2],[r.left+r.width/2,r.top+4],[r.left+r.width/2,r.bottom-4]];
+      for(var i=0;i<pts.length&&!hit;i++){ var el=document.elementFromPoint(pts[i][0],pts[i][1]);
+        while(el&&el!==document.body&&el!==document.documentElement){ var cs=getComputedStyle(el);
+          if(el.matches('button,a,input,select,[onclick],[role=button],.btn')&&cs.visibility!=='hidden'&&+cs.opacity>0.05){hit=true;break} el=el.parentElement; } }
+      b.style.visibility=hit?'hidden':'visible'; }
+    setInterval(under,700); setTimeout(under,300);
     b.onclick=function(){ var t=document.getElementById('sv-tip'); if(t)t.remove(); build(); };
     document.body.appendChild(b);
   }
