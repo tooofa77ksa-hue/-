@@ -17,14 +17,20 @@
   '.sv-stars{display:flex;justify-content:center;gap:6px}.sv-stars button{border:0;background:none;font-size:36px;color:#ddd;cursor:pointer;padding:0 2px}.sv-stars button.on{color:#f5b301}'+
   '.sv-go{width:100%;margin-top:14px;border:0;border-radius:16px;padding:13px;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#4BA46E,#2e8b57);cursor:pointer}'+
   '.sv-later{display:block;margin:10px auto 0;border:0;background:none;color:#888;font-size:15px;text-decoration:underline;cursor:pointer}.sv-end{text-align:center;color:#888;font-size:13px;margin-top:10px;line-height:1.8}.sv-tag{display:inline-block;background:#e8f7ee;color:#2e7d4f;border-radius:30px;padding:5px 13px;font-size:15px}';
-  css+='#sv-fab{position:fixed;left:10px;bottom:52px;z-index:2147483646;border:0;border-radius:30px;padding:5px 10px;font:700 12px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80;background:rgba(255,255,255,.88);box-shadow:0 2px 8px #0002;opacity:.9;cursor:pointer;direction:rtl}'+
+  css+='#sv-fab{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2147483646;display:flex;align-items:center;gap:4px;border:2px solid #f3cf7a;border-radius:30px;padding:3px 11px 3px 8px;font:800 14px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80;background:#fff;box-shadow:0 3px 12px #0003;cursor:pointer;direction:rtl;-webkit-tap-highlight-color:transparent}'+
+  '#sv-fab .ic{font-size:20px;display:inline-block}#sv-fab.dance{animation:svb 1.2s ease-in-out}#sv-fab.dance .ic{animation:svd 1.2s ease-in-out}'+
+  '@keyframes svd{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-20deg) scale(1.35)}40%{transform:rotate(18deg) scale(1.2)}60%{transform:rotate(-12deg) scale(1.3)}80%{transform:rotate(8deg) scale(1.1)}}'+
+  '@keyframes svb{0%,100%{transform:translateY(0)}30%{transform:translateY(5px)}60%{transform:translateY(0)}75%{transform:translateY(3px)}}'+
   '#sv-tip{position:fixed;left:10px;right:10px;bottom:52px;z-index:2147483646;max-width:360px;margin:0 auto;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:11px 14px;direction:rtl;text-align:center;font:700 15px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
   '#sv-tip .sv-tb{display:flex;gap:8px;justify-content:center;margin-top:8px}#sv-tip button{border:0;border-radius:14px;padding:7px 14px;font:inherit;cursor:pointer}#sv-tip .y{background:#4BA46E;color:#fff}#sv-tip .n{background:#eee;color:#555}#sv-tip .x{position:absolute;top:4px;left:8px;background:none;color:#999;padding:0 4px;font-size:18px}';
   var styled=false;
   function addCss(){ if(styled)return; styled=true; var st=document.createElement('style');st.textContent=css;document.head.appendChild(st); }
   function fab(){
     addCss(); if(document.getElementById('sv-fab'))return;
-    var b=document.createElement('button');b.id='sv-fab';b.type='button';b.textContent='⭐ رأيكم يهمنا';
+    var b=document.createElement('button');b.id='sv-fab';b.type='button';b.innerHTML='<span class="ic">⭐</span>نرجو تقييمكم';
+    var IC=['⭐','💡','🌸'],k=0,ic=b.querySelector('.ic');
+    function dance(){k=(k+1)%IC.length;ic.textContent=IC[k];b.classList.remove('dance');void b.offsetWidth;b.classList.add('dance');}
+    setTimeout(function(){b.classList.add('dance')},1200); setInterval(dance,4000);
     b.onclick=function(){ var t=document.getElementById('sv-tip'); if(t)t.remove(); build(); };
     document.body.appendChild(b);
   }
