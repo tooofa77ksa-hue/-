@@ -248,3 +248,5 @@ body.m-blank .chk,body.m-blank .tfb,body.m-blank .fixbar{display:none!important}
 body.m-blank input.bl,body.m-blank select.bl{pointer-events:none;background:none}
 body.m-sharh .fixbar{display:none}
 body.pr-mine .ex,body.pr-mine .chk,body.pr-mine .tfb{display:none!important}
+
+@media print{body.pr-student .page,body.pr-mine .page{break-after:auto!important;page-break-after:auto!important}body.pr-student .frame,body.pr-mine .frame{border:0;padding:0}body.pr-student .next,body.pr-mine .next,body.pr-student .pno,body.pr-mine .pno{display:none}body.pr-student .page:first-of-type .frame{border:0}body.pr-student .it,body.pr-mine .it,body.pr-student .part,body.pr-student tr{break-inside:avoid;page-break-inside:avoid}body.pr-student .qrow,body.pr-mine .qrow{break-after:avoid;page-break-after:avoid}body.pr-student .sech,body.pr-student .subh{break-after:avoid;page-break-after:avoid}}
