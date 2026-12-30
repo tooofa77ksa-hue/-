@@ -440,5 +440,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)engineOff()
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(location.hash==='#debug'){window.__G=G;window.__S=S;window.__R=()=>R}
 </script>
+<script src="../../survey.js" data-subject="رياضيات"></script>
 </body>
 </html>
