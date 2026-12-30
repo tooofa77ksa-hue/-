@@ -21,13 +21,13 @@
   '#sv-fab .ic{font-size:20px;display:inline-block}#sv-fab.dance{animation:svb 1.2s ease-in-out}#sv-fab.dance .ic{animation:svd 1.2s ease-in-out}'+
   '@keyframes svd{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-20deg) scale(1.35)}40%{transform:rotate(18deg) scale(1.2)}60%{transform:rotate(-12deg) scale(1.3)}80%{transform:rotate(8deg) scale(1.1)}}'+
   '@keyframes svb{0%,100%{transform:translateY(0)}30%{transform:translateY(5px)}60%{transform:translateY(0)}75%{transform:translateY(3px)}}'+
-  '#sv-tip{position:fixed;left:10px;right:10px;bottom:52px;z-index:2147483646;max-width:360px;margin:0 auto;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:11px 14px;direction:rtl;text-align:center;font:700 15px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
+  '#sv-tip{position:fixed;left:8px;bottom:52px;z-index:2147483646;width:auto;max-width:230px;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:7px 10px 8px;direction:rtl;text-align:center;font:700 13px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
   '#sv-tip{animation:svIn .55s cubic-bezier(.2,1.4,.4,1) both}#sv-tip.out{animation:svOut .35s ease both}'+
   '@keyframes svIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes svOut{to{transform:scale(.3);opacity:0}}'+
-  '.sv-hi{font-size:40px;line-height:1;margin:2px 0 4px}.sv-flower{display:inline-block;animation:svBloom 1.6s ease-in-out infinite}.sv-hand{display:inline-block;transform-origin:70% 80%;animation:svWave 1.1s ease-in-out infinite}'+
+  '.sv-hi{font-size:24px;line-height:1;margin:0 0 2px}.sv-flower{display:inline-block;animation:svBloom 1.6s ease-in-out infinite}.sv-hand{display:inline-block;transform-origin:70% 80%;animation:svWave 1.1s ease-in-out infinite}'+
   '@keyframes svBloom{0%,100%{transform:scale(.85) rotate(0)}50%{transform:scale(1.15) rotate(25deg)}}@keyframes svWave{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(16deg)}80%{transform:rotate(-6deg)}}'+
-  '.sv-hit{font-size:17px;font-weight:800}.sv-hs{font-size:13px;color:#777;font-weight:500}'+
-  '#sv-tip .sv-tb{display:flex;gap:8px;justify-content:center;margin-top:8px}#sv-tip button{border:0;border-radius:14px;padding:7px 14px;font:inherit;cursor:pointer}#sv-tip .y{background:#4BA46E;color:#fff}#sv-tip .n{background:#eee;color:#555}#sv-tip .x{position:absolute;top:4px;left:8px;background:none;color:#999;padding:0 4px;font-size:18px}';
+  '.sv-hit{font-size:13.5px;font-weight:800}.sv-hs{display:none}'+
+  '#sv-tip .sv-tb{display:flex;gap:6px;justify-content:center;margin-top:5px}#sv-tip button{border:0;border-radius:12px;padding:4px 10px;font:inherit;cursor:pointer}#sv-tip .y{background:#4BA46E;color:#fff}#sv-tip .n{background:#eee;color:#555}#sv-tip .x{position:absolute;top:4px;left:8px;background:none;color:#999;padding:0 4px;font-size:18px}';
   var styled=false;
   function addCss(){ if(styled)return; styled=true; var st=document.createElement('style');st.textContent=css;document.head.appendChild(st); }
   function fab(){
@@ -59,12 +59,12 @@
     t.querySelector('.x').onclick=later; t.querySelector('.n').onclick=later;
     t.querySelector('.y').onclick=function(){t.remove();build()};
     document.body.appendChild(t);
-    setTimeout(function(){ if(document.body.contains(t)) close(); },15000);
+    setTimeout(function(){ if(document.body.contains(t)) close(); },8000);
   }
   // التقييم داخل اللعبة (أمر أم بدر ٣٠ ديسمبر): يد تلوّح ووردة تنفتح
   var taps=0, t0=Date.now(), asked=0;
-  // أثناء اللعب: مرة بعد دقيقتين و١٥ ضغطة، ومرة ثانية بعد ٨ دقائق
-  function maybe(){ var m=Date.now()-t0; if(asked===0&&taps>=15&&m>=120000){asked=1;tip();} else if(asked===1&&taps>=40&&m>=480000){asked=2;tip();} }
+  // أثناء اللعب: مرة واحدة فقط بعد دقيقتين و١٥ ضغطة، صغيرة في الزاوية، وتختفي بعد ٨ ثوانٍ (لا تزعج اللاعب)
+  function maybe(){ var m=Date.now()-t0; if(asked===0&&taps>=15&&m>=120000){asked=1;tip();} }
   document.addEventListener('pointerdown',function(){taps++;maybe()},true);
   setInterval(maybe,30000);
   function build(){
