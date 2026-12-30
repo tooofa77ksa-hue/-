@@ -215,4 +215,5 @@ document.getElementById('chk').onclick=()=>{check(cur());const f=cur().querySele
 document.getElementById('re').onclick=()=>{reset(cur());scrollTo(0,0)};
 document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p,keep=M;M=p==='sol'?'solved':p==='cur'?M:'blank';show();const sh=cur();sh.classList.toggle('bwprint',p==='bw');sh.classList.toggle('colorprint',p==='col');
  setTimeout(()=>{window.print();sh.classList.remove('bwprint','colorprint');M=keep;show()},100)});
-</script></body></html>
+</script><script src="../../survey.js" data-subject="لغتي"></script>
+</body></html>

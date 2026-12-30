@@ -373,4 +373,5 @@ document.getElementById('re').onclick=()=>{reset(cur());scrollTo(0,0)};
 document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p;const keep=M;let target=p==='bw'||p==='col'?'blank':p==='sol'?'solved':M;M=target;show();const sh=cur();sh.classList.toggle('colorprint',p==='col');
  document.getElementById('pg').textContent='@page{size:A4;margin:16mm 20mm 16mm 16mm}'+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
  setTimeout(()=>{window.print();sh.classList.remove('colorprint');document.getElementById('pg').textContent='';M=keep;show()},80)});
-</script></body></html>
+</script><script src="../survey.js" data-subject="رياضيات"></script>
+</body></html>
