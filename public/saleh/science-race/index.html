@@ -3563,7 +3563,8 @@ window.__sibaq = { bank: BANK, state: function(){ return R; }, engine: function(
   window.__radio={ songs:SONGS, state:function(){ return au?{src:au.src.split('/').pop(),paused:au.paused,t:au.currentTime}:null; } };
 })();
 </script>
-<!--UPD--><script>/* الاستبيان بزر فقط (أم بدر: «رتب الواجهة، اللي يفتحها ما يتضايق منها») */
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.svbtn');if(!b||document.getElementById('sv-ov'))return;try{if(localStorage.getItem('sv1448_done')){b.textContent='💚 وصلنا رأيكم، جزاكم الله خيرًا';return}localStorage.removeItem('sv1448_later')}catch(x){}var s=document.createElement('script');s.src='../survey.js';s.dataset.subject='علوم';s.dataset.game='سباق مركزي العلوم';s.onerror=function(){b.textContent='تعذّر الفتح، حاولوا مرة ثانية'};document.body.appendChild(s)});</script><!--/UPD-->
+<!--UPD--><style>@media (max-height:620px){.stage{height:20vh;min-height:110px}}:is(#s-home,#s-sex) .brand{margin-top:34px}html:not(:has(#s-home:not([hidden]),#s-sex:not([hidden]),#s-result:not([hidden]))) :is(#sv-fab,#sv-tip){display:none!important}</style><script src="../survey.js" data-subject="علوم" data-game="سباق مركزي العلوم"></script>
+<script>/* الأزرار داخل الصفحة تفتح نفس الاستبيان الموحّد (زر الزاوية من survey.js، ويختفي وقت السباق) */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.svbtn'),f;if(!b||document.getElementById('sv-ov'))return;if(f=document.getElementById('sv-fab'))return f.click();var d=0;try{d=localStorage.getItem('sv1448_done')}catch(x){}b.textContent=d?'💚 وصلنا رأيكم، جزاكم الله خيرًا':'تعذّر الفتح، حدّثوا الصفحة';});</script><!--/UPD-->
 </body>
 </html>
