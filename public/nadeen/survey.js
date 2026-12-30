@@ -49,16 +49,15 @@
     document.body.appendChild(b);
   }
   function tip(){
-    try{ if(localStorage.getItem(K)) return; if(+(localStorage.getItem(L)||0)>=3) return; }catch(e){}
+    try{ if(localStorage.getItem(K)) return; }catch(e){}
     if(document.getElementById('sv-ov')||document.getElementById('sv-tip'))return;
     addCss(); var t=document.createElement('div');t.id='sv-tip';
-    t.innerHTML='<button type="button" class="x" aria-label="إغلاق">×</button><div class="sv-hi"><span class="sv-flower">🌸</span><span class="sv-hand">👋</span></div>'+
+    t.innerHTML='<div class="sv-hi"><span class="sv-flower">🌸</span><span class="sv-hand">👋</span></div>'+
       '<div class="sv-hit">هاي! يشرفني تقييمكم هنا ⭐</div><div class="sv-hs">رأيكم يساعدنا نخدم أبناءنا أكثر</div>'+
-      '<div class="sv-tb"><button type="button" class="y">قيّم الآن 💚</button><button type="button" class="n">لاحقًا</button></div>';
+      '<div class="sv-tb"><button type="button" class="y">قيّم الآن 💚</button></div>';
     var close=function(){t.classList.add('out');setTimeout(function(){t.remove()},350)};
     var later=function(){try{localStorage.setItem(L,+(localStorage.getItem(L)||0)+1)}catch(e){}close()};
-    t.querySelector('.x').onclick=later; t.querySelector('.n').onclick=later;
-    t.querySelector('.y').onclick=function(){t.remove();build()};
+    t.querySelector('.y').onclick=function(){t.style.display='none';build();var w=setInterval(function(){if(!document.getElementById('sv-ov')){clearInterval(w);var done=false;try{done=!!localStorage.getItem(K)}catch(e){}if(done)t.remove();else t.style.display='';}},700);};
     document.body.appendChild(t);
     // لا تختفي وحدها (أم بدر): تبقى على الجنب وتنتقل يمين ثم يسار كل ٨ ثوانٍ
     var side=0; var mv=setInterval(function(){ if(!document.body.contains(t)){clearInterval(mv);return;} side=1-side; t.classList.toggle('r',side===1); },8000);
