@@ -711,6 +711,6 @@ hud();lobby();
 var hi=cheer('start');if(hi)setTimeout(function(){toast(hi)},500);
 })();
 </script>
-<script src="../survey.js" data-subject="إنجليزي"></script><style>#sv-fab{top:auto!important;right:auto!important;left:10px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}</style>
+<script src="../survey.js" data-subject="إنجليزي"></script><style>/* زر التقييم فوق يمين تحت الشريط في مكان فارغ */#sv-fab{position:absolute!important;top:calc(74px + env(safe-area-inset-top))!important;right:14px!important;z-index:4!important}body:has(#sv-fab)>main{margin-top:50px}</style>
 </body>
 </html>
