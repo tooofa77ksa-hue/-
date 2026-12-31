@@ -143,6 +143,8 @@ function doPrint(mode){
   window.addEventListener('afterprint', off);
   setTimeout(function(){ window.print(); setTimeout(function(){ if (!window.matchMedia || !matchMedia('print').matches) off(); }, 1500); }, 60);
 }
+window.addEventListener('beforeprint', function(){ if (!/\bpr-(student|sharh|mine)\b/.test(document.body.className)) document.body.classList.add('pr-student', 'pr-auto'); });
+window.addEventListener('afterprint', function(){ if (document.body.classList.contains('pr-auto')) document.body.classList.remove('pr-student', 'pr-auto'); });
 $('#pStudent').addEventListener('click', function(){ doPrint('pr-student'); });
 $('#pStudentC').addEventListener('click', function(){ doPrint('pr-student'); document.body.classList.add('pr-color'); window.addEventListener('afterprint', function o(){ document.body.classList.remove('pr-color'); window.removeEventListener('afterprint', o); }); });
 $('#pSharh').addEventListener('click', function(){ doPrint('pr-sharh'); });

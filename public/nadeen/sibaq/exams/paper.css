@@ -152,7 +152,7 @@ input.bl.bad,select.bl.bad{background:#ffd1d1}
 .done{max-width:800px;margin:6px auto 20px;background:#fff;border:3px solid #4BA46E;border-radius:16px;padding:14px;text-align:center;font-size:16px}
 .credit{max-width:800px;margin:0 auto 30px;text-align:center;font-size:12px;color:#455a64;font-weight:400}
 /* ---------- الطباعة ---------- */
-@page{size:A4;margin:15mm 18mm 15mm 15mm}
+@page{size:A4;margin:12mm}
 @media print{
   .hub,.hubbox,.fixbar{display:none!important}
   body{background:#fff;font-size:11.6px;line-height:1.45}
@@ -253,3 +253,6 @@ body.pr-mine .ex,body.pr-mine .chk,body.pr-mine .tfb{display:none!important}
 
 .hfig{margin:0;text-align:center}.hfig figcaption{font-size:.8em;color:#455a64;font-weight:700;margin-top:2px}
 .match{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}.match .m2 select.bl{min-width:4em}
+
+/* طباعة سفاري المباشرة = ورقة الطالبة الفارغة (أمر أم بدر ٣١ ديسمبر) */
+@media print{body:not(.pr-sharh):not(.pr-mine) .ex,body:not(.pr-sharh):not(.pr-mine) .ma,body:not(.pr-sharh):not(.pr-mine) .tfb,body:not(.pr-sharh):not(.pr-mine) .tfv,body:not(.pr-sharh):not(.pr-mine) .ans-only,body:not(.pr-sharh):not(.pr-mine) .lv{display:none!important}body:not(.pr-sharh):not(.pr-mine) input.bl,body:not(.pr-sharh):not(.pr-mine) select.bl{color:transparent!important;background:none!important;-webkit-appearance:none;appearance:none}body:not(.pr-sharh):not(.pr-mine) .opt{background:#fff!important;text-decoration:none!important}body:not(.pr-sharh):not(.pr-mine) .hdr .md-only{display:none}}
