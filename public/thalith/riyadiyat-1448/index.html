@@ -196,6 +196,13 @@ body.view{margin:0;background:linear-gradient(180deg,#eef3ff,#f7f9fc 340px);font
 .verdict.y{background:linear-gradient(135deg,#fff6d6,#ffe9a8);border:1.5px solid #f0b429;color:#6b4a00}
 .verdict.n{background:#fff0f0;border:1.5px solid #f2a2a2;color:#8a1010}
 .verdict b{color:#0b6b2f}
+/* 🔔 أمر ٣١ ديسمبر: التقييم صغير لا يغطي ولا يتكدس */
+.verdict.y,.verdict.n{background:none!important;border:0!important;padding:0 2px!important;margin:2px 0!important;font-size:12.5px!important;line-height:1.5!important}
+.verdict.y{color:#0b6b2f!important}.verdict.n{color:#a00!important}
+.verdict.s{font-size:13px;padding:2px 8px}
+#toast{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;z-index:9999;max-width:min(62vw,300px);font:700 13px/1.5 "Baloo",sans-serif;padding:6px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s;background:#fff7d6;border:1.5px solid #f0b429;color:#6b4a00}
+#toast.on{opacity:1;transform:none}
+@media print{#toast{display:none!important}}
 .checkbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px;background:rgba(255,255,255,.95);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
 .checkbar button{font:800 17px "Baloo";border:0;border-radius:14px;padding:10px 22px;color:#fff;background:linear-gradient(135deg,#c2410c,#ea580c);cursor:pointer}
 .checkbar button.re{background:#64748b;font-size:14px;padding:8px 14px}
@@ -346,6 +353,7 @@ function initLive(sh){if(sh.dataset.ready)return;sh.dataset.ready=1;
    const i=document.createElement(grp.length>1?'textarea':'input');i.className='lin wide gq';i.dataset.ans=grp.map(x=>x.textContent.trim()).join(' ');if(grp.length>1){i.rows=grp.length;i.dataset.multi=1}d.replaceWith(i);grp.slice(1).forEach(x=>{const e=document.createElement('div');e.className='dl';x.replaceWith(e)})});
 }
 function group(el){return el.closest('tr.q')||el.closest('.wq')||el.closest('.match')}
+function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function check(sh){sh.classList.add('checked');sh.querySelectorAll('.verdict').forEach(v=>v.remove());const res=new Map();
  sh.querySelectorAll('.gq').forEach(el=>{const g=group(el);if(!g)return;let ok,ans='';
   if(el.classList.contains('opts')){const sel=el.querySelector('td.opt.sel');const good=el.querySelector('td.opt[data-ok="1"]');el.querySelectorAll('td').forEach(t=>t.classList.remove('good','badsel'));good.classList.add('good');good.previousElementSibling.classList.add('good');ok=!!sel&&sel===good;if(sel&&!ok){sel.classList.add('badsel');sel.previousElementSibling.classList.add('badsel')}ans=good.previousElementSibling.textContent+') '+good.textContent}
@@ -354,7 +362,7 @@ function check(sh){sh.classList.add('checked');sh.querySelectorAll('.verdict').f
   else{ok=same(el.value,el.dataset.ans);ans=el.dataset.ans;el.classList.toggle('ok',ok);el.classList.toggle('no',!ok)}
   const r=res.get(g)||{ok:true,ans:[]};r.ok=r.ok&&ok;if(!ok)r.ans.push(ans);res.set(g,r)});
  let good=0;res.forEach((r,g)=>{if(r.ok)good++;const v=document.createElement('div');v.className='verdict '+(r.ok?'y':'n');
-  const ex0=g.querySelector('.exp[data-y]')||(g.matches('.match')&&g.nextElementSibling&&g.nextElementSibling.dataset?g.nextElementSibling:null);const yy=ex0&&ex0.dataset.y?ex0.dataset.y:'';v.innerHTML=r.ok?(yy?'🌟 <b>ما شاء الله عليكِ!</b> جاوبتِ صح لأنكِ '+yy.replace(/^\S/,c=>c)+' ركّزتِ فوصلتِ بتوفيق الله 🤍':'🌟 <b>ما شاء الله عليكِ!</b> إجابتكِ صحيحة، ركّزتِ فوصلتِ بتوفيق الله. اقرئي الشرح تحت لتثبت الطريقة.'):'↩️ قريبة! الإجابة الصحيحة: <b>'+r.ans.join(' · ')+'</b>. اقرئي الشرح تحت خطوة خطوة، وجرّبي مرة ثانية.';
+  const ex0=g.querySelector('.exp[data-y]')||(g.matches('.match')&&g.nextElementSibling&&g.nextElementSibling.dataset?g.nextElementSibling:null);const yy=ex0&&ex0.dataset.y?ex0.dataset.y:'';v.innerHTML=r.ok?(yy?'✅ صح لأنكِ '+yy:'✅ صح · اقرئي الشرح تحت'):'↩️ الصحيح: <b>'+r.ans.join(' · ')+'</b> · اقرئي الشرح تحت';
   const tgt=g.matches('tr.q')?g.querySelector('td.qc'):g;const ex=g.matches('.match')?null:tgt.querySelector('.exp');if(ex)ex.before(v);else if(g.matches('.match'))g.after(v);else tgt.appendChild(v)});
  document.getElementById('score').textContent=`${'٠١٢٣٤٥٦٧٨٩'.split('').reduce((s,d,i)=>s.replaceAll(String(i),d),good+' من '+res.size)} صحيحة`;}
 function reset(sh){sh.classList.remove('checked');sh.querySelectorAll('.verdict').forEach(v=>v.remove());sh.querySelectorAll('.sel,.good,.badsel').forEach(x=>x.classList.remove('sel','good','badsel'));sh.querySelectorAll('input.lin,textarea.lin').forEach(i=>{i.value='';i.classList.remove('ok','no')});sh.querySelectorAll('select.msel').forEach(s=>{s.value='';s.style.borderColor=''});document.getElementById('score').textContent=''}
@@ -368,10 +376,9 @@ function show(){document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!==`
 document.querySelectorAll('.ex button').forEach(b=>b.onclick=()=>{E=b.dataset.e;show();scrollTo(0,0)});
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{M=b.dataset.m;show()});
 addEventListener('resize',fit);show();
-document.getElementById('chk').onclick=()=>{check(cur());const f=cur().querySelector('.verdict');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('chk').onclick=()=>{check(cur());{const sc=document.getElementById('score').textContent;const all=cur().querySelectorAll('.verdict.n').length===0;toast(all?'🌟 ما شاء الله عليكِ! '+sc:'✅ '+sc+' · اقرئي الشرح تحت كل سؤال')};const f=cur().querySelector('.verdict');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('re').onclick=()=>{reset(cur());scrollTo(0,0)};
 document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p;const keep=M;let target=p==='bw'||p==='col'?'blank':p==='sol'?'solved':M;M=target;show();const sh=cur();sh.classList.toggle('colorprint',p==='col');
  document.getElementById('pg').textContent='@page{size:A4;margin:16mm 20mm 16mm 16mm}'+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
  setTimeout(()=>{window.print();sh.classList.remove('colorprint');document.getElementById('pg').textContent='';M=keep;show()},80)});
-</script><script src="../survey.js" data-subject="رياضيات"></script>
-</body></html>
+</script></body></html>

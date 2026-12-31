@@ -23,6 +23,7 @@
   '@keyframes svb{0%,100%{transform:translateY(0)}30%{transform:translateY(5px)}60%{transform:translateY(0)}75%{transform:translateY(3px)}}'+
   '#sv-tip{position:fixed;left:8px;right:auto;bottom:52px;transition:left .8s ease,right .8s ease;z-index:2147483646;width:auto;max-width:230px;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:7px 10px 8px;direction:rtl;text-align:center;font:700 13px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
   '#sv-tip.r{left:auto;right:8px}'+
+  '#sv-tip,#sv-tip.r{left:auto!important;right:8px!important;bottom:auto!important;top:calc(52px + env(safe-area-inset-top))!important;transition:none!important;max-width:200px!important;font-size:12.5px!important}'+
   '#sv-tip{animation:svIn .55s cubic-bezier(.2,1.4,.4,1) both}#sv-tip.out{animation:svOut .35s ease both}'+
   '@keyframes svIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes svOut{to{transform:scale(.3);opacity:0}}'+
   '.sv-hi{font-size:24px;line-height:1;margin:0 0 2px}.sv-flower{display:inline-block;animation:svBloom 1.6s ease-in-out infinite}.sv-hand{display:inline-block;transform-origin:70% 80%;animation:svWave 1.1s ease-in-out infinite}'+

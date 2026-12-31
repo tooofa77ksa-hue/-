@@ -79,6 +79,9 @@ footer a{color:var(--pri);font-weight:700}
 .mdjx .kr{color:#d0021b}.mdjx .wy{color:#b35c00}.mdjx ul{margin:2px 0;padding-right:18px}
 .mdjx .ls{display:inline-block;background:#e8f1ff;color:#1b3f8f;border:1px solid #9db8ef;border-radius:20px;padding:0 10px;font-size:.82rem}
 .mdjok{display:block;font-size:1.02rem}
+</style><style id="toastcss">
+#toast{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;z-index:9999;max-width:min(70vw,300px);font:700 12.5px/1.5 inherit;padding:6px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:none}#toast.y{background:#fff7d6;border:1.5px solid #f0b429;color:#6b4a00}#toast.n{background:#fff0f0;border:1.5px solid #f2a2a2;color:#8a1010}
 </style></head>
 <body>
 <div class="wrap" id="app"></div>
@@ -118,7 +121,7 @@ function station(k){
   const s=skillOf(k);
   app.innerHTML=`<button class="back" onclick="home()">→ الجزيرة</button>
   <div class="card"><div style="font-size:2rem">${s.icon}</div><h2 style="margin:.2rem 0">${esc(s.name)}</h2>
-  ${(s.rules||[]).map(r=>`<div class="rule">${esc(r.text)}${r.ex&&r.ex.length?`<div>${r.ex.map(e=>`<span class="ex">${esc(e)}</span>`).join("")}</div>`:""}${r.p?`${r.p?`${r.p?`<div class="pg">📖 كتاب لغتي ص ${ar(r.p)}</div>`:""}`:""}`:""}</div>`).join("")||'<p class="pg">نتعلّمها من الأسئلة مباشرة، وكل سؤال عليه صفحة الكتاب.</p>'}
+  ${(s.rules||[]).map(r=>`<div class="rule">${esc(r.text)}${r.ex&&r.ex.length?`<div>${r.ex.map(e=>`<span class="ex">${esc(e)}</span>`).join("")}</div>`:""}${r.p?`<div class="pg">📖 كتاب لغتي ص ${ar(r.p)}</div>`:""}</div>`).join("")||'<p class="pg">نتعلّمها من الأسئلة مباشرة، وكل سؤال عليه صفحة الكتاب.</p>'}
   </div>
   <button class="big" onclick="play('${k}')">🎮 العبي (${ar(k==='mdj1448mk2'?qsOf(k).length:Math.min(8,qsOf(k).length))} أسئلة)</button>
   <p class="pg center">✍️ بعد اللعب: اكتبي ٣ أمثلة من الكتاب في دفترك.</p>${FOOT}`;
@@ -148,7 +151,7 @@ function ask(){
   if(q.t==="card"){
     app.innerHTML=head+`<div class="card">${pas}<div class="q">${esc(q.q).replace(/\n/g,"<br>")}</div><p class="pg">فكّري أو اكتبي الجواب في دفترك، ثم اكشفيه.</p>
     <button class="big alt" id="rv">👀 اكشفي الجواب</button><div class="reveal" id="ans">${esc(q.a)}</div>
-    <div class="fb ok" id="why" style="display:none">${q.y?"<b>✅ إذا كانت إجابتكِ مثلها: ما شاء الله عليكِ! "+esc(q.y)+"</b><br>":""}${q.why?esc(q.why)+"<br>":""}${q.p?`<span class="pg">📖 ص ${ar(q.p)}</span>`:""}${q.xh||""}</div>
+    <div class="fb ok" id="why" style="display:none">${q.why?esc(q.why)+"<br>":""}${q.p?`<span class="pg">📖 ص ${ar(q.p)}</span>`:""}${q.xh||""}</div>
     <div class="row" id="self" style="display:none;margin-top:10px"><button class="big" onclick="mark(true)">✅ عرفتها</button><button class="big ghost" onclick="mark(false)">🔁 أراجعها</button></div></div>`;
     $("#rv").onclick=()=>{$("#ans").style.display="block";$("#why").style.display="block";$("#self").style.display="flex";$("#rv").style.display="none"};
     return;
@@ -159,15 +162,16 @@ function ask(){
   scrollTo(0,0);
 }
 function rec(q,ok){const r=S.q[q.id]||{c:0,w:0};if(ok){r.c++;r.w=Math.max(0,r.w-1)}else r.w++;S.q[q.id]=r;save()}
+function toast(ok,t){let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.className=(ok?"y":"n");e.textContent=(ok?"🌟 ":"↩️ ")+t;void e.offsetWidth;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
 function answer(q,i,b){
   const ok=i===q.a;rec(q,ok);if(ok)G.ok++;beep(ok);
   app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("ok")});
   if(!ok)b.classList.add("no");
   const fb=$("#fb");fb.className="fb "+(ok?"ok":"no");
-  fb.innerHTML=`<b class="mdjok">${ok?(q.y?"🌟 ما شاء الله عليكِ! جاوبتِ صح "+esc(q.y):pick(PRAISE)):pick(RETRY)}</b>${ok?"":`<br>الجواب: <b>${esc(q.o[q.a])}</b>`}${q.why?`<br>${esc(q.why)}`:""}<br>${q.p?`<span class="pg">📖 كتاب لغتي ص ${ar(q.p)}</span>`:""}${q.xh||""}`;
+  toast(ok,ok?"ما شاء الله عليكِ! جاوبتِ صح":"قريبة! اقرئي الشرح");fb.innerHTML=`${ok?(q.y?"✅ صح "+esc(q.y):"✅ صح"):`الجواب: <b>${esc(q.o[q.a])}</b>`}${q.why?`<br>${esc(q.why)}`:""}<br>${q.p?`<span class="pg">📖 كتاب لغتي ص ${ar(q.p)}</span>`:""}${q.xh||""}`;
   $("#nx").style.display="block";
 }
-function mark(ok){rec(G.list[G.i],ok);if(ok)G.ok++;beep(ok);G.i++;ask()}
+function mark(ok){const _q=G.list[G.i];toast(ok,ok?"ما شاء الله عليكِ! جاوبتِ صح":"راجعيها بهدوء، وتصلين بإذن الله");rec(_q,ok);if(ok)G.ok++;beep(ok);G.i++;ask()}
 function result(){
   const r=G.ok/G.list.length;
   if(G.k){const v=S.sk[G.k]||{};v.best=Math.max(v.best||0,r);v.last=r;S.sk[G.k]=v}else{S.days[today()]=1}
