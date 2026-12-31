@@ -195,7 +195,7 @@ function home(){clear();
   DATA.units.forEach(function(u){var b=el('button','tile');b.innerHTML='<img alt="" src="'+IMG['u'+u.n]+'"><div class="t"><span class="en">Unit '+u.n+': '+esc(u.en)+'</span><small>'+esc(u.ar)+' · '+u.words.length+' كلمة · '+u.rules.length+' قاعدة</small></div>';b.onclick=function(){go('#/u/'+u.n+'/learn')};g.appendChild(b)});
   main.appendChild(g);
   main.appendChild(el('span','pill','🧭 الأركان'));var g2=el('div','grid');
-  [['rules','📏 ركن القواعد','كل قواعد الكتاب بالصفحة','#/rules'],['write','✍️ ركن التعبير','٤ مواضيع · فقرة ٣٠ كلمة','#/writing'],['exam','🏆 ركن الاختبار المركزي','كيف أقرأ السؤال + اختبار من ٤٠','#/central'],['rules','📘 إضافات الملخص (للتقوية)','كلمات · أفعال · جمل · تعبير مختصر · بتدريج سهل','#/reem']].forEach(function(x){var b=el('button','tile dark');b.innerHTML='<img alt="" src="'+IMG[x[0]]+'"><div class="t">'+x[1]+'<small>'+x[2]+'</small></div>';b.onclick=function(){go(x[3])};g2.appendChild(b)});
+  [['rules','📏 ركن القواعد','كل قواعد الكتاب بالصفحة','#/rules'],['write','✍️ ركن التعبير','٤ مواضيع · فقرة ٣٠ كلمة','#/writing'],['exam','🏆 ركن الاختبار المركزي','كيف أقرأ السؤال + اختبار من ٤٠','#/central'],['rules','📘 إضافات الملخص (للتقوية)','كلمات · أفعال · جمل · تعبير مختصر · بتدريج سهل','#/reem'],['exam','📝 اختبار مركزي ١٤٤٨','٥ اختبارات حقيقية · أجاوب هنا وأطبع','exams/index.html']].forEach(function(x){var b=el('button','tile dark');b.innerHTML='<img alt="" src="'+IMG[x[0]]+'"><div class="t">'+x[1]+'<small>'+x[2]+'</small></div>';b.onclick=function(){if(x[3]==='exams/index.html'){location.href='exams/index.html'}else go(x[3])};g2.appendChild(b)});
   main.appendChild(g2);foot()}
 // ---------- الوحدة
 function unitPage(n,tab){clear();var u=DATA.units[n-1];
