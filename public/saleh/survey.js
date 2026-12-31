@@ -44,6 +44,10 @@
       for(var i=0;i<pts.length&&!hit;i++){ var el=document.elementFromPoint(pts[i][0],pts[i][1]);
         while(el&&el!==document.body&&el!==document.documentElement){ var cs=getComputedStyle(el);
           if(el.matches('button,a,input,select,[onclick],[role=button],.btn')&&cs.visibility!=='hidden'&&+cs.opacity>0.05){hit=true;break} el=el.parentElement; } }
+      /* لا يغطي ورقة السؤال أو الإجابة في السباق (مثل «صح! طريق مختصر» في الجوال الأفقي) */
+      if(!hit){ var ps=document.querySelectorAll('#panel,#fb,#qtext,#opts,.panel,.sheet,.qpanel,.quiz,[id*=quest],[class*=question]');
+        for(var j=0;j<ps.length&&!hit;j++){ var q=ps[j]; if(q.offsetParent===null&&getComputedStyle(q).position!=='fixed')continue; var c=q.getBoundingClientRect();
+          if(c.width&&c.height&&!(c.right<r.left||c.left>r.right||c.bottom<r.top||c.top>r.bottom))hit=true; } }
       b.style.visibility=hit?'hidden':'visible'; }
     setInterval(under,700); setTimeout(under,300);
     b.onclick=function(){ var t=document.getElementById('sv-tip'); if(t)t.remove(); build(); };
