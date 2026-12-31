@@ -17,13 +17,12 @@
   '.sv-stars{display:flex;justify-content:center;gap:6px}.sv-stars button{border:0;background:none;font-size:36px;color:#ddd;cursor:pointer;padding:0 2px}.sv-stars button.on{color:#f5b301}'+
   '.sv-go{width:100%;margin-top:14px;border:0;border-radius:16px;padding:13px;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#4BA46E,#2e8b57);cursor:pointer}'+
   '.sv-later{display:block;margin:10px auto 0;border:0;background:none;color:#888;font-size:15px;text-decoration:underline;cursor:pointer}.sv-end{text-align:center;color:#888;font-size:13px;margin-top:10px;line-height:1.8}.sv-tag{display:inline-block;background:#e8f7ee;color:#2e7d4f;border-radius:30px;padding:5px 13px;font-size:15px}';
-  css+='#sv-fab{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2147483646;display:flex;align-items:center;gap:4px;border:2px solid #f3cf7a;border-radius:30px;padding:3px 11px 3px 8px;font:800 14px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80;background:#fff;box-shadow:0 3px 12px #0003;cursor:pointer;direction:rtl;-webkit-tap-highlight-color:transparent}'+
+  css+='#sv-fab{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2147483646;display:flex;align-items:center;gap:4px;border:2px solid #f3cf7a;border-radius:30px;padding:3px 11px 3px 8px;font:800 14px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80;background:#fff;box-shadow:0 3px 12px #0003;cursor:pointer;direction:rtl;-webkit-tap-highlight-color:transparent}'+
   '#sv-fab .ic{font-size:20px;display:inline-block}#sv-fab.dance{animation:svb 1.2s ease-in-out}#sv-fab.dance .ic{animation:svd 1.2s ease-in-out}'+
   '@keyframes svd{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-20deg) scale(1.35)}40%{transform:rotate(18deg) scale(1.2)}60%{transform:rotate(-12deg) scale(1.3)}80%{transform:rotate(8deg) scale(1.1)}}'+
   '@keyframes svb{0%,100%{transform:translateY(0)}30%{transform:translateY(5px)}60%{transform:translateY(0)}75%{transform:translateY(3px)}}'+
   '#sv-tip{position:fixed;left:8px;right:auto;bottom:52px;transition:left .8s ease,right .8s ease;z-index:2147483646;width:auto;max-width:230px;background:#fff;border:2px solid #f3cf7a;border-radius:18px;box-shadow:0 8px 26px #0004;padding:7px 10px 8px;direction:rtl;text-align:center;font:700 13px "Baloo Bhaijaan 2",-apple-system,Tahoma,sans-serif;color:#3a2f80}'+
   '#sv-tip.r{left:auto;right:8px}'+
-  '#sv-tip,#sv-tip.r{left:auto!important;right:8px!important;bottom:auto!important;top:calc(52px + env(safe-area-inset-top))!important;transition:none!important;max-width:200px!important;font-size:12.5px!important}'+
   '#sv-tip{animation:svIn .55s cubic-bezier(.2,1.4,.4,1) both}#sv-tip.out{animation:svOut .35s ease both}'+
   '@keyframes svIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes svOut{to{transform:scale(.3);opacity:0}}'+
   '.sv-hi{font-size:24px;line-height:1;margin:0 0 2px}.sv-flower{display:inline-block;animation:svBloom 1.6s ease-in-out infinite}.sv-hand{display:inline-block;transform-origin:70% 80%;animation:svWave 1.1s ease-in-out infinite}'+
@@ -38,8 +37,7 @@
     var IC=['⭐','💡','🌸'],k=0,ic=b.querySelector('.ic');
     function dance(){k=(k+1)%IC.length;ic.textContent=IC[k];b.classList.remove('dance');void b.offsetWidth;b.classList.add('dance');}
     /* أم بدر ٣١ ديسمبر: ثابت في زاوية فوق، لا يتحرك ولا يرقص */
-    /* أول صفحة فقط: بعد ٣ ضغطات في اللعبة (بدأ يلعب) يختفي نهائيًا من هذه الصفحة */
-    var cl=0; document.addEventListener('pointerdown',function(e){ if(b.contains(e.target)||document.getElementById('sv-ov'))return; if(++cl>=3&&document.body.contains(b))b.remove(); },true);
+    /* أمر أم بدر ٣١ ديسمبر: الزر ثابت فوق في الزاوية طول اللعب، لا يتحرك ولا يختفي (إلا إذا كان فوق زر في اللعبة) */
     /* لا يغطي أزرار اللعبة: إن كان تحته زر أو رابط يختفي حتى يتفرّغ المكان */
     function under(){ if(!document.body.contains(b))return; var r=b.getBoundingClientRect(),hit=false; b.style.visibility='hidden';
       var pts=[[r.left+4,r.top+r.height/2],[r.right-4,r.top+r.height/2],[r.left+r.width/2,r.top+4],[r.left+r.width/2,r.bottom-4]];
