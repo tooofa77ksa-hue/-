@@ -167,6 +167,8 @@ body.view{margin:0;background:linear-gradient(180deg,#eef3ff,#f7f9fc 340px);font
 .sheet{transform-origin:top center}
 .credit{text-align:center;font-size:12px;color:#1b3f8f;font-weight:600;padding:10px 12px 26px}
 @media print{.top,.ctl,.note,.credit,.prt{display:none!important}.view .page{margin:0!important;box-shadow:none!important}.sheet{zoom:1!important}body.view{background:#fff}.stage{padding:0}}
+@media print{body:not(.btnp) .sheet{display:none!important}body:not(.btnp)[data-e=a] #v-a-blank{display:block!important}body:not(.btnp)[data-e=b] #v-b-blank{display:block!important}body:not(.btnp)[data-e=c] #v-c-blank{display:block!important}}
+@page{size:A4;margin:9mm 10mm 7mm 9mm}@media print{.view .page{zoom:.9!important}}
 .prt{display:block;margin:0 auto;border:0;background:linear-gradient(135deg,#f0b429,#e08a00);color:#fff;font:700 17px "Baloo";padding:10px 26px;border-radius:14px;box-shadow:0 3px 10px rgba(224,138,0,.35);cursor:pointer}
 .solved .page{min-height:0}
 .seg.mode button.on[data-m=live]{background:#c2410c}
@@ -368,7 +370,7 @@ function check(sh){sh.classList.add('checked');sh.querySelectorAll('.verdict').f
 function reset(sh){sh.classList.remove('checked');sh.querySelectorAll('.verdict').forEach(v=>v.remove());sh.querySelectorAll('.sel,.good,.badsel').forEach(x=>x.classList.remove('sel','good','badsel'));sh.querySelectorAll('input.lin,textarea.lin').forEach(i=>{i.value='';i.classList.remove('ok','no')});sh.querySelectorAll('select.msel').forEach(s=>{s.value='';s.style.borderColor=''});document.getElementById('score').textContent=''}
 function fit(){const w=Math.min(1,(innerWidth-12)/800);document.querySelectorAll('.sheet').forEach(s=>{s.style.zoom=w})}
 function cur(){return document.getElementById(`v-${E}-${M}`)}
-function show(){document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!==`v-${E}-${M}`);if(M==='live')initLive(cur());document.getElementById('checkbar').hidden=M!=='live';document.getElementById('livehelp').hidden=M!=='live';document.getElementById('prtcur').hidden=M!=='live';
+function show(){document.body.dataset.e=E;document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!==`v-${E}-${M}`);if(M==='live')initLive(cur());document.getElementById('checkbar').hidden=M!=='live';document.getElementById('livehelp').hidden=M!=='live';document.getElementById('prtcur').hidden=M!=='live';
  document.querySelectorAll('.ex button').forEach(b=>b.classList.toggle('on',b.dataset.e===E));
  document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===M));
  document.getElementById('dl').innerHTML=`<a href="${PDF[E].blank}" download>⬇️ PDF فارغ (أبيض وأسود)</a><a class="g" href="${PDF[E].solved}" download>⬇️ PDF محلول ومشروح</a>`;
@@ -378,7 +380,7 @@ document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{M=b.dataset.
 addEventListener('resize',fit);show();
 document.getElementById('chk').onclick=()=>{check(cur());{const sc=document.getElementById('score').textContent;const all=cur().querySelectorAll('.verdict.n').length===0;toast(all?'🌟 ما شاء الله عليكِ! '+sc:'✅ '+sc+' · اقرئي الشرح تحت كل سؤال')};const f=cur().querySelector('.verdict');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('re').onclick=()=>{reset(cur());scrollTo(0,0)};
-document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p;const keep=M;let target=p==='bw'||p==='col'?'blank':p==='sol'?'solved':M;M=target;show();const sh=cur();sh.classList.toggle('colorprint',p==='col');
- document.getElementById('pg').textContent='@page{size:A4;margin:16mm 20mm 16mm 16mm}'+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
- setTimeout(()=>{window.print();sh.classList.remove('colorprint');document.getElementById('pg').textContent='';M=keep;show()},80)});
+document.querySelectorAll('.prts .prt').forEach(b=>b.onclick=()=>{const p=b.dataset.p;const keep=M;let target=p==='bw'||p==='col'?'blank':p==='sol'?'solved':M;M=target;show();const sh=cur();document.body.classList.add('btnp');sh.classList.toggle('colorprint',p==='col');
+ document.getElementById('pg').textContent='@page{size:A4;margin:9mm 10mm 7mm 9mm}'+(p==='col'?'':'')+(p==='bw'?'.view .sheet.blank{filter:grayscale(1)}':'');
+ setTimeout(()=>{window.print();document.body.classList.remove('btnp');sh.classList.remove('colorprint');document.getElementById('pg').textContent='';M=keep;show()},80)});
 </script></body></html>
