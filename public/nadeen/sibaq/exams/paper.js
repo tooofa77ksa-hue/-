@@ -119,8 +119,8 @@ function score(){
 var tt;
 function toast(m){
   var t = $('#toast');
-  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2a5e;color:#fff;padding:9px 16px;border-radius:12px;z-index:50;font-size:14px'; document.body.appendChild(t); }
-  t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(function(){ t.style.display = 'none'; }, 2200);
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;top:10px;left:10px;max-width:60vw;background:rgba(27,42,94,.92);color:#fff;padding:5px 11px;border-radius:10px;z-index:50;font-size:12.5px;line-height:1.5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.2)'; document.body.appendChild(t); }
+  t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(function(){ t.style.display = 'none'; }, 2000);
 }
 
 // الأحداث
