@@ -36,7 +36,7 @@ body.bw .tag,body.bw .sh td{background:#fff}
 body.color .paper{border-color:#1b2a5e}body.color td{border-color:#1b2a5e}body.color .sh td{background:#e6ecfa;color:#1b2a5e}
 body.color .sec .st b,body.color .qt{color:#1b2a5e}body.color .hdc b{color:#1b2a5e;font-size:17px}
 @page{size:A4;margin:13mm 13mm 17mm}
-@media print{.mc tr,.fx tr,.part tr,.qg,.g2,.sec,.exr2>.ex{break-inside:avoid}.ex{break-inside:avoid}.sec{break-after:avoid}body.solved .qg{break-inside:auto}body.solved .qr,body.solved .or,body.solved .qg>tr:first-child{break-after:avoid}body.solved .part tr{break-inside:auto}body.solved .exr,body.solved .exr>td,body.solved .ex,.pane[data-m=solved] .exr,.pane[data-m=solved] .exr>td,.pane[data-m=solved] .ex,.pane[data-m=solved] .qg,.pane[data-m=solved] .part tr{break-inside:auto}.ex>div,.ex li{break-inside:avoid}.end,.foot{break-before:avoid}body.solved .end,.pane[data-m=solved] .end{margin:4px 0 0;line-height:1.35}body.solved .foot,.pane[data-m=solved]~.foot{margin-top:2px;line-height:1.45;font-size:12px}body.solved .dua{font-size:14px;margin-bottom:0}body.solved .ex,.pane[data-m=solved] .ex{font-size:12.2px;line-height:1.45}}
+@media print{.mc tr,.fx tr,.part tr,.qg,.g2,.sec,.exr2>.ex{break-inside:avoid}.ex{break-inside:avoid}.sec{break-after:avoid}body.solved .qg{break-inside:auto}body.solved .qr,body.solved .or,body.solved .qg>tr:first-child{break-after:avoid}body.solved .part tr{break-inside:auto}body.solved .exr,body.solved .exr>td,body.solved .ex,.pane[data-m=solved] .exr,.pane[data-m=solved] .exr>td,.pane[data-m=solved] .ex,.pane[data-m=solved] .qg,.pane[data-m=solved] .part tr{break-inside:auto}.pane[data-m=solve] .exr,.pane[data-m=solve] .exr>td,.pane[data-m=solve] .ex,.pane[data-m=solve] .qg,.pane[data-m=solve] .part tr,.pane[data-m=solve] tr,.pane[data-m=solve] .figbox{break-inside:auto}.pane[data-m=solve] .ex{font-size:12.2px;line-height:1.45}.ex>div,.ex li{break-inside:avoid}.end,.foot{break-before:avoid}body.solved .end,.pane[data-m=solved] .end{margin:4px 0 0;line-height:1.35}body.solved .foot,.pane[data-m=solved]~.foot{margin-top:2px;line-height:1.45;font-size:12px}body.solved .dua{font-size:14px;margin-bottom:0}body.solved .ex,.pane[data-m=solved] .ex{font-size:12.2px;line-height:1.45}}
 
 body{max-width:860px;margin:0 auto;padding:0 8px 130px;background:#fbfaf6}
 .hero{background:linear-gradient(135deg,#5b2a86,#c2185b);color:#fff;border-radius:0 0 22px 22px;padding:12px 12px 14px;text-align:center;margin:0 -8px 10px}
@@ -50,7 +50,7 @@ body{max-width:860px;margin:0 auto;padding:0 8px 130px;background:#fbfaf6}
 .p1{background:#222}.p2{background:linear-gradient(90deg,#3f51b5,#1b2a5e)}.p3{background:#1f8a52}.p4{background:#e0a23a}.p5{background:#fff;color:#222!important;border:2px solid #222!important}.p6{background:#fff;color:#1f8a52!important;border:2px solid #1f8a52!important}.p7{background:#fff;color:#1b2a5e!important;border:2px solid #1b2a5e!important}
 .how{border:2px solid #e06a4a;background:#fff3ef;color:#7a2a12;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:15px}
 .pane{display:none}.pane.on{display:block}
-.score{display:none;text-align:center;font-weight:800;font-size:19px;border:3px solid #1f8a52;border-radius:14px;padding:10px;margin:10px 0;background:#effaf3;color:#0f5b33}.done .score{display:block}
+.score{display:none;position:fixed;top:8px;left:8px;z-index:50;max-width:min(190px,55vw);text-align:right;font-weight:800;font-size:13px;line-height:1.5;border:2px solid #1f8a52;border-radius:10px;padding:6px 26px 6px 10px;background:#effaf3;color:#0f5b33;box-shadow:0 2px 8px #0002}.score span{font-size:11.5px!important;font-weight:600}.score .x{position:absolute;top:2px;right:6px;cursor:pointer;font-size:15px}.done .score{display:block}.done .score.hid{display:none}
 .v-solve .ex{display:none}.v-solve.done .ex{display:block}
 .v-solve .kw{color:inherit;font-weight:inherit}.v-solve.done .kw{color:#c40000;font-weight:700}
 .v-solve .op,.v-solve .l{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -76,6 +76,7 @@ body:not([data-mode=solve]) .bar .b1,body:not([data-mode=solve]) .bar .b2{displa
  .fx .tc{width:38%}.hdt td{display:block;text-align:center!important}.fig{width:190px}.fig.sk{width:230px}.labs{gap:18px}
  .tabs button{font-size:14px}.prs button,.prs a{font-size:14px}
 }
+@media print{body:not([data-mode]) .pane,body[data-mode=solve]:not(.mine) .pane{display:none!important}body:not([data-mode]) .pane[data-m=blank],body[data-mode=solve]:not(.mine) .pane[data-m=blank]{display:block!important}.score,button,.btn{display:none!important}}
 @media print{.hero,.warn,.tabs,.prs,.how,.bar,.score,.foot2{display:none!important}body{max-width:none;padding:0;background:#fff}
  .pane{display:none!important}.pane.on{display:block!important}.v-solve .ex{display:none}.v-solve.done .ex{display:block}
  body.bwp .paper{filter:grayscale(1)}}
@@ -105,12 +106,12 @@ window.check=function(){setMode('solve');var ok=0,tot=0,cmp=0;
   tot++;if(good){ok++;c.classList.add('ok-b');verd(k,'ok',PR[k].ok);}else{c.classList.add('no-b');verd(k,'no',empty?'⬜ لم تجيبي. '+PR[k].no:PR[k].no);}
  });
  P.classList.add('done');
- P.querySelector('.score').innerHTML='نتيجتكِ: '+ok+' من '+tot+' (تصحيح تلقائي)'+(cmp?'<br><span style="font-size:15px">و'+cmp+' أسئلة مكتوبة: قارنيها بتصحيح المعلمة تحت كل سؤال</span>':'')+'<br><span style="font-size:15px">ركّزتِ واجتهدتِ، والتوفيق من الله. الشرح تحت كل سؤال حتى الصحيح 👇</span>';
- P.querySelector('.score').scrollIntoView({behavior:'smooth',block:'center'});};
+ P.querySelector('.score').innerHTML='✅ '+ok+' من '+tot+(cmp?' <span>+ '+cmp+' للمقارنة</span>':'')+'<br><span>الشرح تحت كل سؤال 👇</span>';
+ var S=P.querySelector('.score');S.classList.remove('hid');S.insertAdjacentHTML('afterbegin','<b class="x" onclick="this.parentNode.classList.add(\'hid\')">×</b>');};
 window.again=function(){if(!confirm('تبغين تمسحين إجاباتكِ وتبدئين من جديد؟'))return;try{localStorage.removeItem(SK);}catch(e){}location.reload();};
-window.setMode=function(m){document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m);});
+window.setMode=function(m){document.body.setAttribute('data-mode',m);document.body.classList.remove('mine');document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m);});
  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.m===m);});document.body.dataset.mode=m;};
-window.pr=function(m,bw){setMode(m);document.body.classList.toggle('bwp',!!bw);setTimeout(function(){window.print();},350);};
-var q=(location.hash||'').replace('#','');setMode(q==='blank'||q==='solved'?q:'solve');
+window.pr=function(m,bw){setMode(m);document.body.classList.toggle('bwp',!!bw);document.body.classList.toggle('mine',m==='solve');setTimeout(function(){window.print();},350);};
+window.addEventListener('afterprint',function(){document.body.classList.remove('mine');});var q=(location.hash||'').replace('#','');setMode(q==='blank'||q==='solved'?q:'solve');
 })();
 </script></body></html>
