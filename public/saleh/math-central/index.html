@@ -615,7 +615,7 @@ table.t{border-collapse:collapse;margin:6px auto;font-size:15px;background:#fff;
     </header>
     <h2 class="step"><span class="num">٠</span>اختر: ولد أم بنت؟</h2>
     <div class="sexbtns">
-      <button class="sexbtn m" id="sexM" type="button"><img alt="" class="sxi" data-p="ch_neon.jpg">أنا ولد</button>
+      <button class="sexbtn m" id="sexM" type="button"><img alt="" class="sxi" data-p="ch_m.jpg">أنا ولد</button>
       <button class="sexbtn f" id="sexF" type="button"><img alt="" class="sxi" data-p="ch_yara.jpg">أنا بنت</button>
     </div>
     <div class="mdjbox" data-nog><h3>⚠️ اختبار المركزي ١٤٤٨ (المدمجة)</h3><div class="red">🔴 سيتم تحديث هذه الصفحة دائمًا، وإضافة كل الاختبارات</div><a class="solve" href="mudmaja-1448/">✍️ مكة المكرمة: حلّ على نفس الورقة</a><div class="pr">للطباعة والحلّ بالقلم: <a href="mudmaja-1448/paper.pdf" target="_blank" rel="noopener">ورقة الطالب PDF</a> · <a href="mudmaja-1448/key.pdf" target="_blank" rel="noopener">المحلولة المشروحة PDF</a></div></div><p class="howto" style="text-align:center">تتغيّر الواجهة وكلام اللعبة والسائق حسب اختيارك، وتقدر تغيّره بعدين من الصفحة الرئيسية.</p>
@@ -2891,7 +2891,7 @@ function owned(){ var o = store.get('sibaq.salehm.owned', ['classic']) || ['clas
 function curCar(){ var id = store.get('sibaq.salehm.car', 'classic'); return GARAGE.filter(function(g){ return g.id === id && owned().indexOf(id) >= 0; })[0] || GARAGE.filter(function(g){ return g.id === 'classic'; })[0]; }
 function paintCoins(){ ['#coinsH', '#coinsG'].forEach(function(id){ var el = $(id); if (el) el.textContent = AR(coins()); }); }
 var CHARAS = GN.sex() === 'm'
-  ? [{ k: '', n: 'السائق' }, { k: 'neon', n: 'نيون' }, { k: 'explorer', n: 'المستكشف' }, { k: 'racer', n: 'المتسابق' }, { k: 'ninja', n: 'نينجا' }, { k: 'astro', n: 'رائد الفضاء' }, { k: 'astro2', n: 'كوكب' }, { k: 'knight', n: 'الفارس' }, { k: 'levi', n: 'سالم' }, { k: 'scifi', n: 'سايبر' }, { k: 'wizard', n: 'الغامض' }, { k: 'samurai', n: 'ساموراي' }, { k: 'steam', n: 'صامولة' }, { k: 'junk', n: 'خردة' }, { k: 'shadow', n: 'الظل' }, { k: 'pilot', n: 'الطيار' }, { k: 'gamer', n: 'جيمر' }]
+  ? [{ k: '', n: 'السائق' }, { k: 'shadow', n: 'الظل' }, { k: 'neon', n: 'نيون' }, { k: 'explorer', n: 'المستكشف' }, { k: 'racer', n: 'المتسابق' }, { k: 'ninja', n: 'نينجا' }, { k: 'astro', n: 'رائد الفضاء' }, { k: 'astro2', n: 'كوكب' }, { k: 'knight', n: 'الفارس' }, { k: 'levi', n: 'سالم' }, { k: 'scifi', n: 'سايبر' }, { k: 'wizard', n: 'الغامض' }, { k: 'samurai', n: 'ساموراي' }, { k: 'steam', n: 'صامولة' }, { k: 'junk', n: 'خردة' }, { k: 'pilot', n: 'الطيار' }, { k: 'gamer', n: 'جيمر' }]
   : [{ k: 'yara', n: 'يارا' }, { k: 'teal', n: 'ميمي' }, { k: 'pink', n: 'سكورا' }, { k: 'hijab', n: 'هدى' }, { k: 'bunny', n: 'الأرنبة' }, { k: 'joud', n: 'جود' }, { k: 'lamar', n: 'لمار' }, { k: 'lulu', n: 'لولو' }, { k: 'skate', n: 'تالا' }, { k: 'lilac', n: 'ليلك' }, { k: 'vivi', n: 'فيفي' }, { k: 'ruby', n: 'روبي' }, { k: 'elle', n: 'إيلا' }, { k: 'taila', n: 'تيلا' }, { k: 'rose', n: 'روز' }, { k: 'rim', n: 'ريم' }];
 var GUNS = ['بدون', 'ليزر أزرق', 'ليزر أخضر', 'إسفنج', 'ماء'];
 var CLOTHC = [{ n: 'وردي', c: '#f06fa6' }, { n: 'بنفسجي', c: '#8a5cf0' }, { n: 'أزرق', c: '#3f7df0' }, { n: 'فيروزي', c: '#2fc9b4' }, { n: 'أخضر', c: '#3fae5a' }, { n: 'أصفر', c: '#f3c033' }, { n: 'أحمر', c: '#d3303c' }, { n: 'أبيض', c: '#f4f2f6' }, { n: 'أسود', c: '#2a2630' }];
@@ -2924,7 +2924,7 @@ function renderLook(){
 addEventListener('w3d-ride', function(){ garagePhotos(); if (!$('#s-garage').hidden) renderGarage(); });
 addEventListener('w3d-chara', function(e){ if (myLook().chara === e.detail) lookPic(); });
 function lookPic(){ if (!E.portrait) return; try { if (E.showcase && E.showcase($('#lkShow'), myLook())){ $('#lkShow').hidden = false; $('#lkPic').hidden = true; return; } } catch (e){} try { var u = E.portrait(myLook(), 300, 190); if (u){ var im = $('#lkPic'); im.src = u; im.hidden = false; } } catch (e){} }
-function myLook(){ var l = store.get('sibaq.salehm.look', null) || (GN.sex() === 'm' ? {} : { chara: 'yara', hcOn: true, hc: '#e2b85c' }); return { sx: GN.sex() === 'm' ? 'm' : 'f', chara: CHARAS.some(function(c){ return c.k === l.chara; }) ? l.chara : (GN.sex() === 'm' ? 'neon' : 'yara'), gun: GN.sex() === 'm' ? (l.gun != null ? l.gun : 1) : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: l.cc || '#e0457b', hair: l.hair != null ? l.hair : (GN.sex() === 'm' ? 1 : 0), hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff', veh: /^(quad|vespa)$/.test(curCar().model) ? curCar().model + ':' + curCar().finish : '' }; }
+function myLook(){ var l = store.get('sibaq.salehm.look', null) || (GN.sex() === 'm' ? {} : { chara: 'yara', hcOn: true, hc: '#e2b85c' }); return { sx: GN.sex() === 'm' ? 'm' : 'f', chara: CHARAS.some(function(c){ return c.k === l.chara; }) ? l.chara : (GN.sex() === 'm' ? '' : 'yara'), gun: GN.sex() === 'm' ? (l.gun != null ? l.gun : 1) : 0, hcOn: !!l.hcOn, ccOn: !!l.ccOn, cc: l.cc || '#e0457b', hair: l.hair != null ? l.hair : (GN.sex() === 'm' ? 1 : 0), hc: l.hc || '#3a2418', suit: l.suit || curDriver().car, acc: l.acc || '#ffffff', veh: /^(quad|vespa)$/.test(curCar().model) ? curCar().model + ':' + curCar().finish : '' }; }
 function carCfg(color){ var g = curCar(); return { model: g.model, finish: g.finish, color: color || curDriver().car, nitro: g.nitro, drift: g.drift, flame: g.flame, look: myLook(), perks: perks(), cls: !!(R && R.cls) }; }
 function equip(color){ if (E.equip) E.equip(carCfg(color)); else E.setDriver(color || curDriver().car); }
 function renderGarage(){
@@ -3572,7 +3572,7 @@ var CL = (function(){
   $('#sexM').addEventListener('click', function(){ pick('m'); });
   $('#sexF').addEventListener('click', function(){ pick('f'); });
   document.querySelectorAll('.sxi').forEach(function(m){ m.src = pic(m.getAttribute('data-p')); });
-  $('#sxF').src = pic('ch_yara.jpg'); $('#sxM').src = pic('ch_neon.jpg');
+  $('#sxF').src = pic('ch_yara.jpg'); $('#sxM').src = pic('ch_m.jpg');
   $('#sexPickF').setAttribute('aria-pressed', GN.sex() !== 'm'); $('#sexPickM').setAttribute('aria-pressed', GN.sex() === 'm');
   $('#sexPickF').addEventListener('click', function(){ if (GN.sex() === 'm') pick('f'); });
   $('#sexPickM').addEventListener('click', function(){ if (GN.sex() !== 'm') pick('m'); });
