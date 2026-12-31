@@ -36,7 +36,7 @@
     var b=document.createElement('button');b.id='sv-fab';b.type='button';b.innerHTML='<span class="ic">⭐</span>نرجو تقييمكم';
     var IC=['⭐','💡','🌸'],k=0,ic=b.querySelector('.ic');
     function dance(){k=(k+1)%IC.length;ic.textContent=IC[k];b.classList.remove('dance');void b.offsetWidth;b.classList.add('dance');}
-    setTimeout(function(){b.classList.add('dance')},1200); var nd=0,di=setInterval(function(){if(++nd>2){clearInterval(di);return}dance()},4000);
+    /* أم بدر ٣١ ديسمبر: ثابت في زاوية فوق، لا يتحرك ولا يرقص */
     /* أول صفحة فقط: بعد ٣ ضغطات في اللعبة (بدأ يلعب) يختفي نهائيًا من هذه الصفحة */
     var cl=0; document.addEventListener('pointerdown',function(e){ if(b.contains(e.target)||document.getElementById('sv-ov'))return; if(++cl>=3&&document.body.contains(b))b.remove(); },true);
     /* لا يغطي أزرار اللعبة: إن كان تحته زر أو رابط يختفي حتى يتفرّغ المكان */
