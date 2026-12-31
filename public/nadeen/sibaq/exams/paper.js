@@ -69,11 +69,14 @@ function checkFill(it, silent){
   var bl = $$('.bl', it);
   if (!silent && bl.some(function(b){ return !norm(b.value); })) {
     var e = bl.filter(function(b){ return !norm(b.value); })[0];
-    e.focus(); toast('اكتبي في كل الخانات أولًا ✍️'); return;
+    e.focus(); toast(bl.length > 1 ? 'السؤال يطلب ' + (bl.length === 2 ? 'جوابين' : bl.length + ' أجوبة') + '، اكتبي كل الخانات أولًا ✍️' : 'اكتبي الجواب أولًا ✍️'); return;
   }
   var good = 0, vals = {};
+  // السؤال الذي يطلب جوابين أو أكثر بأي ترتيب (مثل اسمين): كل جواب يُحسب مرة واحدة، ولا يُقبل تكرار الاسم نفسه
+  var any = it.getAttribute('data-any') === '1', used = {};
   bl.forEach(function(b){
     var ok = blankOk(b); vals[b.getAttribute('data-b')] = b.value;
+    if (any && ok) { var key = norm(b.value).replace(/^ال/, ''); if (used[key]) ok = false; used[key] = 1; }
     b.classList.add(ok ? 'ok' : 'bad'); b.parentNode.classList.add(ok ? 'ok' : 'bad');
     b.readOnly = true; if (b.tagName === 'SELECT') b.disabled = true;
     if (ok) good++;
@@ -145,6 +148,9 @@ $('#pStudentC').addEventListener('click', function(){ doPrint('pr-student'); doc
 $('#pSharh').addEventListener('click', function(){ doPrint('pr-sharh'); });
 $('#pMine').addEventListener('click', function(){ doPrint('pr-mine'); });
 $('#fixAll').addEventListener('click', function(){
+  // قبل التصحيح: إذا السؤال يطلب أكثر من جواب والطالبة كتبت بعضها فقط، ننبّهها أولًا
+  var part = $$('.it.fill:not(.done)').filter(function(it){ var b = $$('.bl', it); var f = b.filter(function(x){ return norm(x.value); }).length; return b.length > 1 && f > 0 && f < b.length; });
+  if (part.length && !this._warned) { this._warned = true; var e = $$('.bl', part[0]).filter(function(x){ return !norm(x.value); })[0]; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function(){ e.focus(); }, 400); toast('فيه سؤال يطلب أكثر من جواب وناقص، أكمليه ثم اضغطي «صحّحي» ✍️'); return; }
   var left = $$('.it:not(.done)');
   left.forEach(function(it){ var k = it.getAttribute('data-kind');
     if (k === 'fill') { if ($$('.bl', it).some(function(b){ return norm(b.value); })) checkFill(it, true); else { checkFill(it, true); } }
